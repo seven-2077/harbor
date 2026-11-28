@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/HkO8q6yv6Qw5Wi9xCb87x6/6ipE</id>
+  <title>arXiv Query: search_query=ti:"LayoutGPT"&amp;id_list=&amp;start=0&amp;max_results=5</title>
+  <updated>2026-11-28T12:51:09Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=ti:%22LayoutGPT%22&amp;start=0&amp;max_results=5&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>5</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2305.15393v2</id>
+    <title>LayoutGPT: Compositional Visual Planning and Generation with Large Language Models</title>
+    <updated>2023-10-28T06:56:32Z</updated>
+    <link href="https://arxiv.org/abs/2305.15393v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2305.15393v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Attaining a high degree of user controllability in visual generation often requires intricate, fine-grained inputs like layouts. However, such inputs impose a substantial burden on users when compared to simple text inputs. To address the issue, we study how Large Language Models (LLMs) can serve as visual planners by generating layouts from text conditions, and thus collaborate with visual generative models. We propose LayoutGPT, a method to compose in-context visual demonstrations in style sheet language to enhance the visual planning skills of LLMs. LayoutGPT can generate plausible layouts in multiple domains, ranging from 2D images to 3D indoor scenes. LayoutGPT also shows superior performance in converting challenging language concepts like numerical and spatial relations to layout arrangements for faithful text-to-image generation. When combined with a downstream image generation model, LayoutGPT outperforms text-to-image models/systems by 20-40% and achieves comparable performance as human users in designing visual layouts for numerical and spatial correctness. Lastly, LayoutGPT achieves comparable performance to supervised methods in 3D indoor scene synthesis, demonstrating its effectiveness and potential in multiple visual domains.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-05-24T17:56:16Z</published>
+    <arxiv:comment>NeurIPS 2023</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Weixi Feng</name>
+    </author>
+    <author>
+      <name>Wanrong Zhu</name>
+    </author>
+    <author>
+      <name>Tsu-jui Fu</name>
+    </author>
+    <author>
+      <name>Varun Jampani</name>
+    </author>
+    <author>
+      <name>Arjun Akula</name>
+    </author>
+    <author>
+      <name>Xuehai He</name>
+    </author>
+    <author>
+      <name>Sugato Basu</name>
+    </author>
+    <author>
+      <name>Xin Eric Wang</name>
+    </author>
+    <author>
+      <name>William Yang Wang</name>
+    </author>
+  </entry>
+</feed>

@@ -1,0 +1,456 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/gy9iEtzd3L1PJ7cfjwgiei7mPv0</id>
+  <title>arXiv Query: search_query=all:"layout" AND all:"scene" AND all:"benchmark"&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-28T12:49:49Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22layout%22+AND+(all:%22scene%22+AND+all:%22benchmark%22)&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>390</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2506.04999v1</id>
+    <title>Beyond Cropped Regions: New Benchmark and Corresponding Baseline for Chinese Scene Text Retrieval in Diverse Layouts</title>
+    <updated>2025-06-05T13:10:17Z</updated>
+    <link href="https://arxiv.org/abs/2506.04999v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.04999v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Chinese scene text retrieval is a practical task that aims to search for images containing visual instances of a Chinese query text. This task is extremely challenging because Chinese text often features complex and diverse layouts in real-world scenes. Current efforts tend to inherit the solution for English scene text retrieval, failing to achieve satisfactory performance. In this paper, we establish a Diversified Layout benchmark for Chinese Street View Text Retrieval (DL-CSVTR), which is specifically designed to evaluate retrieval performance across various text layouts, including vertical, cross-line, and partial alignments. To address the limitations in existing methods, we propose Chinese Scene Text Retrieval CLIP (CSTR-CLIP), a novel model that integrates global visual information with multi-granularity alignment training. CSTR-CLIP applies a two-stage training process to overcome previous limitations, such as the exclusion of visual features outside the text region and reliance on single-granularity alignment, thereby enabling the model to effectively handle diverse text layouts. Experiments on existing benchmark show that CSTR-CLIP outperforms the previous state-of-the-art model by 18.82% accuracy and also provides faster inference speed. Further analysis on DL-CSVTR confirms the superior performance of CSTR-CLIP in handling various text layouts. The dataset and code will be publicly available to facilitate research in Chinese scene text retrieval.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-05T13:10:17Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Gengluo Li</name>
+    </author>
+    <author>
+      <name>Huawen Shen</name>
+    </author>
+    <author>
+      <name>Yu Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.00707v1</id>
+    <title>Towards Khmer Scene Document Layout Detection</title>
+    <updated>2026-02-28T15:30:16Z</updated>
+    <link href="https://arxiv.org/abs/2603.00707v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.00707v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>While document layout analysis for Latin scripts has advanced significantly, driven by the advent of large multimodal models (LMMs), progress for the Khmer language remains constrained because of the scarcity of annotated training data. This gap is particularly acute for scene documents, where perspective distortions and complex backgrounds challenge traditional methods. Given the structural complexities of Khmer script, such as diacritics and multi-layer character stacking, existing Latin-based layout analysis models fail to accurately delineate semantic layout units, particularly for dense text regions (e.g., list items). In this paper, we present the first comprehensive study on Khmer scene document layout detection. We contribute a novel framework comprising three key elements: (1) a robust training and benchmarking dataset specifically for Khmer scene layouts; (2) an open-source document augmentation tool capable of synthesizing realistic scene documents to scale training data; and (3) layout detection baselines utilizing YOLO-based architectures with oriented bounding boxes (OBB) to handle geometric distortions. To foster further research in the Khmer document analysis and recognition (DAR) community, we release our models, code, and datasets in this gated repository (in review).</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-28T15:30:16Z</published>
+    <arxiv:comment>17 pages, 7 figures, 6 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Marry Kong</name>
+    </author>
+    <author>
+      <name>Rina Buoy</name>
+    </author>
+    <author>
+      <name>Sovisal Chenda</name>
+    </author>
+    <author>
+      <name>Nguonly Taing</name>
+    </author>
+    <author>
+      <name>Masakazu Iwamura</name>
+    </author>
+    <author>
+      <name>Koichi Kise</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2412.05003v2</id>
+    <title>SLayR: Scene Layout Generation with Rectified Flow</title>
+    <updated>2025-03-12T10:40:48Z</updated>
+    <link href="https://arxiv.org/abs/2412.05003v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2412.05003v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce SLayR, Scene Layout Generation with Rectified flow, a novel transformer-based model for text-to-layout generation which can then be paired with existing layout-to-image models to produce images. SLayR addresses a domain in which current text-to-image pipelines struggle: generating scene layouts that are of significant variety and plausibility, when the given prompt is ambiguous and does not provide constraints on the scene. SLayR surpasses existing baselines including LLMs in unconstrained generation, and can generate layouts from an open caption set. To accurately evaluate the layout generation, we introduce a new benchmark suite, including numerical metrics and a carefully designed repeatable human-evaluation procedure that assesses the plausibility and variety of generated images. We show that our method sets a new state of the art for achieving both at the same time, while being at least 3x times smaller in the number of parameters.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-12-06T12:58:58Z</published>
+    <arxiv:comment>43 pages, 29 figures, 6 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Cameron Braunstein</name>
+    </author>
+    <author>
+      <name>Hevra Petekkaya</name>
+    </author>
+    <author>
+      <name>Jan Eric Lenssen</name>
+    </author>
+    <author>
+      <name>Mariya Toneva</name>
+    </author>
+    <author>
+      <name>Eddy Ilg</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2211.08144v1</id>
+    <title>Monocular BEV Perception of Road Scenes via Front-to-Top View Projection</title>
+    <updated>2022-11-15T13:52:41Z</updated>
+    <link href="https://arxiv.org/abs/2211.08144v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2211.08144v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>HD map reconstruction is crucial for autonomous driving. LiDAR-based methods are limited due to expensive sensors and time-consuming computation. Camera-based methods usually need to perform road segmentation and view transformation separately, which often causes distortion and missing content. To push the limits of the technology, we present a novel framework that reconstructs a local map formed by road layout and vehicle occupancy in the bird's-eye view given a front-view monocular image only. We propose a front-to-top view projection (FTVP) module, which takes the constraint of cycle consistency between views into account and makes full use of their correlation to strengthen the view transformation and scene understanding. In addition, we also apply multi-scale FTVP modules to propagate the rich spatial information of low-level features to mitigate spatial deviation of the predicted object location. Experiments on public benchmarks show that our method achieves the state-of-the-art performance in the tasks of road layout estimation, vehicle occupancy estimation, and multi-class semantic estimation. For multi-class semantic estimation, in particular, our model outperforms all competitors by a large margin. Furthermore, our model runs at 25 FPS on a single GPU, which is efficient and applicable for real-time panorama HD map reconstruction.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-11-15T13:52:41Z</published>
+    <arxiv:comment>Extension to CVPR'21 paper "Projecting Your View Attentively: Monocular Road Scene Layout Estimation via Cross-View Transformation"</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Wenxi Liu</name>
+    </author>
+    <author>
+      <name>Qi Li</name>
+    </author>
+    <author>
+      <name>Weixiang Yang</name>
+    </author>
+    <author>
+      <name>Jiaxin Cai</name>
+    </author>
+    <author>
+      <name>Yuanlong Yu</name>
+    </author>
+    <author>
+      <name>Yuexin Ma</name>
+    </author>
+    <author>
+      <name>Shengfeng He</name>
+    </author>
+    <author>
+      <name>Jia Pan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.04718v1</id>
+    <title>Lay-Your-Scene: Natural Scene Layout Generation with Diffusion Transformers</title>
+    <updated>2025-05-07T18:07:57Z</updated>
+    <link href="https://arxiv.org/abs/2505.04718v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.04718v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present Lay-Your-Scene (shorthand LayouSyn), a novel text-to-layout generation pipeline for natural scenes. Prior scene layout generation methods are either closed-vocabulary or use proprietary large language models for open-vocabulary generation, limiting their modeling capabilities and broader applicability in controllable image generation. In this work, we propose to use lightweight open-source language models to obtain scene elements from text prompts and a novel aspect-aware diffusion Transformer architecture trained in an open-vocabulary manner for conditional layout generation. Extensive experiments demonstrate that LayouSyn outperforms existing methods and achieves state-of-the-art performance on challenging spatial and numerical reasoning benchmarks. Additionally, we present two applications of LayouSyn. First, we show that coarse initialization from large language models can be seamlessly combined with our method to achieve better results. Second, we present a pipeline for adding objects to images, demonstrating the potential of LayouSyn in image editing applications.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-07T18:07:57Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Divyansh Srivastava</name>
+    </author>
+    <author>
+      <name>Xiang Zhang</name>
+    </author>
+    <author>
+      <name>He Wen</name>
+    </author>
+    <author>
+      <name>Chenru Wen</name>
+    </author>
+    <author>
+      <name>Zhuowen Tu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1610.01119v2</id>
+    <title>Knowledge Guided Disambiguation for Large-Scale Scene Classification with Multi-Resolution CNNs</title>
+    <updated>2017-02-21T21:00:55Z</updated>
+    <link href="https://arxiv.org/abs/1610.01119v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1610.01119v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Convolutional Neural Networks (CNNs) have made remarkable progress on scene recognition, partially due to these recent large-scale scene datasets, such as the Places and Places2. Scene categories are often defined by multi-level information, including local objects, global layout, and background environment, thus leading to large intra-class variations. In addition, with the increasing number of scene categories, label ambiguity has become another crucial issue in large-scale classification. This paper focuses on large-scale scene recognition and makes two major contributions to tackle these issues. First, we propose a multi-resolution CNN architecture that captures visual content and structure at multiple levels. The multi-resolution CNNs are composed of coarse resolution CNNs and fine resolution CNNs, which are complementary to each other. Second, we design two knowledge guided disambiguation techniques to deal with the problem of label ambiguity. (i) We exploit the knowledge from the confusion matrix computed on validation data to merge ambiguous classes into a super category. (ii) We utilize the knowledge of extra networks to produce a soft label for each image. Then the super categories or soft labels are employed to guide CNN training on the Places2. We conduct extensive experiments on three large-scale image datasets (ImageNet, Places, and Places2), demonstrating the effectiveness of our approach. Furthermore, our method takes part in two major scene recognition challenges, and achieves the second place at the Places2 challenge in ILSVRC 2015, and the first place at the LSUN challenge in CVPR 2016. Finally, we directly test the learned representations on other scene benchmarks, and obtain the new state-of-the-art results on the MIT Indoor67 (86.7\%) and SUN397 (72.0\%). We release the code and models at~\url{https://github.com/wanglimin/MRCNN-Scene-Recognition}.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-10-04T18:33:32Z</published>
+    <arxiv:comment>To appear in IEEE Transactions on Image Processing. Code and models are available at https://github.com/wanglimin/MRCNN-Scene-Recognition</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Limin Wang</name>
+    </author>
+    <author>
+      <name>Sheng Guo</name>
+    </author>
+    <author>
+      <name>Weilin Huang</name>
+    </author>
+    <author>
+      <name>Yuanjun Xiong</name>
+    </author>
+    <author>
+      <name>Yu Qiao</name>
+    </author>
+    <arxiv:doi>10.1109/TIP.2017.2675339</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TIP.2017.2675339" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.10813v4</id>
+    <title>InternScenes: A Large-scale Simulatable Indoor Scene Dataset with Realistic Layouts</title>
+    <updated>2026-04-28T04:11:01Z</updated>
+    <link href="https://arxiv.org/abs/2509.10813v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.10813v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The advancement of Embodied AI heavily relies on large-scale, simulatable 3D scene datasets characterized by scene diversity and realistic layouts. However, existing datasets typically suffer from limitations in data scale or diversity, sanitized layouts lacking small items, and severe object collisions. To address these shortcomings, we introduce \textbf{InternScenes}, a novel large-scale simulatable indoor scene dataset comprising approximately 40,000 diverse scenes by integrating three disparate scene sources, real-world scans, procedurally generated scenes, and designer-created scenes, including 1.96M 3D objects and covering 15 common scene types and 288 object classes. We particularly preserve massive small items in the scenes, resulting in realistic and complex layouts with an average of 41.5 objects per region. Our comprehensive data processing pipeline ensures simulatability by creating real-to-sim replicas for real-world scans, enhances interactivity by incorporating interactive objects into these scenes, and resolves object collisions by physical simulations. We demonstrate the value of InternScenes with two benchmark applications: scene layout generation and point-goal navigation. Both show the new challenges posed by the complex and realistic layouts. More importantly, InternScenes paves the way for scaling up the model training for both tasks, making the generation and navigation in such complex scenes possible. We commit to open-sourcing the data, models, and benchmarks to benefit the whole community.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-13T14:25:17Z</published>
+    <arxiv:comment>Accepted by NeurIPS 2025; Project page: https://marjordcpz.github.io/InternScenes.github.io</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Weipeng Zhong</name>
+    </author>
+    <author>
+      <name>Peizhou Cao</name>
+    </author>
+    <author>
+      <name>Yichen Jin</name>
+    </author>
+    <author>
+      <name>Li Luo</name>
+    </author>
+    <author>
+      <name>Wenzhe Cai</name>
+    </author>
+    <author>
+      <name>Jingli Lin</name>
+    </author>
+    <author>
+      <name>Hanqing Wang</name>
+    </author>
+    <author>
+      <name>Zhaoyang Lyu</name>
+    </author>
+    <author>
+      <name>Tai Wang</name>
+    </author>
+    <author>
+      <name>Bo Dai</name>
+    </author>
+    <author>
+      <name>Xudong Xu</name>
+    </author>
+    <author>
+      <name>Jiangmiao Pang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2011.09127v2</id>
+    <title>3D-FRONT: 3D Furnished Rooms with layOuts and semaNTics</title>
+    <updated>2021-05-14T02:39:44Z</updated>
+    <link href="https://arxiv.org/abs/2011.09127v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2011.09127v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce 3D-FRONT (3D Furnished Rooms with layOuts and semaNTics), a new, large-scale, and comprehensive repository of synthetic indoor scenes highlighted by professionally designed layouts and a large number of rooms populated by high-quality textured 3D models with style compatibility. From layout semantics down to texture details of individual objects, our dataset is freely available to the academic community and beyond. Currently, 3D-FRONT contains 18,968 rooms diversely furnished by 3D objects, far surpassing all publicly available scene datasets. In addition, the 13,151 furniture objects all come with high-quality textures. While the floorplans and layout designs are directly sourced from professional creations, the interior designs in terms of furniture styles, color, and textures have been carefully curated based on a recommender system we develop to attain consistent styles as expert designs. Furthermore, we release Trescope, a light-weight rendering tool, to support benchmark rendering of 2D images and annotations from 3D-FRONT. We demonstrate two applications, interior scene synthesis and texture synthesis, that are especially tailored to the strengths of our new dataset. The project page is at: https://tianchi.aliyun.com/specials/promotion/alibaba-3d-scene-dataset.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-11-18T07:14:55Z</published>
+    <arxiv:comment>Project page: https://tianchi.aliyun.com/specials/promotion/alibaba-3d-scene-dataset</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Huan Fu</name>
+    </author>
+    <author>
+      <name>Bowen Cai</name>
+    </author>
+    <author>
+      <name>Lin Gao</name>
+    </author>
+    <author>
+      <name>Lingxiao Zhang</name>
+    </author>
+    <author>
+      <name>Jiaming Wang Cao Li</name>
+    </author>
+    <author>
+      <name>Zengqi Xun</name>
+    </author>
+    <author>
+      <name>Chengyue Sun</name>
+    </author>
+    <author>
+      <name>Rongfei Jia</name>
+    </author>
+    <author>
+      <name>Binqiang Zhao</name>
+    </author>
+    <author>
+      <name>Hao Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.02450v1</id>
+    <title>HouseLayout3D: A Benchmark and Training-Free Baseline for 3D Layout Estimation in the Wild</title>
+    <updated>2025-12-02T06:18:08Z</updated>
+    <link href="https://arxiv.org/abs/2512.02450v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.02450v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Current 3D layout estimation models are primarily trained on synthetic datasets containing simple single room or single floor environments. As a consequence, they cannot natively handle large multi floor buildings and require scenes to be split into individual floors before processing, which removes global spatial context that is essential for reasoning about structures such as staircases that connect multiple levels. In this work, we introduce HouseLayout3D, a real world benchmark designed to support progress toward full building scale layout estimation, including multiple floors and architecturally intricate spaces. We also present MultiFloor3D, a simple training free baseline that leverages recent scene understanding methods and already outperforms existing 3D layout estimation models on both our benchmark and prior datasets, highlighting the need for further research in this direction. Data and code are available at: https://houselayout3d.github.io.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-02T06:18:08Z</published>
+    <arxiv:comment>NeurIPS 2025 (Datasets and Benchmarks Track) Project Page: https://houselayout3d.github.io</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Valentin Bieri</name>
+    </author>
+    <author>
+      <name>Marie-Julie Rakotosaona</name>
+    </author>
+    <author>
+      <name>Keisuke Tateno</name>
+    </author>
+    <author>
+      <name>Francis Engelmann</name>
+    </author>
+    <author>
+      <name>Leonidas Guibas</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.12606v2</id>
+    <title>Robo-SGG: Exploiting Layout-Oriented Normalization and Restitution Can Improve Robust Scene Graph Generation</title>
+    <updated>2025-12-04T13:47:23Z</updated>
+    <link href="https://arxiv.org/abs/2504.12606v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.12606v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we propose Robo-SGG, a plug-and-play module for robust scene graph generation (SGG). Unlike standard SGG, the robust scene graph generation aims to perform inference on a diverse range of corrupted images, with the core challenge being the domain shift between the clean and corrupted images. Existing SGG methods suffer from degraded performance due to shifted visual features (e.g., corruption interference or occlusions). To obtain robust visual features, we leverage layout information, representing the global structure of an image, which is robust to domain shift, to enhance the robustness of SGG methods under corruption. Specifically, we employ Instance Normalization (IN) to alleviate the domain-specific variations and recover the robust structural features (i.e., the positional and semantic relationships among objects) by the proposed Layout-Oriented Restitution. Furthermore, under corrupted images, we introduce a Layout-Embedded Encoder (LEE) that adaptively fuses layout and visual features via a gating mechanism, enhancing the robustness of positional and semantic representations for objects and predicates. Note that our proposed Robo-SGG module is designed as a plug-and-play component, which can be easily integrated into any baseline SGG model. Extensive experiments demonstrate that by integrating the state-of-the-art method into our proposed Robo-SGG, we achieve relative improvements of 6.3%, 11.1%, and 8.0% in mR@50 for PredCls, SGCls, and SGDet tasks on the VG-C benchmark, respectively, and achieve new state-of-the-art performance in the corruption scene graph generation benchmark (VG-C and GQA-C). We will release our source code and model.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-17T03:09:22Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Changsheng Lv</name>
+    </author>
+    <author>
+      <name>Zijian Fu</name>
+    </author>
+    <author>
+      <name>Mengshi Qi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1712.01812v2</id>
+    <title>Factoring Shape, Pose, and Layout from the 2D Image of a 3D Scene</title>
+    <updated>2018-04-24T17:34:15Z</updated>
+    <link href="https://arxiv.org/abs/1712.01812v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1712.01812v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The goal of this paper is to take a single 2D image of a scene and recover the 3D structure in terms of a small set of factors: a layout representing the enclosing surfaces as well as a set of objects represented in terms of shape and pose. We propose a convolutional neural network-based approach to predict this representation and benchmark it on a large dataset of indoor scenes. Our experiments evaluate a number of practical design questions, demonstrate that we can infer this representation, and quantitatively and qualitatively demonstrate its merits compared to alternate representations.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-12-05T18:42:13Z</published>
+    <arxiv:comment>Project url with code: https://shubhtuls.github.io/factored3d</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Shubham Tulsiani</name>
+    </author>
+    <author>
+      <name>Saurabh Gupta</name>
+    </author>
+    <author>
+      <name>David Fouhey</name>
+    </author>
+    <author>
+      <name>Alexei A. Efros</name>
+    </author>
+    <author>
+      <name>Jitendra Malik</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.12095v1</id>
+    <title>IL3D: A Large-Scale Indoor Layout Dataset for LLM-Driven 3D Scene Generation</title>
+    <updated>2025-10-14T03:02:33Z</updated>
+    <link href="https://arxiv.org/abs/2510.12095v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.12095v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this study, we present IL3D, a large-scale dataset meticulously designed for large language model (LLM)-driven 3D scene generation, addressing the pressing demand for diverse, high-quality training data in indoor layout design. Comprising 27,816 indoor layouts across 18 prevalent room types and a library of 29,215 high-fidelity 3D object assets, IL3D is enriched with instance-level natural language annotations to support robust multimodal learning for vision-language tasks. We establish rigorous benchmarks to evaluate LLM-driven scene generation. Experimental results show that supervised fine-tuning (SFT) of LLMs on IL3D significantly improves generalization and surpasses the performance of SFT on other datasets. IL3D offers flexible multimodal data export capabilities, including point clouds, 3D bounding boxes, multiview images, depth maps, normal maps, and semantic masks, enabling seamless adaptation to various visual tasks. As a versatile and robust resource, IL3D significantly advances research in 3D scene generation and embodied intelligence, by providing high-fidelity scene data to support environment perception tasks of embodied agents.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-14T03:02:33Z</published>
+    <arxiv:comment>9 pages main paper; 15 pages references and appendix</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Wenxu Zhou</name>
+    </author>
+    <author>
+      <name>Kaixuan Nie</name>
+    </author>
+    <author>
+      <name>Hang Du</name>
+    </author>
+    <author>
+      <name>Dong Yin</name>
+    </author>
+    <author>
+      <name>Wei Huang</name>
+    </author>
+    <author>
+      <name>Siqiang Guo</name>
+    </author>
+    <author>
+      <name>Xiaobo Zhang</name>
+    </author>
+    <author>
+      <name>Pengbo Hu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2407.07580v3</id>
+    <title>InstructLayout: Instruction-Driven 2D and 3D Layout Synthesis with Semantic Graph Prior</title>
+    <updated>2025-08-02T19:17:52Z</updated>
+    <link href="https://arxiv.org/abs/2407.07580v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2407.07580v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Comprehending natural language instructions is a charming property for both 2D and 3D layout synthesis systems. Existing methods implicitly model object joint distributions and express object relations, hindering generation's controllability. We introduce InstructLayout, a novel generative framework that integrates a semantic graph prior and a layout decoder to improve controllability and fidelity for 2D and 3D layout synthesis. The proposed semantic graph prior learns layout appearances and object distributions simultaneously, demonstrating versatility across various downstream tasks in a zero-shot manner. To facilitate the benchmarking for text-driven 2D and 3D scene synthesis, we respectively curate two high-quality datasets of layout-instruction pairs from public Internet resources with large language and multimodal models. Extensive experimental results reveal that the proposed method outperforms existing state-of-the-art approaches by a large margin in both 2D and 3D layout synthesis tasks. Thorough ablation studies confirm the efficacy of crucial design components.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-07-10T12:13:39Z</published>
+    <arxiv:comment>Accepted to T-PAMI 2025. This paper is an extension of ICLR 2024 "InstructScene: Instruction-Driven 3D Indoor Scene Synthesis with Semantic Graph Prior". arXiv admin note: substantial text overlap with arXiv:2402.04717</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Chenguo Lin</name>
+    </author>
+    <author>
+      <name>Yuchen Lin</name>
+    </author>
+    <author>
+      <name>Panwang Pan</name>
+    </author>
+    <author>
+      <name>Xuanyang Zhang</name>
+    </author>
+    <author>
+      <name>Yadong Mu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2108.09047v1</id>
+    <title>AutoLay: Benchmarking amodal layout estimation for autonomous driving</title>
+    <updated>2021-08-20T08:21:11Z</updated>
+    <link href="https://arxiv.org/abs/2108.09047v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2108.09047v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Given an image or a video captured from a monocular camera, amodal layout estimation is the task of predicting semantics and occupancy in bird's eye view. The term amodal implies we also reason about entities in the scene that are occluded or truncated in image space. While several recent efforts have tackled this problem, there is a lack of standardization in task specification, datasets, and evaluation protocols. We address these gaps with AutoLay, a dataset and benchmark for amodal layout estimation from monocular images. AutoLay encompasses driving imagery from two popular datasets: KITTI and Argoverse. In addition to fine-grained attributes such as lanes, sidewalks, and vehicles, we also provide semantically annotated 3D point clouds. We implement several baselines and bleeding edge approaches, and release our data and code.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-08-20T08:21:11Z</published>
+    <arxiv:comment>published in 2020 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Kaustubh Mani</name>
+    </author>
+    <author>
+      <name>N. Sai Shankar</name>
+    </author>
+    <author>
+      <name>Krishna Murthy Jatavallabhula</name>
+    </author>
+    <author>
+      <name>K. Madhava Krishna</name>
+    </author>
+    <arxiv:doi>10.1109/IROS45743.2020.9341724</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/IROS45743.2020.9341724" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.18200v2</id>
+    <title>InfiniBench: Infinite Benchmarking for Visual Spatial Reasoning with Customizable Scene Complexity</title>
+    <updated>2025-12-05T07:59:09Z</updated>
+    <link href="https://arxiv.org/abs/2511.18200v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.18200v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Modern vision-language models (VLMs) are expected to have abilities of spatial reasoning with diverse scene complexities, but evaluating such abilities is difficult due to the lack of benchmarks that are not only diverse and scalable but also fully customizable. Existing benchmarks offer limited customizability over the scene complexity and are incapable of isolating and analyzing specific VLM failure modes under distinct spatial conditions. To address this gap, instead of individually presenting benchmarks for different scene complexities, in this paper we present InfiniBench, a fully automated, customizable and user-friendly benchmark generator that can synthesize a theoretically infinite variety of 3D scenes with parameterized control on scene complexity. InfiniBench uniquely translates scene descriptions in natural language into photo-realistic videos with complex and physically plausible 3D layouts. This is achieved through three key innovations: 1) a LLM-based agentic framework that iteratively refines procedural scene constraints from scene descriptions; 2) a flexible cluster-based layout optimizer that generates dense and cluttered scenes previously intractable for procedural methods; and 3) a task-aware camera trajectory optimization method that renders scenes into videos with full object coverage as VLM input. Experiments demonstrate that InfiniBench outperforms state-of-the-art procedural and LLM-based 3D generation methods in prompt fidelity and physical plausibility, especially in high-complexity scenarios. We further showcased the usefulness of InfiniBench, by generating benchmarks for representative spatial reasoning tasks including measurement, perspective-taking and spatiotemporal tracking.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-22T22:05:39Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Haoming Wang</name>
+    </author>
+    <author>
+      <name>Qiyao Xue</name>
+    </author>
+    <author>
+      <name>Wei Gao</name>
+    </author>
+  </entry>
+</feed>

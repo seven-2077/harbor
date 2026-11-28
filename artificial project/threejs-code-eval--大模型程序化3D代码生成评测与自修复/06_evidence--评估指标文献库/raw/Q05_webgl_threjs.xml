@@ -1,0 +1,349 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/U7gip7uP0HW/Og8nh+aW3n2sWcI</id>
+  <title>arXiv Query: search_query=all:"WebGL" OR all:"Three.js"&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-28T12:50:01Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22WebGL%22+OR+all:%22Three.js%22&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>76</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1904.13071v1</id>
+    <title>The Risks of WebGL: Analysis, Evaluation and Detection</title>
+    <updated>2019-04-30T06:52:05Z</updated>
+    <link href="https://arxiv.org/abs/1904.13071v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1904.13071v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>WebGL is a browser feature that enables JavaScript-based control of the graphics processing unit (GPU) to render interactive 3D and 2D graphics, without the use of plug-ins. Exploiting WebGL for attacks will affect billions of users since browsers serve as the main interaction mechanism with the world wide web. This paper explores the potential threats derived from the recent move by browsers from WebGL 1.0 to the more powerful WebGL 2.0. We focus on two possible abuses of this feature: distributed password cracking and distributed cryptocurrency mining. Our evaluation of the attacks also includes the practical aspects of successful attacks, such as stealthiness and user-experience. Considering the danger of WebGL abuse, as observed in the experiments, we designed and evaluated a proactive defense. We implemented a Chrome extension that proved itself effective in detecting and blocking WebGL. We demonstrate in our experiments the major improvements of WebGL 2.0 over WebGL 1.0 both in performance and in convenience. Furthermore, our results show that it is possible to use WebGL 2.0 in distributed attacks under real-world conditions. Although WebGL 2.0 shows similar hash rates as CPU-based techniques, WebGL 2.0 proved to be significantly harder to detect and has a lesser effect on user experience.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-04-30T06:52:05Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Alex Belkin</name>
+    </author>
+    <author>
+      <name>Nethanel Gelernter</name>
+    </author>
+    <author>
+      <name>Israel Cidon</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.10622v1</id>
+    <title>WorldBench: Evaluating LLMs on Three.js Voxel World Generation</title>
+    <updated>2026-10-07T08:52:08Z</updated>
+    <link href="https://arxiv.org/abs/2610.10622v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.10622v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models can now write complete, interactive 3D worlds as code, but grading those worlds automatically is unreliable. Existing judges take one view of the output: a vision-language model scores a few rendered snapshots, or a language model reads the source. On worlds written by five frontier models we find that the two views disagree on 32% of required items, mostly code that no frame shows, and that fixed views miss small close-up contents. We present WorldBench, a benchmark and judge for open-ended, LLM-generated Three.js worlds. From one prompt describing a floating voxel island with ten biomes, physics, and day/night and seasonal cycles, the judge explores the running world, controlling its clock, orbiting it, and sending a navigator agent to frame each biome, and reads the code for what it sees. Neither channel is trusted on its own: a code quote counts only if it is text the source contains, and visual claims are checked against measured pixels where the property is measurable. A mutation test, in which we remove features by construction, shows that code-only judging gives full credit to four of five removed features, because their code remains in the file. Our judge cuts the points kept on removed features by a third (5.44 to 3.55 of 7.11), and what it still credits is mostly code that exists but never runs. We evaluate five frontier models: Claude Fable 5.1, GPT-6 Astra, Kimi K3, Grok 4.7 and Gemini 3.1 Pro. Code, prompt, tests and judge configuration are available at https://github.com/KrishBakshi/worldbench</summary>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-07T08:52:08Z</published>
+    <arxiv:primary_category term="cs.GR"/>
+    <author>
+      <name>Krish Bakshi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2304.10585v1</id>
+    <title>VREd: A Virtual Reality-Based Classroom for Online Education Using Unity3D WebGL</title>
+    <updated>2023-04-20T18:18:47Z</updated>
+    <link href="https://arxiv.org/abs/2304.10585v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2304.10585v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Virtual reality is the way of the future. The use of virtual reality is expanding over time across all sectors, from the entertainment industry to the military and space. VREd is a similar concept where a virtual reality-based classroom is used for online education where the user will have better interaction and more control. Unity3D and WebGL software have been used for implementation. Students or learners accustomed to contemporary technologies may find the traditional educational system unappealing because of its flaws. Incorporating the latest technologies can increase the curiosity and learning abilities of students. The system architecture of VREd is similar to that of an actual classroom, allowing both students and teachers to access all of the course materials and interact with one another using only an internet connection. The environment and the background are also customizable. Therefore, all the users can comfortably use the system and feel at home. We can create an effective educational system that raises educational quality by utilizing virtual reality.</summary>
+    <category term="cs.CY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-04-20T18:18:47Z</published>
+    <arxiv:comment>4 pages, 4 figures, 31 references</arxiv:comment>
+    <arxiv:primary_category term="cs.CY"/>
+    <author>
+      <name>Ratun Rahman</name>
+    </author>
+    <author>
+      <name>Md Rafid Islam</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.23609v1</id>
+    <title>Decomposing Browser Pipeline Architectures for DOM-Sourced Particle Effects: Worker Offload, WebGL, and WebAssembly</title>
+    <updated>2026-08-21T16:20:48Z</updated>
+    <link href="https://arxiv.org/abs/2608.23609v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.23609v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Local optimization does not necessarily yield end-to-end optimization in layered browser architectures. Teams often treat Web Workers, WebGL, and WebAssembly as interchangeable ways to "make it faster," yet each lever targets a different layer. We present a controlled architectural decomposition--using DOM-sourced particle pipelines as a concrete workload--of five particle pipelines (P1-P5), with an additional non-particle CSS-layer baseline (P0), that isolates thread placement, renderer choice, and simulation backend. Using a reproducible harness we measure interactive pacing, high-load end-to-end stress, and a simulation-only microbenchmark, plus same-host cross-browser / dual-GPU-class replication (Firefox 153+Intel UHD; Chrome 138+NVIDIA NVK) and an independent second-host slice on Google Colab (Chrome 150, Tesla T4, n=5). Four results stand out. (1) Worker offload improves interactive pacing on paper-primary Chrome (approx. 144 vs approx. 52 FPS; Cliff's delta=1, n=10). (2) AssemblyScript speeds the Chrome update kernel by about 1.5-1.6x on the primary host and approx. 1.85x on Colab T4 (sim-only). (3) Under approx. 250k WebGL particles the Chrome sim-only WASM win need not raise product FPS (P5&lt;=P4 on primary/Firefox; P5 approx. P4 on Colab T4); in-worker CPU phase timers show simulate still dominates the accounted budget, so the non-translation is not a simple "draw dominates CPU" story. (4) Renderer ranking and absolute margins vary across browser/GPU/host configurations. The contribution is bottleneck-aware architectural measurement: identify the dominant layer and test whether a layer win propagates to user-visible FPS.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-21T16:20:48Z</published>
+    <arxiv:comment>31 pages, 11 figures. Data and code: https://doi.org/10.5281/zenodo.21626647</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Hossein Asadi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.13274v1</id>
+    <title>CardioFit: A WebGL-Based Tool for Fast and Efficient Parameterization of Cardiac Action Potential Models to Fit User-Provided Data</title>
+    <updated>2025-04-17T18:33:32Z</updated>
+    <link href="https://arxiv.org/abs/2504.13274v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.13274v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Cardiac action potential models allow examination of a variety of cardiac dynamics, including how behavior may change under specific interventions. To study a specific scenario, including patient-specific cases, model parameter sets must be found that accurately reproduce the dynamics of interest. To facilitate this complex and time-consuming process, we present an interactive browser-based tool that uses the particle swarm optimization (PSO) algorithm implemented in JavaScript and taking advantage of the WebGL API for hardware acceleration. Our tool allows rapid customization and can find low-error fittings to user-provided voltage time series or action potential duration data from multiple cycle lengths in a few iterations (10-32), corresponding to a runtime of a few seconds on most machines. Additionally, our tool focuses on ease of use and flexibility, providing a webpage interface that allows users to select a subset of parameters to fit, set the range of values each parameter is allowed to assume, and control the PSO algorithm hyperparameters. We demonstrate our tool's utility by fitting a variety of models to different datasets, showing how convergence is affected by model choice, dataset properties, and PSO algorithmic settings, and explaining new insights gained about the physiological and dynamical roles of the model parameters.</summary>
+    <category term="cs.CE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-17T18:33:32Z</published>
+    <arxiv:comment>Darby I. Cairns and Maxfield R. Comstock contributed equally to this work</arxiv:comment>
+    <arxiv:primary_category term="cs.CE"/>
+    <author>
+      <name>Darby I. Cairns</name>
+      <arxiv:affiliation>School of Computational Science and Engineering, Georgia Institute of Technology, Atlanta, GA, United States</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Maxfield R. Comstock</name>
+      <arxiv:affiliation>School of Computational Science and Engineering, Georgia Institute of Technology, Atlanta, GA, United States</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Flavio H. Fenton</name>
+      <arxiv:affiliation>School of Physics, Georgia Institute of Technology, Atlanta, GA, United States</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Elizabeth M. Cherry</name>
+      <arxiv:affiliation>School of Computational Science and Engineering, Georgia Institute of Technology, Atlanta, GA, United States</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.1098/rsos.250048</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1098/rsos.250048" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2105.14362v2</id>
+    <title>Dash Sylvereye: A WebGL-powered Library for Dashboard-driven Visualization of Large Street Networks</title>
+    <updated>2023-09-30T12:31:21Z</updated>
+    <link href="https://arxiv.org/abs/2105.14362v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2105.14362v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>State-of-the-art open network visualization tools like Gephi, KeyLines, and Cytoscape are not suitable for studying street networks with thousands of roads since they do not support simultaneously polylines for edges, navigable maps, GPU-accelerated rendering, interactivity, and the means for visualizing multivariate data. To fill this gap, the present paper presents Dash Sylvereye: a new Python library to produce interactive visualizations of primal street networks on top of tiled web maps. Thanks to its integration with the Dash framework, Dash Sylvereye can be used to develop web dashboards around temporal and multivariate street data by coordinating the various elements of a Dash Sylvereye visualization with other plotting and UI components provided by the Dash framework. Additionally, Dash Sylvereye provides convenient functions to easily import OpenStreetMap street topologies obtained with the OSMnx library. Moreover, Dash Sylvereye uses WebGL for GPU-accelerated rendering when redrawing the road network. We conduct experiments to assess the performance of Dash Sylvereye on a commodity computer when exploiting software acceleration in terms of frames per second, CPU time, and frame duration. We show that Dash Sylvereye can offer fast panning speeds, close to 60 FPS, and CPU times below 20 ms, for street networks with thousands of edges, and above 24 FPS, and CPU times below 40 ms, for networks with dozens of thousands of edges. Additionally, we conduct a performance comparison against two state-of-the-art street visualization tools. We found Dash Sylvereye to be competitive when compared to the state-of-the-art visualization libraries Kepler.gl and city-roads. Finally, we describe a web dashboard application that exploits Dash Sylvereye for the analysis of a SUMO vehicle traffic simulation.</summary>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-05-29T19:39:18Z</published>
+    <arxiv:comment>Re-submitted to IEEE Access on Aug. 11, 2023. The interpretation of the results in Section V has been corrected, as a more in-depth analysis unveiled that the prior results are attributed to the software (CPU) acceleration capabilities of Dash Sylvereye. Additionally, the manuscript now features a performance comparison with Kepler.gl and city-roads</arxiv:comment>
+    <arxiv:primary_category term="cs.HC"/>
+    <author>
+      <name>Alberto Garcia-Robledo</name>
+    </author>
+    <author>
+      <name>Mahboobeh Zangiabady</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2312.11729v1</id>
+    <title>RenderCore -- a new WebGPU-based rendering engine for ROOT-EVE</title>
+    <updated>2023-12-18T22:07:24Z</updated>
+    <link href="https://arxiv.org/abs/2312.11729v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2312.11729v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>ROOT-Eve (REve), the new generation of the ROOT event-display module, uses a web server-client model to guarantee exact data translation from the experiments' data analysis frameworks to users' browsers. Data is then displayed in various views, including high-precision 2D and 3D graphics views, currently driven by THREE.js rendering engine based on WebGL technology. RenderCore, a computer graphics research-oriented rendering engine, has been integrated into REve to optimize rendering performance and enable the use of state-of-the-art techniques for object highlighting and object selection. It also allowed for the implementation of optimized instanced rendering through the usage of custom shaders and rendering pipeline modifications. To further the impact of this investment and ensure the long-term viability of REve, RenderCore is being refactored on top of WebGPU, the next-generation GPU interface for browsers that supports compute shaders, storage textures and introduces significant improvements in GPU utilization. This has led to optimization of interchange data formats, decreased server-client traffic, and improved offloading of data visualization algorithms to the GPU. FireworksWeb, a physics analysis-oriented event display of the CMS experiment, is used to demonstrate the results, focusing on high-granularity calorimeters and targeting high data-volume events of heavy-ion collisions and High-Luminosity LHC. The next steps and directions are also discussed.</summary>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-12-18T22:07:24Z</published>
+    <arxiv:primary_category term="hep-ex"/>
+    <author>
+      <name>Ciril Bohak</name>
+    </author>
+    <author>
+      <name>Dmytro Kovalskyi</name>
+    </author>
+    <author>
+      <name>Sergey Linev</name>
+    </author>
+    <author>
+      <name>Alja Mrak Tadel</name>
+    </author>
+    <author>
+      <name>Sebastien Strban</name>
+    </author>
+    <author>
+      <name>Matevz Tadel</name>
+    </author>
+    <author>
+      <name>Avi Yagil</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1712.02438v1</id>
+    <title>Real-time Video Processing in Web Applications</title>
+    <updated>2017-12-06T23:17:00Z</updated>
+    <link href="https://arxiv.org/abs/1712.02438v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1712.02438v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The OpenGL ES standard is implemented in modern desktop and mobile browsers through the WebGL API. This paper explores the potential for using OpenGL ES hardware acceleration for real time video processing in standard HTML5 applications. It analyses the WebGL performance across device types and compares it with the standard JavaScript and canvas performance.</summary>
+    <category term="cs.MM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-12-06T23:17:00Z</published>
+    <arxiv:comment>12th Romanian Human-Computer Interaction Conference, RoCHI 2015, Bucharest, Romania, September 24-25, 2015, http://rochi.utcluj.ro/articole/3/RoCHI-2015-Ionita.pdf</arxiv:comment>
+    <arxiv:primary_category term="cs.MM"/>
+    <arxiv:journal_ref>Cristian Ionita, Alexandru Barbulescu, Realtime Video Processing in Web Applications, 12th Romanian Human-Computer Interaction Conference, RoCHI 2015, Bucharest, Romania, September 24-25, 2015, p129-132</arxiv:journal_ref>
+    <author>
+      <name>Cristian Ionita</name>
+    </author>
+    <author>
+      <name>Alexandru Barbulescu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2009.09357v1</id>
+    <title>3D Modeling and WebVR Implementation using Azure Kinect, Open3D, and Three.js</title>
+    <updated>2020-09-20T05:45:36Z</updated>
+    <link href="https://arxiv.org/abs/2009.09357v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2009.09357v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper proposes a method of extracting an RGB-D image usingAzure Kinect, a depth camera, creating afragment,i.e., 6D images (RGBXYZ), usingOpen3D, creatingit as a point cloud object, and implementing webVR usingthree.js. Furthermore, it presents limitations and potentials for development.</summary>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-09-20T05:45:36Z</published>
+    <arxiv:primary_category term="cs.GR"/>
+    <author>
+      <name>Won Joon Yun</name>
+    </author>
+    <author>
+      <name>Joongheon Kim</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.01869v3</id>
+    <title>WorldCoder-Bench: Benchmarking Physically Grounded 3D World Synthesis</title>
+    <updated>2026-11-06T09:51:10Z</updated>
+    <link href="https://arxiv.org/abs/2606.01869v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.01869v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models (LLMs) are increasingly asked not only to write static interfaces, but to construct executable interactive worlds from natural language. Browser-native 3D, commonly built with Three.js, is a natural next frontier: generated programs must integrate assets, obey spatial and physical constraints, and keep user-facing controls synchronized with hidden runtime state. Existing web-generation benchmarks and evaluators, however, largely observe only pixels or DOM nodes, while the mechanics of a Three.js world unfold inside an opaque &lt;canvas&gt;. We introduce WorldCoder-Bench, a benchmark for autonomous, physically grounded 3D world synthesis. WorldCoder-Bench contains 2,026 expert-curated tasks across Simulation, Rendering, and Application scenarios, with optional .glb assets and hidden behavioral contracts. We further propose StateProbe, an execution-based protocol that probes generated programs in a controlled browser and verifies hidden, mutation-hardened contracts over runtime states and transitions. Beyond verification coverage, we report Return on Automation and Time Efficiency Multiplier to estimate quality-adjusted cost and time utility. The best verification coverage is 27.8% across nine models on WorldCoder-Benchcore and 19.9% across five on WorldCoder-Benchrob, with failures dominated by state-schema drift and broken interaction chains rather than missing scene elements. Utility metrics further show that cheap or fast models can still provide substantial value on easier domains. WorldCoder-Bench is available at https://github.com/shuolucs/WorldCoder-Bench.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-01T08:17:49Z</published>
+    <arxiv:comment>Accepted to NeurIPS 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Shuo Lu</name>
+    </author>
+    <author>
+      <name>Yinuo Xu</name>
+    </author>
+    <author>
+      <name>Kecheng Yu</name>
+    </author>
+    <author>
+      <name>Siru Jiang</name>
+    </author>
+    <author>
+      <name>Yongcan Yu</name>
+    </author>
+    <author>
+      <name>Yubin Wang</name>
+    </author>
+    <author>
+      <name>Haitao Yang</name>
+    </author>
+    <author>
+      <name>Yuxiang Zhang</name>
+    </author>
+    <author>
+      <name>Bin Wang</name>
+    </author>
+    <author>
+      <name>Ran He</name>
+    </author>
+    <author>
+      <name>Jian Liang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1406.3337v3</id>
+    <title>Evolutionary Robotics on the Web with WebGL and Javascript</title>
+    <updated>2014-07-11T01:20:24Z</updated>
+    <link href="https://arxiv.org/abs/1406.3337v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1406.3337v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Web-based applications are highly accessible to users, providing rich, interactive content while eliminating the need to install software locally. However, evolutionary robotics (ER) has faced challenges in this domain as web-based technologies have not been amenable to 3D physics simulations. Traditionally, physics-based simulations require a local installation and a high degree of user knowledge to configure an environment, but the emergence of Javascript-based physics engines enables complex simulations to be executed in web browsers. These developments create opportunities for ER research to reach new audiences by increasing accessibility. In this work, we introduce two web-based tools we have built to facilitate the exchange of ideas with other researchers as well as outreach to K-12 students and the general public. The first tool is intended to distribute and exchange ER research results, while the second is a completely browser-based implementation of an ER environment.</summary>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-06-12T19:49:16Z</published>
+    <arxiv:comment>Presented at WebAL-1: Workshop on Artificial Life and the Web 2014 (arXiv:1406.2507)</arxiv:comment>
+    <arxiv:primary_category term="cs.NE"/>
+    <author>
+      <name>Jared Moore</name>
+    </author>
+    <author>
+      <name>Anthony Clark</name>
+    </author>
+    <author>
+      <name>Philip McKinley</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.00279v1</id>
+    <title>WgPy: GPU-accelerated NumPy-like array library for web browsers</title>
+    <updated>2025-03-01T01:13:02Z</updated>
+    <link href="https://arxiv.org/abs/2503.00279v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.00279v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>To execute scientific computing programs such as deep learning at high speed, GPU acceleration is a powerful option. With the recent advancements in web technologies, interfaces like WebGL and WebGPU, which utilize GPUs on the client side of web applications, have become available. On the other hand, Pyodide, a Python runtime that operates on web browsers, allows web applications to be written in Python, but it can only utilize the CPU, leaving room for acceleration. Our proposed new library, WgPy, provides array computation capabilities on the GPU with a NumPy-compatible interface in the web browser. This library not only implements array operations such as matrix multiplication on WebGL and WebGPU, but also allows the users to write custom kernels that can run on GPUs with minimal syntax knowledge, allowing you to run a variety of algorithms with minimal overhead. WgPy also implements a special thread synchronization mechanism, which bridges asynchronous semantics of JavaScript with Python's synchronous semantics, allows code written for CuPy, the NumPy-compatible array library for CUDA, to run directly in a web browser. In experiments involving training a CNN model, it achieved processing at 95 times the speed compared to CPU execution.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-01T01:13:02Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Masatoshi Hidaka</name>
+    </author>
+    <author>
+      <name>Tatsuya Harada</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.23389v1</id>
+    <title>Rendering on Real Silicon: GPU Render-Timing as a Passive, AI-Resistant CAPTCHA Signal</title>
+    <updated>2026-07-25T23:10:24Z</updated>
+    <link href="https://arxiv.org/abs/2607.23389v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.23389v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Conventional CAPTCHAs pose puzzles that modern AI systems increasingly solve, while behavioral and cryptographic-attestation defenses carry privacy or enrollment costs. We investigate an orthogonal signal: the physical timing behavior of a client's GPU under a controlled WebGL rendering workload. Unlike WebGL fingerprinting, which hashes pixel output into a static device identifier, we measure render-timing dynamics to classify rather than identify, leaking no persistent identifier. We characterize the in-the-wild adversary with a 12-hour passive deployment (207 unsolicited requests; 86% automated; 85% of browser-claiming clients failed HTTP header-consistency checks). We then collect labeled GPU-timing samples through a single public endpoint exercised by real browsers (positive class, 13 distinct GPUs) and by keyed headless automation across a render-backend matrix (negative class). Software-rendered automation -- empirically the dominant real-world adversary -- separates from genuine GPUs by roughly 5x in mean render time. On a confound-controlled comparison (identical GPU family and browser engine, differing only in headless vs. interactive execution), headless automation on real hardware still exhibits a distinct timing signature, separating from human samples by 75-106% on frame jitter, timer-quantization ratio, and coefficient of variation. We report these as pilot-scale findings on a single GPU architecture and outline the cross-architecture collection required to establish generalization.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-25T23:10:24Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>David Noever</name>
+    </author>
+    <author>
+      <name>Forrest McKee</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.17498v1</id>
+    <title>Browsing Large Graphs with Tile Pyramids and Sleeve Routing in the Browser</title>
+    <updated>2026-05-17T15:16:19Z</updated>
+    <link href="https://arxiv.org/abs/2605.17498v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.17498v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a new way to visualize a large graph in the style of online geographic maps. The method builds a tile pyramid for semantic zoom: at every zoom level the labels of the highest-ranked nodes remain readable, just as the names of major geographical features stay readable on those maps.
+  The edges are routed by a method we call sleeve routing, which searches the dual graph of a Constrained Delaunay Triangulation to select a sequence of triangles through the free space, then applies the funnel algorithm to compute a shortest path inside the selected sleeve. We apply several heuristics to speed up the routing.
+  We implemented our approach in the WebGL renderer of MSAGLJS, an open-source TypeScript library for graph visualization in web browsers, with the entire pipeline running client-side, without a dedicated server. Our benchmark suite contains nine graphs with up to 32,768 nodes and 236,978 edges, and measures browser-side parsing, layout, routing, and tile-pyramid construction. The renderer's demo can be seen at https://microsoft.github.io/msagljs/renderer-webgl-sleeve/index.html.
+  MSAGLJS is available on GitHub (https://github.com/microsoft/msagljs) and as NPM packages (@msagl/core, @msagl/drawing, @msagl/parser, @msagl/renderer-svg, @msagl/renderer-webgl -- all on https://www.npmjs.com/).</summary>
+    <category term="cs.CG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-17T15:16:19Z</published>
+    <arxiv:comment>14 pages, 4 figures, 4 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.CG"/>
+    <author>
+      <name>Lev Nachmanson</name>
+    </author>
+    <author>
+      <name>Xiaoji Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.08536v1</id>
+    <title>3D4D: An Interactive, Editable, 4D World Model via 3D Video Generation</title>
+    <updated>2025-11-11T18:16:53Z</updated>
+    <link href="https://arxiv.org/abs/2511.08536v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.08536v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce 3D4D, an interactive 4D visualization framework that integrates WebGL with Supersplat rendering. It transforms static images and text into coherent 4D scenes through four core modules and employs a foveated rendering strategy for efficient, real-time multi-modal interaction. This framework enables adaptive, user-driven exploration of complex 4D environments. The project page and code are available at https://yunhonghe1021.github.io/NOVA/.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-11T18:16:53Z</published>
+    <arxiv:comment>Accepted by AAAI 2026 Demo Track</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Yunhong He</name>
+    </author>
+    <author>
+      <name>Zhengqing Yuan</name>
+    </author>
+    <author>
+      <name>Zhengzhong Tu</name>
+    </author>
+    <author>
+      <name>Yanfang Ye</name>
+    </author>
+    <author>
+      <name>Lichao Sun</name>
+    </author>
+  </entry>
+</feed>

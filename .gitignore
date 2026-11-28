@@ -6,3 +6,7 @@ __pycache__/
 # 本地虚拟环境
 venv/
 .env
+
+# 大体积论文 PDF（单独放缓存并同步云盘）
+**/raw_pdf/
+*.pdf

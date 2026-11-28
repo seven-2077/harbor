@@ -1,0 +1,574 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/Wh2FVzHWADYl/dlwvc0bbnSwv/o</id>
+  <title>arXiv Query: search_query=&amp;id_list=2610.10622,2604.02580,2411.03292,2403.03163,2610.10374,2610.02617,2406.09961,2508.17608,2403.01248,2510.12095,2403.09675,2310.12945,2306.09896,2608.00494,2511.08195,2506.13663,2312.01129&amp;start=0&amp;max_results=17</title>
+  <updated>2026-11-28T12:51:21Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=17&amp;id_list=2610.10622,2604.02580,2411.03292,2403.03163,2610.10374,2610.02617,2406.09961,2508.17608,2403.01248,2510.12095,2403.09675,2310.12945,2306.09896,2608.00494,2511.08195,2506.13663,2312.01129" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>17</opensearch:itemsPerPage>
+  <opensearch:totalResults>17</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2403.01248v1</id>
+    <title>SceneCraft: An LLM Agent for Synthesizing 3D Scene as Blender Code</title>
+    <updated>2024-03-02T16:16:26Z</updated>
+    <link href="https://arxiv.org/abs/2403.01248v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2403.01248v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper introduces SceneCraft, a Large Language Model (LLM) Agent converting text descriptions into Blender-executable Python scripts which render complex scenes with up to a hundred 3D assets. This process requires complex spatial planning and arrangement. We tackle these challenges through a combination of advanced abstraction, strategic planning, and library learning. SceneCraft first models a scene graph as a blueprint, detailing the spatial relationships among assets in the scene. SceneCraft then writes Python scripts based on this graph, translating relationships into numerical constraints for asset layout. Next, SceneCraft leverages the perceptual strengths of vision-language foundation models like GPT-V to analyze rendered images and iteratively refine the scene. On top of this process, SceneCraft features a library learning mechanism that compiles common script functions into a reusable library, facilitating continuous self-improvement without expensive LLM parameter tuning. Our evaluation demonstrates that SceneCraft surpasses existing LLM-based agents in rendering complex scenes, as shown by its adherence to constraints and favorable human assessments. We also showcase the broader application potential of SceneCraft by reconstructing detailed 3D scenes from the Sintel movie and guiding a video generative model with generated scenes as intermediary control signal.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-03-02T16:16:26Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Ziniu Hu</name>
+    </author>
+    <author>
+      <name>Ahmet Iscen</name>
+    </author>
+    <author>
+      <name>Aashi Jain</name>
+    </author>
+    <author>
+      <name>Thomas Kipf</name>
+    </author>
+    <author>
+      <name>Yisong Yue</name>
+    </author>
+    <author>
+      <name>David A. Ross</name>
+    </author>
+    <author>
+      <name>Cordelia Schmid</name>
+    </author>
+    <author>
+      <name>Alireza Fathi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2312.01129v3</id>
+    <title>ControlDreamer: Blending Geometry and Style in Text-to-3D</title>
+    <updated>2024-08-23T01:05:36Z</updated>
+    <link href="https://arxiv.org/abs/2312.01129v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2312.01129v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent advancements in text-to-3D generation have significantly contributed to the automation and democratization of 3D content creation. Building upon these developments, we aim to address the limitations of current methods in blending geometries and styles in text-to-3D generation. We introduce multi-view ControlNet, a novel depth-aware multi-view diffusion model trained on generated datasets from a carefully curated text corpus. Our multi-view ControlNet is then integrated into our two-stage pipeline, ControlDreamer, enabling text-guided generation of stylized 3D models. Additionally, we present a comprehensive benchmark for 3D style editing, encompassing a broad range of subjects, including objects, animals, and characters, to further facilitate research on diverse 3D generation. Our comparative analysis reveals that this new pipeline outperforms existing text-to-3D methods as evidenced by human evaluations and CLIP score metrics. Project page: https://controldreamer.github.io</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-12-02T13:04:54Z</published>
+    <arxiv:comment>Project page: https://controldreamer.github.io/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Yeongtak Oh</name>
+    </author>
+    <author>
+      <name>Jooyoung Choi</name>
+    </author>
+    <author>
+      <name>Yongsung Kim</name>
+    </author>
+    <author>
+      <name>Minjun Park</name>
+    </author>
+    <author>
+      <name>Chaehun Shin</name>
+    </author>
+    <author>
+      <name>Sungroh Yoon</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.02580v1</id>
+    <title>VoxelCodeBench: Benchmarking 3D World Modeling Through Code Generation</title>
+    <updated>2026-04-02T23:33:58Z</updated>
+    <link href="https://arxiv.org/abs/2604.02580v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.02580v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Evaluating code generation models for 3D spatial reasoning requires executing generated code in realistic environments and assessing outputs beyond surface-level correctness. We introduce a platform VoxelCode, for analyzing code generation capabilities for 3D understanding and environment creation. Our platform integrates natural language task specification, API-driven code execution in Unreal Engine, and a unified evaluation pipeline supporting both automated metrics and human assessment. To demonstrate its utility, we construct VoxelCodeBench, a benchmark of voxel manipulation tasks spanning three reasoning dimensions: symbolic interpretation, geometric construction, and artistic composition. Evaluating leading code generation models, we find that producing executable code is far easier than producing spatially correct outputs, with geometric construction and multi-object composition proving particularly challenging. By open-sourcing our platform and benchmark, we provide the community with extensible infrastructure for developing new 3D code generation benchmarks and probing spatial reasoning in future models.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-02T23:33:58Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Yan Zheng</name>
+    </author>
+    <author>
+      <name>Florian Bordes</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2403.03163v3</id>
+    <title>Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering</title>
+    <updated>2025-02-09T04:22:26Z</updated>
+    <link href="https://arxiv.org/abs/2403.03163v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2403.03163v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Generative AI has made rapid advancements in recent years, achieving unprecedented capabilities in multimodal understanding and code generation. This can enable a new paradigm of front-end development in which multimodal large language models (MLLMs) directly convert visual designs into code implementations. In this work, we construct Design2Code - the first real-world benchmark for this task. Specifically, we manually curate 484 diverse real-world webpages as test cases and develop a set of automatic evaluation metrics to assess how well current multimodal LLMs can generate the code implementations that directly render into the given reference webpages, given the screenshots as input. We also complement automatic metrics with comprehensive human evaluations to validate the performance ranking. To rigorously benchmark MLLMs, we test various multimodal prompting methods on frontier models such as GPT-4o, GPT-4V, Gemini, and Claude. Our fine-grained break-down metrics indicate that models mostly lag in recalling visual elements from the input webpages and generating correct layout designs.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-03-05T17:56:27Z</published>
+    <arxiv:comment>NAACL 2025; The first two authors contributed equally</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Chenglei Si</name>
+    </author>
+    <author>
+      <name>Yanzhe Zhang</name>
+    </author>
+    <author>
+      <name>Ryan Li</name>
+    </author>
+    <author>
+      <name>Zhengyuan Yang</name>
+    </author>
+    <author>
+      <name>Ruibo Liu</name>
+    </author>
+    <author>
+      <name>Diyi Yang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.13663v1</id>
+    <title>DesignCoder: Hierarchy-Aware and Self-Correcting UI Code Generation with Large Language Models</title>
+    <updated>2025-06-16T16:20:43Z</updated>
+    <link href="https://arxiv.org/abs/2506.13663v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.13663v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multimodal large language models (MLLMs) have streamlined front-end interface development by automating code generation. However, these models also introduce challenges in ensuring code quality. Existing approaches struggle to maintain both visual consistency and functional completeness in the generated components. Moreover, they lack mechanisms to assess the fidelity and correctness of the rendered pages. To address these issues, we propose DesignCoder, a novel hierarchical-aware and self-correcting automated code generation framework. Specifically, we introduce UI Grouping Chains, which enhance MLLMs' capability to understand and predict complex nested UI hierarchies. Subsequently, DesignCoder employs a hierarchical divide-and-conquer approach to generate front-end code. Finally, we incorporate a self-correction mechanism to improve the model's ability to identify and rectify errors in the generated code. Extensive evaluations on a dataset of UI mockups collected from both open-source communities and industry projects demonstrate that DesignCoder outperforms state-of-the-art baselines in React Native, a widely adopted UI framework. Our method achieves a 37.63%, 9.52%, 12.82% performance increase in visual similarity metrics (MSE, CLIP, SSIM) and significantly improves code structure similarity in terms of TreeBLEU, Container Match, and Tree Edit Distance by 30.19%, 29.31%, 24.67%. Furthermore, we conducted a user study with professional developers to assess the quality and practicality of the generated code. Results indicate that DesignCoder aligns with industry best practices, demonstrating high usability, readability, and maintainability. Our approach provides an efficient and practical solution for agile front-end development, enabling development teams to focus more on core functionality and product innovation.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-16T16:20:43Z</published>
+    <arxiv:comment>11 pages,6 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Yunnong Chen</name>
+    </author>
+    <author>
+      <name>Shixian Ding</name>
+    </author>
+    <author>
+      <name>YingYing Zhang</name>
+    </author>
+    <author>
+      <name>Wenkai Chen</name>
+    </author>
+    <author>
+      <name>Jinzhou Du</name>
+    </author>
+    <author>
+      <name>Lingyun Sun</name>
+    </author>
+    <author>
+      <name>Liuqing Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.00494v1</id>
+    <title>TaPR: Test-Aware Policy Refinement for Feedback-Conditioned Code Generation</title>
+    <updated>2026-08-01T07:35:06Z</updated>
+    <link href="https://arxiv.org/abs/2608.00494v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.00494v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-turn code agents rely on execution feedback to repair incorrect programs, yet standard reinforcement learning paradigms optimize and evaluate policy performance primarily using single-shot outcome rewards. This misalignment conflates initial code generation with feedback-driven refinement, discards granular execution signals across intermediate turns, and fails to evaluate whether the policy actually acquires self-repair capabilities. We propose Test-aware Policy Refinement (TaPR), a framework that transforms execution feedback into a dense per-turn test-pass-ratio reward under a consistent multi-turn interaction protocol. Across six models on 219 code-generation problems from LiveCodeBench, TaPR improves the pooled three-turn success rate (Pass@3) by 2.44 percentage points. In the predefined 7B/8B high-headroom slice, pooled accuracy increases from 30.25% to 33.56% (+3.31 pp), with 42 improvements and 13 regressions in paired trials. On a matched Qwen3-8B ablation, the dense reward supplies nonzero feedback in all of the first ten steps and reaches a higher Hard-subset peak than outcome-only GRPO within the tested budget, although GRPO nearly matches pooled Pass@3 by step 300. Our primary contribution is a reward-decomposition framework and a turn-aware evaluation protocol that decouple first-shot generation quality from multi-turn repair competence.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-01T07:35:06Z</published>
+    <arxiv:comment>9 pages, 3 figures, 3 tables. Aofan Liu and Jingxiang Meng contributed equally; Fangxin Liu and Yongbiao Chen are corresponding authors</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Aofan Liu</name>
+    </author>
+    <author>
+      <name>Jingxiang Meng</name>
+    </author>
+    <author>
+      <name>Fangxin Liu</name>
+    </author>
+    <author>
+      <name>Yongbiao Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.09961v2</id>
+    <title>ChartMimic: Evaluating LMM's Cross-Modal Reasoning Capability via Chart-to-Code Generation</title>
+    <updated>2025-02-28T13:33:00Z</updated>
+    <link href="https://arxiv.org/abs/2406.09961v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.09961v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce a new benchmark, ChartMimic, aimed at assessing the visually-grounded code generation capabilities of large multimodal models (LMMs). ChartMimic utilizes information-intensive visual charts and textual instructions as inputs, requiring LMMs to generate the corresponding code for chart rendering. ChartMimic includes 4,800 human-curated (figure, instruction, code) triplets, which represent the authentic chart use cases found in scientific papers across various domains (e.g., Physics, Computer Science, Economics, etc). These charts span 18 regular types and 4 advanced types, diversifying into 201 subcategories. Furthermore, we propose multi-level evaluation metrics to provide an automatic and thorough assessment of the output code and the rendered charts. Unlike existing code generation benchmarks, ChartMimic places emphasis on evaluating LMMs' capacity to harmonize a blend of cognitive capabilities, encompassing visual understanding, code generation, and cross-modal reasoning. The evaluation of $3$ proprietary models and 14 open-weight models highlights the substantial challenges posed by ChartMimic. Even the advanced GPT-4o, InternVL2-Llama3-76B only achieved an average score across Direct Mimic and Customized Mimic tasks of 82.2 and 61.6, respectively, indicating significant room for improvement. We anticipate that ChartMimic will inspire the development of LMMs, advancing the pursuit of artificial general intelligence.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-14T12:10:51Z</published>
+    <arxiv:comment>Accepted to ICLR 2025. Data and code are available at https://github.com/ChartMimic/ChartMimic</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Cheng Yang</name>
+    </author>
+    <author>
+      <name>Chufan Shi</name>
+    </author>
+    <author>
+      <name>Yaxin Liu</name>
+    </author>
+    <author>
+      <name>Bo Shui</name>
+    </author>
+    <author>
+      <name>Junjie Wang</name>
+    </author>
+    <author>
+      <name>Mohan Jing</name>
+    </author>
+    <author>
+      <name>Linran Xu</name>
+    </author>
+    <author>
+      <name>Xinyu Zhu</name>
+    </author>
+    <author>
+      <name>Siheng Li</name>
+    </author>
+    <author>
+      <name>Yuxiang Zhang</name>
+    </author>
+    <author>
+      <name>Gongye Liu</name>
+    </author>
+    <author>
+      <name>Xiaomei Nie</name>
+    </author>
+    <author>
+      <name>Deng Cai</name>
+    </author>
+    <author>
+      <name>Yujiu Yang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.12095v1</id>
+    <title>IL3D: A Large-Scale Indoor Layout Dataset for LLM-Driven 3D Scene Generation</title>
+    <updated>2025-10-14T03:02:33Z</updated>
+    <link href="https://arxiv.org/abs/2510.12095v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.12095v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this study, we present IL3D, a large-scale dataset meticulously designed for large language model (LLM)-driven 3D scene generation, addressing the pressing demand for diverse, high-quality training data in indoor layout design. Comprising 27,816 indoor layouts across 18 prevalent room types and a library of 29,215 high-fidelity 3D object assets, IL3D is enriched with instance-level natural language annotations to support robust multimodal learning for vision-language tasks. We establish rigorous benchmarks to evaluate LLM-driven scene generation. Experimental results show that supervised fine-tuning (SFT) of LLMs on IL3D significantly improves generalization and surpasses the performance of SFT on other datasets. IL3D offers flexible multimodal data export capabilities, including point clouds, 3D bounding boxes, multiview images, depth maps, normal maps, and semantic masks, enabling seamless adaptation to various visual tasks. As a versatile and robust resource, IL3D significantly advances research in 3D scene generation and embodied intelligence, by providing high-fidelity scene data to support environment perception tasks of embodied agents.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-14T03:02:33Z</published>
+    <arxiv:comment>9 pages main paper; 15 pages references and appendix</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Wenxu Zhou</name>
+    </author>
+    <author>
+      <name>Kaixuan Nie</name>
+    </author>
+    <author>
+      <name>Hang Du</name>
+    </author>
+    <author>
+      <name>Dong Yin</name>
+    </author>
+    <author>
+      <name>Wei Huang</name>
+    </author>
+    <author>
+      <name>Siqiang Guo</name>
+    </author>
+    <author>
+      <name>Xiaobo Zhang</name>
+    </author>
+    <author>
+      <name>Pengbo Hu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.10374v1</id>
+    <title>TaoD2C-Bench: Benchmarking MLLMs for Industrial UI Code Generation Beyond Visual Fidelity</title>
+    <updated>2026-10-07T16:38:10Z</updated>
+    <link href="https://arxiv.org/abs/2610.10374v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.10374v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A key challenge for multimodal large language models (MLLMs) is moving beyond visual recognition to constraint-aware cross-modal reasoning. This involves combining visual cues with information from other modalities to understand elements' relationships under domain-specific rules. This challenge is acutely evident in industrial design-to-code (D2C), which converts user interface (UI) designs into code and requires MLLMs to connect design images with disorganized layer metadata, infer component and layout implementation requirements, and realize them in code under target-library constraints. However, these capabilities remain insufficiently evaluated in realistic industrial settings. To fill this gap, we present TaoD2C-Bench, a benchmark for evaluating MLLMs' ability to generate UI code that satisfies implementation requirements in industrial applications. The TaoD2C dataset consists of 2,861 production designs from 17 commercial platforms with 97,652 expert annotations across four categories: Component, Group, Alignment, and Position. These annotations distinguish required constraints from permitted implementation choices. TaoD2C-Bench defines three tasks: end-to-end UI code generation, requirement inference, and requirement realization. Evaluating eight MLLMs reveals substantial gaps in generating UI code that satisfies implementation requirements, alongside distinct performance profiles in inference and realization. We further show that MLLMs' visual reconstruction ability does not necessarily imply an ability to generate code that meets these requirements. We release TaoD2C to support research on industrial UI code generation.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-07T16:38:10Z</published>
+    <arxiv:comment>26 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Chengwei Shi</name>
+    </author>
+    <author>
+      <name>Yunnong Chen</name>
+    </author>
+    <author>
+      <name>Tingting Zhou</name>
+    </author>
+    <author>
+      <name>Qiang Lu</name>
+    </author>
+    <author>
+      <name>Shiyu Yue</name>
+    </author>
+    <author>
+      <name>Xinyuan Hu</name>
+    </author>
+    <author>
+      <name>Jianfang Ru</name>
+    </author>
+    <author>
+      <name>Liuqing Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2310.12945v2</id>
+    <title>3D-GPT: Procedural 3D Modeling with Large Language Models</title>
+    <updated>2024-05-29T01:35:15Z</updated>
+    <link href="https://arxiv.org/abs/2310.12945v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2310.12945v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In the pursuit of efficient automated content creation, procedural generation, leveraging modifiable parameters and rule-based systems, emerges as a promising approach. Nonetheless, it could be a demanding endeavor, given its intricate nature necessitating a deep understanding of rules, algorithms, and parameters. To reduce workload, we introduce 3D-GPT, a framework utilizing large language models~(LLMs) for instruction-driven 3D modeling. 3D-GPT positions LLMs as proficient problem solvers, dissecting the procedural 3D modeling tasks into accessible segments and appointing the apt agent for each task. 3D-GPT integrates three core agents: the task dispatch agent, the conceptualization agent, and the modeling agent. They collaboratively achieve two objectives. First, it enhances concise initial scene descriptions, evolving them into detailed forms while dynamically adapting the text based on subsequent instructions. Second, it integrates procedural generation, extracting parameter values from enriched text to effortlessly interface with 3D software for asset creation. Our empirical investigations confirm that 3D-GPT not only interprets and executes instructions, delivering reliable results but also collaborates effectively with human designers. Furthermore, it seamlessly integrates with Blender, unlocking expanded manipulation possibilities. Our work highlights the potential of LLMs in 3D modeling, offering a basic framework for future advancements in scene generation and animation.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-19T17:41:48Z</published>
+    <arxiv:comment>Project page: https://chuny1.github.io/3DGPT/3dgpt.html</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Chunyi Sun</name>
+    </author>
+    <author>
+      <name>Junlin Han</name>
+    </author>
+    <author>
+      <name>Weijian Deng</name>
+    </author>
+    <author>
+      <name>Xinlong Wang</name>
+    </author>
+    <author>
+      <name>Zishan Qin</name>
+    </author>
+    <author>
+      <name>Stephen Gould</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.17608v2</id>
+    <title>ChartMaster: Advancing Chart-to-Code Generation with Real-World Charts and Chart Similarity Reinforcement Learning</title>
+    <updated>2025-09-28T06:18:42Z</updated>
+    <link href="https://arxiv.org/abs/2508.17608v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.17608v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The chart-to-code generation task requires MLLMs to convert chart images into executable code. This task faces two main challenges: limited data diversity and the difficulty of maintaining visual consistency between generated charts and the original ones. Existing datasets mainly rely on synthetic seed data to prompt GPT models for code generation, resulting in homogeneous samples that limit model generalization to real-world chart styles. To address this, we propose ReChartPrompt, leveraging real-world, human-designed charts extracted from arXiv papers as prompts. By harnessing the rich content and diverse visual styles of arXiv charts, we construct ReChartPrompt-240K, a large-scale and highly diverse dataset that better reflects realistic chart variations. For the second challenge, although SFT improves code understanding by optimizing next-token prediction, it does not provide direct supervision on visual features. As a result, it often fails to guarantee that the generated charts visually match the original ones. To address this, we propose ChartSimRL, a GRPO-based reinforcement learning algorithm guided by a novel chart similarity reward. This reward consists of two components: attribute similarity, which measures the overlap of chart attributes like layout and color between the generated and original charts, and visual similarity, which evaluates overall visual features, including texture, using convolutional neural networks. Unlike traditional text-based rewards, our reward accounts for the multimodal nature of the chart-to-code generation task, significantly enhancing the model's ability to accurately reproduce charts. Integrating ReChartPrompt and ChartSimRL, we develop the ChartMaster model, achieving SOTA results among 7B-parameter models and rivaling GPT-4o on various chart-to-code benchmarks. All resources are available at https://github.com/WentaoTan/ChartMaster.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-25T02:32:56Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Wentao Tan</name>
+    </author>
+    <author>
+      <name>Qiong Cao</name>
+    </author>
+    <author>
+      <name>Chao Xue</name>
+    </author>
+    <author>
+      <name>Yibing Zhan</name>
+    </author>
+    <author>
+      <name>Changxing Ding</name>
+    </author>
+    <author>
+      <name>Xiaodong He</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.02617v1</id>
+    <title>WebUIProof: Benchmarking WebUI Code Generators with UI-Agent Execution Harness</title>
+    <updated>2026-10-02T00:17:11Z</updated>
+    <link href="https://arxiv.org/abs/2610.02617v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.02617v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Evaluating WebUI code generation at scale is difficult: outputs may compile and look plausible yet fail under user interaction, and prior benchmarks largely rely on free-form prompts with static checks (build success, screenshots) that miss functional correctness. We introduce WebUIProof, an execution-oriented benchmark that provides structured specifications and dense, executable interaction tests for WebUI generation across two task families: general WebUIs (e.g., dashboards, game, interactive tools) and 3D interactive simulation (e.g., particle/galaxy systems, physics dynamics). WebUIProof includes a UI-agent harness that runs executable interaction tests in a headless browser using an iterative plan--act--observe loop: it locates DOM elements, performs actions, observes resulting UI/DOM changes, and checks the specified assertions. We evaluate across eight commercial LLMs and observe frequent failures on interaction-based requirements even when pages render successfully, especially on 3D simulation interfaces. Finally, we show the UI-agent harness can provide outcome-level training signals. Training compact models (e.g., Qwen2.5 14B and MIMO 7B) with RL rewards derived from executable interaction tests improves functional completion while reducing build failures.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-02T00:17:11Z</published>
+    <arxiv:comment>43 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Yun-Yun Tsai</name>
+    </author>
+    <author>
+      <name>Yuning Mao</name>
+    </author>
+    <author>
+      <name>Shiqi Wang</name>
+    </author>
+    <author>
+      <name>Junfeng Yang</name>
+    </author>
+    <author>
+      <name>Sinong Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.03292v3</id>
+    <title>Interaction2Code: Benchmarking MLLM-based Interactive Webpage Code Generation from Interactive Prototyping</title>
+    <updated>2026-03-01T04:44:05Z</updated>
+    <link href="https://arxiv.org/abs/2411.03292v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.03292v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multimodal Large Language Models (MLLMs) have demonstrated remarkable performance on the design-to-code task, i.e., generating UI code from UI mock-ups. However, existing benchmarks only contain static web pages for evaluation and ignore the dynamic interaction, limiting the practicality, usability and user engagement of the generated webpages.
+  To bridge these gaps, we present the first systematic investigation of MLLMs in generating interactive webpages. Specifically, we formulate the Interaction-to-Code task and establish the Interaction2Code benchmark, encompassing 127 unique webpages and 374 distinct interactions across 15 webpage types and 31 interaction categories. Through comprehensive experiments utilizing state-of-the-art (SOTA) MLLMs, evaluated via both automatic metrics and human assessments, we identify four critical limitations of MLLM on Interaction-to-Code task: (1) inadequate generation of interaction compared with full page, (2) prone to ten types of failure, (3) poor performance on visually subtle interactions, and (4) insufficient undestanding on interaction when limited to single-modality visual descriptions. To address these limitations, we propose four enhancement strategies: Interactive Element Highlighting, Failureaware Prompting (FAP), Visual Saliency Enhancement, and Visual-Textual Descriptions Combination, all aiming at improving MLLMs' performance on the Interaction-toCode task. The Interaction2Code benchmark and code are available in https://github. com/WebPAI/Interaction2Code.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-05T17:40:03Z</published>
+    <arxiv:comment>Published in the Proceedings of the 40th IEEE/ACM International Conference on Automated Software Engineering (ASE 2025)</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Jingyu Xiao</name>
+    </author>
+    <author>
+      <name>Yuxuan Wan</name>
+    </author>
+    <author>
+      <name>Yintong Huo</name>
+    </author>
+    <author>
+      <name>Zixin Wang</name>
+    </author>
+    <author>
+      <name>Xinyi Xu</name>
+    </author>
+    <author>
+      <name>Wenxuan Wang</name>
+    </author>
+    <author>
+      <name>Zhiyao Xu</name>
+    </author>
+    <author>
+      <name>Yuhang Wang</name>
+    </author>
+    <author>
+      <name>Michael R. Lyu</name>
+    </author>
+    <arxiv:doi>10.1109/ASE63991.2025.00028</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/ASE63991.2025.00028" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2306.09896v5</id>
+    <title>Is Self-Repair a Silver Bullet for Code Generation?</title>
+    <updated>2024-02-02T18:31:34Z</updated>
+    <link href="https://arxiv.org/abs/2306.09896v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2306.09896v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models have shown remarkable aptitude in code generation, but still struggle to perform complex tasks. Self-repair -- in which the model debugs and repairs its own code -- has recently become a popular way to boost performance in these settings. However, despite its increasing popularity, existing studies of self-repair have been limited in scope; in many settings, its efficacy thus remains poorly understood. In this paper, we analyze Code Llama, GPT-3.5 and GPT-4's ability to perform self-repair on problems taken from HumanEval and APPS. We find that when the cost of carrying out repair is taken into account, performance gains are often modest, vary a lot between subsets of the data, and are sometimes not present at all. We hypothesize that this is because self-repair is bottlenecked by the model's ability to provide feedback on its own code; using a stronger model to artificially boost the quality of the feedback, we observe substantially larger performance gains. Similarly, a small-scale study in which we provide GPT-4 with feedback from human participants suggests that even for the strongest models, self-repair still lags far behind what can be achieved with human-level debugging.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-06-16T15:13:17Z</published>
+    <arxiv:comment>Accepted to ICLR 2024. Added additional Code Llama experiments and fixed a data processing error harming Code Llama's reported self-repair performance on HumanEval</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Theo X. Olausson</name>
+    </author>
+    <author>
+      <name>Jeevana Priya Inala</name>
+    </author>
+    <author>
+      <name>Chenglong Wang</name>
+    </author>
+    <author>
+      <name>Jianfeng Gao</name>
+    </author>
+    <author>
+      <name>Armando Solar-Lezama</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2403.09675v1</id>
+    <title>Open-Universe Indoor Scene Generation using LLM Program Synthesis and Uncurated Object Databases</title>
+    <updated>2024-02-05T01:59:31Z</updated>
+    <link href="https://arxiv.org/abs/2403.09675v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2403.09675v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a system for generating indoor scenes in response to text prompts. The prompts are not limited to a fixed vocabulary of scene descriptions, and the objects in generated scenes are not restricted to a fixed set of object categories -- we call this setting indoor scene generation. Unlike most prior work on indoor scene generation, our system does not require a large training dataset of existing 3D scenes. Instead, it leverages the world knowledge encoded in pre-trained large language models (LLMs) to synthesize programs in a domain-specific layout language that describe objects and spatial relations between them. Executing such a program produces a specification of a constraint satisfaction problem, which the system solves using a gradient-based optimization scheme to produce object positions and orientations. To produce object geometry, the system retrieves 3D meshes from a database. Unlike prior work which uses databases of category-annotated, mutually-aligned meshes, we develop a pipeline using vision-language models (VLMs) to retrieve meshes from massive databases of un-annotated, inconsistently-aligned meshes. Experimental evaluations show that our system outperforms generative models trained on 3D data for traditional, closed-universe scene generation tasks; it also outperforms a recent LLM-based layout generation method on open-universe scene generation.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-02-05T01:59:31Z</published>
+    <arxiv:comment>See ancillary files for link to supplemental material</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Rio Aguina-Kang</name>
+    </author>
+    <author>
+      <name>Maxim Gumin</name>
+    </author>
+    <author>
+      <name>Do Heon Han</name>
+    </author>
+    <author>
+      <name>Stewart Morris</name>
+    </author>
+    <author>
+      <name>Seung Jean Yoo</name>
+    </author>
+    <author>
+      <name>Aditya Ganeshan</name>
+    </author>
+    <author>
+      <name>R. Kenny Jones</name>
+    </author>
+    <author>
+      <name>Qiuhong Anna Wei</name>
+    </author>
+    <author>
+      <name>Kailiang Fu</name>
+    </author>
+    <author>
+      <name>Daniel Ritchie</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.08195v4</id>
+    <title>UI2Code^N: UI-to-Code Generation as Interactive Visual Optimization</title>
+    <updated>2026-06-10T16:57:17Z</updated>
+    <link href="https://arxiv.org/abs/2511.08195v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.08195v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>UI-to-code aims to translate UI screenshots into executable front-end code. Despite progress with vision-language models (VLMs), most existing methods formulate UI-to-code as a single-pass generation, which mismatches real-world UI development that is inherently iterative and feedback-driven. We reformulate UI-to-code as an interactive visual optimization problem, where code generation is embedded in a closed-loop process of execution, visual inspection, and iterative refinement driven by rendered visual feedback. To address the non-differentiability of visual objectives and the noise of absolute visual evaluators, we propose Relative Visual Policy Optimization (RVPO), a preference-based reinforcement learning method that optimizes relative visual rankings among rendered candidates under execution feedback. We instantiate this paradigm in UI2Code^N, an open-source 9B model trained via continual pre-training, supervised fine-tuning, and reinforcement learning. Experiments demonstrate state-of-the-art performance on UI drafting, UI polishing, and UI editing benchmarks, even outperforming larger models, with performance consistently improving through iterative visual optimization. Our code and models are available at https://github.com/zai-org/UI2Code_N.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-11T13:00:09Z</published>
+    <arxiv:comment>27 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Zhen Yang</name>
+    </author>
+    <author>
+      <name>Wenyi Hong</name>
+    </author>
+    <author>
+      <name>Mingde Xu</name>
+    </author>
+    <author>
+      <name>Xinyue Fan</name>
+    </author>
+    <author>
+      <name>Weihan Wang</name>
+    </author>
+    <author>
+      <name>Jiale Cheng</name>
+    </author>
+    <author>
+      <name>Xiaotao Gu</name>
+    </author>
+    <author>
+      <name>Jie Tang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.10622v1</id>
+    <title>WorldBench: Evaluating LLMs on Three.js Voxel World Generation</title>
+    <updated>2026-10-07T08:52:08Z</updated>
+    <link href="https://arxiv.org/abs/2610.10622v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.10622v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models can now write complete, interactive 3D worlds as code, but grading those worlds automatically is unreliable. Existing judges take one view of the output: a vision-language model scores a few rendered snapshots, or a language model reads the source. On worlds written by five frontier models we find that the two views disagree on 32% of required items, mostly code that no frame shows, and that fixed views miss small close-up contents. We present WorldBench, a benchmark and judge for open-ended, LLM-generated Three.js worlds. From one prompt describing a floating voxel island with ten biomes, physics, and day/night and seasonal cycles, the judge explores the running world, controlling its clock, orbiting it, and sending a navigator agent to frame each biome, and reads the code for what it sees. Neither channel is trusted on its own: a code quote counts only if it is text the source contains, and visual claims are checked against measured pixels where the property is measurable. A mutation test, in which we remove features by construction, shows that code-only judging gives full credit to four of five removed features, because their code remains in the file. Our judge cuts the points kept on removed features by a third (5.44 to 3.55 of 7.11), and what it still credits is mostly code that exists but never runs. We evaluate five frontier models: Claude Fable 5.1, GPT-6 Astra, Kimi K3, Grok 4.7 and Gemini 3.1 Pro. Code, prompt, tests and judge configuration are available at https://github.com/KrishBakshi/worldbench</summary>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-07T08:52:08Z</published>
+    <arxiv:primary_category term="cs.GR"/>
+    <author>
+      <name>Krish Bakshi</name>
+    </author>
+  </entry>
+</feed>

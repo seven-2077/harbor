@@ -1,0 +1,530 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/keCV7KwH2ib1y3NsoOoDuQlYzLs</id>
+  <title>arXiv Query: search_query=all:"chart" AND all:"code generation" AND all:"evaluation"&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-28T12:50:05Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22chart%22+AND+(all:%22code+generation%22+AND+all:%22evaluation%22)&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>29</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2406.09961v2</id>
+    <title>ChartMimic: Evaluating LMM's Cross-Modal Reasoning Capability via Chart-to-Code Generation</title>
+    <updated>2025-02-28T13:33:00Z</updated>
+    <link href="https://arxiv.org/abs/2406.09961v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.09961v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce a new benchmark, ChartMimic, aimed at assessing the visually-grounded code generation capabilities of large multimodal models (LMMs). ChartMimic utilizes information-intensive visual charts and textual instructions as inputs, requiring LMMs to generate the corresponding code for chart rendering. ChartMimic includes 4,800 human-curated (figure, instruction, code) triplets, which represent the authentic chart use cases found in scientific papers across various domains (e.g., Physics, Computer Science, Economics, etc). These charts span 18 regular types and 4 advanced types, diversifying into 201 subcategories. Furthermore, we propose multi-level evaluation metrics to provide an automatic and thorough assessment of the output code and the rendered charts. Unlike existing code generation benchmarks, ChartMimic places emphasis on evaluating LMMs' capacity to harmonize a blend of cognitive capabilities, encompassing visual understanding, code generation, and cross-modal reasoning. The evaluation of $3$ proprietary models and 14 open-weight models highlights the substantial challenges posed by ChartMimic. Even the advanced GPT-4o, InternVL2-Llama3-76B only achieved an average score across Direct Mimic and Customized Mimic tasks of 82.2 and 61.6, respectively, indicating significant room for improvement. We anticipate that ChartMimic will inspire the development of LMMs, advancing the pursuit of artificial general intelligence.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-14T12:10:51Z</published>
+    <arxiv:comment>Accepted to ICLR 2025. Data and code are available at https://github.com/ChartMimic/ChartMimic</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Cheng Yang</name>
+    </author>
+    <author>
+      <name>Chufan Shi</name>
+    </author>
+    <author>
+      <name>Yaxin Liu</name>
+    </author>
+    <author>
+      <name>Bo Shui</name>
+    </author>
+    <author>
+      <name>Junjie Wang</name>
+    </author>
+    <author>
+      <name>Mohan Jing</name>
+    </author>
+    <author>
+      <name>Linran Xu</name>
+    </author>
+    <author>
+      <name>Xinyu Zhu</name>
+    </author>
+    <author>
+      <name>Siheng Li</name>
+    </author>
+    <author>
+      <name>Yuxiang Zhang</name>
+    </author>
+    <author>
+      <name>Gongye Liu</name>
+    </author>
+    <author>
+      <name>Xiaomei Nie</name>
+    </author>
+    <author>
+      <name>Deng Cai</name>
+    </author>
+    <author>
+      <name>Yujiu Yang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.17608v2</id>
+    <title>ChartMaster: Advancing Chart-to-Code Generation with Real-World Charts and Chart Similarity Reinforcement Learning</title>
+    <updated>2025-09-28T06:18:42Z</updated>
+    <link href="https://arxiv.org/abs/2508.17608v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.17608v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The chart-to-code generation task requires MLLMs to convert chart images into executable code. This task faces two main challenges: limited data diversity and the difficulty of maintaining visual consistency between generated charts and the original ones. Existing datasets mainly rely on synthetic seed data to prompt GPT models for code generation, resulting in homogeneous samples that limit model generalization to real-world chart styles. To address this, we propose ReChartPrompt, leveraging real-world, human-designed charts extracted from arXiv papers as prompts. By harnessing the rich content and diverse visual styles of arXiv charts, we construct ReChartPrompt-240K, a large-scale and highly diverse dataset that better reflects realistic chart variations. For the second challenge, although SFT improves code understanding by optimizing next-token prediction, it does not provide direct supervision on visual features. As a result, it often fails to guarantee that the generated charts visually match the original ones. To address this, we propose ChartSimRL, a GRPO-based reinforcement learning algorithm guided by a novel chart similarity reward. This reward consists of two components: attribute similarity, which measures the overlap of chart attributes like layout and color between the generated and original charts, and visual similarity, which evaluates overall visual features, including texture, using convolutional neural networks. Unlike traditional text-based rewards, our reward accounts for the multimodal nature of the chart-to-code generation task, significantly enhancing the model's ability to accurately reproduce charts. Integrating ReChartPrompt and ChartSimRL, we develop the ChartMaster model, achieving SOTA results among 7B-parameter models and rivaling GPT-4o on various chart-to-code benchmarks. All resources are available at https://github.com/WentaoTan/ChartMaster.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-25T02:32:56Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Wentao Tan</name>
+    </author>
+    <author>
+      <name>Qiong Cao</name>
+    </author>
+    <author>
+      <name>Chao Xue</name>
+    </author>
+    <author>
+      <name>Yibing Zhan</name>
+    </author>
+    <author>
+      <name>Changxing Ding</name>
+    </author>
+    <author>
+      <name>Xiaodong He</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.32413v1</id>
+    <title>IChart2Code: Benchmarking Multimodal Large Language Models for Interactive Chart Code Generation</title>
+    <updated>2026-09-26T09:40:57Z</updated>
+    <link href="https://arxiv.org/abs/2609.32413v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.32413v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Interactive chart code generation requires models to reproduce a reference chart's appearance and underlying data and correctly implement the state changes triggered by specified user interactions. Existing chart-to-code benchmarks focus on static outputs and lack task representations or evaluation protocols for interaction specification, browser execution, and post-interaction verification. We introduce IChart2Code, a benchmark comprising 377 tasks across 20 chart forms and 13 data families, with 1209 interaction requirements in six families. Each task provides a reference screenshot, task-local data, and natural-language interaction requirements, with executable HTML/JavaScript code as the target output. We further develop a browser-based evaluation protocol with an Executability gate and three rubric-guided dimensions: Data Fidelity, Static Visual Correctness, and Interaction Correctness. The protocol tests runtime viability, consistency with task-local data, fidelity of the initial rendering to the reference screenshot, and interaction-induced state changes in a sandboxed browser. A rubric-guided MLLM judge evaluates task-specific items for the three scored dimensions using the collected browser observations and achieves an overall item-level F1 score of 0.8844 against adjudicated human labels. We also propose TRAIL, a trajectory-guided dual-agent framework for interactive chart code generation. An Inspector derives task-specific inspection checks, executes them in the browser, and uses the resulting trajectories to diagnose failures and produce structured repair feedback. Averaged across four MLLMs, TRAIL improves the four evaluation dimensions over direct prompting by 7.89, 4.98, 3.45, and 4.47 percentage points, respectively.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-26T09:40:57Z</published>
+    <arxiv:comment>9 pages, 3 figures, 5 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Xu Zhang</name>
+    </author>
+    <author>
+      <name>Hongzhang Zheng</name>
+    </author>
+    <author>
+      <name>Zhili Huang</name>
+    </author>
+    <author>
+      <name>Yaoyi Wang</name>
+    </author>
+    <author>
+      <name>Ling Xu</name>
+    </author>
+    <author>
+      <name>Sheng Huang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.31345v1</id>
+    <title>Beyond Static Charts: Benchmarking Interactive Chart-to-Code Generation for MLLMs</title>
+    <updated>2026-11-23T17:55:38Z</updated>
+    <link href="https://arxiv.org/abs/2611.31345v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.31345v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In recent years, multimodal large language models (MLLMs) have achieved significant progress in chart-to-code generation. However, existing benchmarks mainly focus on static charts, overlooking interactive charts that enable richer and more expressive data exploration. Unlike static chart-to-code generation, which emphasizes visual consistency, interactive chart-to-code evaluation targets behavioral consistency, requiring chart states to evolve correctly under sequences of user interactions, thereby rendering traditional one-step evaluation paradigms ineffective. To address this gap, we introduce ChartInt, the first benchmark specifically designed for interactive chart-to-code generation. ChartInt consists of 2,779 carefully annotated examples covering common interaction patterns such as hover, highlight, and tooltips. Additionally, ChartInt incorporates editing tasks such as data updates, style adjustments, and cross-chart style transfer to expand real-world application scenarios. To enable reliable evaluation of interaction behavior, we propose a preset state snapshot protocol that predefines target interaction states and deterministically triggers interaction events, transforming dynamic behaviors into reproducible evaluation targets. Based on this protocol, we design a multi-dimensional evaluation framework measuring semantic and stylistic consistency. Experiments show that while current MLLMs perform well on static charts, their performance drops significantly on interactive tasks, highlighting the need for interaction-aware benchmarks.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-23T17:55:38Z</published>
+    <arxiv:comment>ACM WSDM 2027 (Main Track), Our code and data are available at https://github.com/bianyh/ChartInt</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Yuhan Bian</name>
+    </author>
+    <author>
+      <name>Haoyu Liu</name>
+    </author>
+    <author>
+      <name>Siyu Li</name>
+    </author>
+    <author>
+      <name>Hanpei Guo</name>
+    </author>
+    <author>
+      <name>Jingrong Gao</name>
+    </author>
+    <author>
+      <name>Zhixu Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.25804v1</id>
+    <title>RealChart2Code: Advancing Chart-to-Code Generation with Real Data and Multi-Task Evaluation</title>
+    <updated>2026-03-26T18:11:46Z</updated>
+    <link href="https://arxiv.org/abs/2603.25804v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.25804v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Vision-Language Models (VLMs) have demonstrated impressive capabilities in code generation across various domains. However, their ability to replicate complex, multi-panel visualizations from real-world data remains largely unassessed. To address this gap, we introduce \textbf{\texttt{RealChart2Code}}, a new large-scale benchmark with over 2,800 instances grounded in authentic datasets and featuring tasks with clear analytical intent. Crucially, it is the first benchmark to systematically evaluate chart generation from large-scale raw data and assess iterative code refinement in a multi-turn conversational setting. Our comprehensive evaluation of 14 leading VLMs on \texttt{RealChart2Code} reveals significant performance degradation compared to simpler benchmarks, highlighting their struggles with complex plot structures and authentic data. Our analysis uncovers a substantial performance gap between proprietary and open-weight models and confirms that even state-of-the-art VLMs often fail to accurately replicate intricate, multi-panel charts. These findings provide valuable insights into the current limitations of VLMs and guide future research directions. We release the benchmark and code at \url{https://github.com/Speakn0w/RealChart2Code}.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-26T18:11:46Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Jiajun Zhang</name>
+    </author>
+    <author>
+      <name>Yuying Li</name>
+    </author>
+    <author>
+      <name>Zhixun Li</name>
+    </author>
+    <author>
+      <name>Xingyu Guo</name>
+    </author>
+    <author>
+      <name>Jingzhuo Wu</name>
+    </author>
+    <author>
+      <name>Leqi Zheng</name>
+    </author>
+    <author>
+      <name>Yiran Yang</name>
+    </author>
+    <author>
+      <name>Jianke Zhang</name>
+    </author>
+    <author>
+      <name>Qingbin Li</name>
+    </author>
+    <author>
+      <name>Shannan Yan</name>
+    </author>
+    <author>
+      <name>Zhetong Li</name>
+    </author>
+    <author>
+      <name>Changguo Jia</name>
+    </author>
+    <author>
+      <name>Junfei Wu</name>
+    </author>
+    <author>
+      <name>Zilei Wang</name>
+    </author>
+    <author>
+      <name>Qiang Liu</name>
+    </author>
+    <author>
+      <name>Liang Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.10880v2</id>
+    <title>Chart Specification: Structural Representations for Incentivizing VLM Reasoning in Chart-to-Code Generation</title>
+    <updated>2026-08-03T17:34:50Z</updated>
+    <link href="https://arxiv.org/abs/2602.10880v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.10880v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Vision-Language Models (VLMs) have shown promise in generating plotting code from chart images, yet achieving structural fidelity remains challenging. Existing approaches largely rely on supervised fine-tuning, encouraging surface-level token imitation rather than faithful modeling of underlying chart structure, which often leads to hallucinated or semantically inconsistent outputs. We propose Chart Specification, a structured intermediate representation that shifts training from text imitation to semantically grounded supervision. Chart Specification filters syntactic noise to construct a structurally balanced training set and supports a Spec-Align Reward that provides fine-grained, verifiable feedback on structural correctness, enabling reinforcement learning to enforce consistent plotting logic. Experiments on three public benchmarks show that our method consistently outperforms prior approaches. With only 3K training samples, we achieve strong data efficiency, surpassing leading baselines by up to 61.7% on complex benchmarks, and scaling to 4K samples establishes new state-of-the-art results across all evaluated metrics. Overall, our results demonstrate that precise structural supervision offers an efficient pathway to high-fidelity chart-to-code generation. Code and dataset are available at: https://github.com/Mighten/chart-specification-paper</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-11T14:08:06Z</published>
+    <arxiv:comment>Accepted by Neurocomputing</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Minggui He</name>
+    </author>
+    <author>
+      <name>Mingchen Dai</name>
+    </author>
+    <author>
+      <name>Jian Zhang</name>
+    </author>
+    <author>
+      <name>Yilun Liu</name>
+    </author>
+    <author>
+      <name>Shimin Tao</name>
+    </author>
+    <author>
+      <name>Pufan Zeng</name>
+    </author>
+    <author>
+      <name>Osamu Yoshie</name>
+    </author>
+    <author>
+      <name>Yuya Ieiri</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.24210v1</id>
+    <title>ChartJudgeBench: Evaluating LMM Judges for Chart-to-Code Generation</title>
+    <updated>2026-09-21T07:29:46Z</updated>
+    <link href="https://arxiv.org/abs/2609.24210v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.24210v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Building strong chart-to-code systems increasingly relies on reinforcement learning, whose effectiveness depends critically on the quality of the reward signal. Large Multimodal Models (LMMs) play a natural critical role in jointly assessing chart visual appearance and task requirements. They are therefore increasingly used as visual critics and reward models, yet their reliability as judges remains largely unexplored. To this end, we introduce ChartJudgeBench, a diagnostic vision-language benchmark for assessing LMM judges in chart-to-code workflows. It includes 1,003 Chart Perception Alignment (CPA) instances for pairwise chart comparison and 650 Chart Reasoning Judgment (CRJ) instances for binary Accept/Reject verification in Chart Reproduction and Chart Editing. Together, these tasks emulate the core judging decisions required in agentic refinement and RL-based chart optimization. Our evaluation of strong LMMs reveals four systematic limitations: (i) positional bias in pairwise comparison, (ii) a strong tendency to overpredict Accept, (iii) difficulty in matching visual styles and aesthetics, and (iv) an unexpected leniency bias in RL-trained models. These findings show that current LMM judges require explicit reliability validation before being used as critics or reward models in chart-to-code optimization. The code and data are available on ChartJudgeBench.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-21T07:29:46Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Lijian Wu</name>
+    </author>
+    <author>
+      <name>Henry Hengyuan Zhao</name>
+    </author>
+    <author>
+      <name>Zijian Zhang</name>
+    </author>
+    <author>
+      <name>Jiahao Tang</name>
+    </author>
+    <author>
+      <name>Jiajun Wu</name>
+    </author>
+    <author>
+      <name>Alex Jinpeng Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.02906v2</id>
+    <title>Boosting Chart-to-Code Generation in MLLM via Dual Preference-Guided Refinement</title>
+    <updated>2025-08-20T14:56:28Z</updated>
+    <link href="https://arxiv.org/abs/2504.02906v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.02906v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Translating chart images into executable plotting scripts-referred to as the chart-to-code generation task-requires Multimodal Large Language Models (MLLMs) to perform fine-grained visual parsing, precise code synthesis, and robust cross-modal reasoning. However, this task is inherently under-constrained: multiple valid code implementations can produce the same visual chart, and evaluation must consider both code correctness and visual fidelity across diverse dimensions. This makes it difficult to learn accurate and generalizable mappings through standard supervised fine-tuning. To address these challenges, we propose a dual preference-guided refinement framework that combines a feedback-driven, dual-modality reward mechanism with iterative preference learning. Our approach introduces a structured variant generation strategy and a visual reward model to efficiently produce high-quality, aspect-aware preference pairs-making preference collection scalable and supervision more targeted. These preferences are used in an offline reinforcement learning setup to optimize the model toward multi-dimensional fidelity. Experimental results show that our framework significantly enhances the performance of general-purpose open-source MLLMs, enabling them to generate high-quality plotting code that rivals specialized chart-centric models and even some proprietary systems. The code and datasets are publicly available at https://github.com/Zhihan72/Chart2Code.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-03T07:51:20Z</published>
+    <arxiv:comment>Accepted by ACM MM 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Zhihan Zhang</name>
+    </author>
+    <author>
+      <name>Yixin Cao</name>
+    </author>
+    <author>
+      <name>Lizi Liao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.04726v6</id>
+    <title>What You See Is What You Get: Observation-Aligned Supervision for Chart-to-Code Generation</title>
+    <updated>2026-10-28T04:52:46Z</updated>
+    <link href="https://arxiv.org/abs/2607.04726v6" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.04726v6" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Chart-to-code generation is commonly trained through supervised fine-tuning on reference plotting scripts, implicitly treating the gold code as a fully observable target. However, many chart programs contain latent variables that cannot be uniquely recovered from the rendered image. We identify this latent-observation mismatch in four forms across five chart types: aggregation-induced mismatch, where raw samples are reduced to box statistics or histogram bin masses; normalization-induced mismatch, where absolute scale is removed in pie charts; projection-induced mismatch, where 3D information is lost through 2D rendering; and level-set-induced mismatch, where a scalar field is observable only through selected contour lines. These mismatches introduce target ambiguity and require models to generate information unsupported by the image. We propose Observation-Aligned Supervision, which replaces latent variables with visually constrained quantities. And we study fixed-view 3D scatter and contour charts through controlled experiments. Across VLMs, observation-aligned supervision generally improves observable recovery end-to-end and under both-executable evaluation. Against compact analytic contour formulas, end-to-end performance declines despite better conditional boundary recovery in both-exec setting, suggesting a trade-off with representational compactness.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-06T06:53:40Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Tianhao Niu</name>
+    </author>
+    <author>
+      <name>Qingfu Zhu</name>
+    </author>
+    <author>
+      <name>Wanxiang Che</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.13757v1</id>
+    <title>COMPASS: A Multi-Dimensional Benchmark for Evaluating Code Generation in Large Language Models</title>
+    <updated>2025-08-19T11:55:07Z</updated>
+    <link href="https://arxiv.org/abs/2508.13757v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.13757v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Current code generation benchmarks focus primarily on functional correctness while overlooking two critical aspects of real-world programming: algorithmic efficiency and code quality. We introduce COMPASS (COdility's Multi-dimensional Programming ASSessment), a comprehensive evaluation framework that assesses code generation across three dimensions: correctness, efficiency, and quality. COMPASS consists of 50 competitive programming problems from real Codility competitions, providing authentic human baselines from 393,150 submissions. Unlike existing benchmarks that treat algorithmically inefficient solutions identically to optimal ones provided they pass test cases, COMPASS systematically evaluates runtime efficiency and code quality using industry-standard analysis tools. Our evaluation of three leading reasoning-enhanced models, Anthropic Claude Opus 4, Google Gemini 2.5 Pro, and OpenAI O4-Mini-High, reveals that models achieving high correctness scores do not necessarily produce efficient algorithms or maintainable code. These findings highlight the importance of evaluating more than just correctness to truly understand the real-world capabilities of code generation models. COMPASS serves as a guiding framework, charting a path for future research toward AI systems that are robust, reliable, and ready for production use.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-19T11:55:07Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>James Meaden</name>
+    </author>
+    <author>
+      <name>Michał Jarosz</name>
+    </author>
+    <author>
+      <name>Piotr Jodłowski</name>
+    </author>
+    <author>
+      <name>Grigori Melnik</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2507.19492v1</id>
+    <title>ChartGen: Scaling Chart Understanding Via Code-Guided Synthetic Chart Generation</title>
+    <updated>2025-05-31T02:35:38Z</updated>
+    <link href="https://arxiv.org/abs/2507.19492v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.19492v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Chart-to-code reconstruction -- the task of recovering executable plotting scripts from chart images -- provides important insights into a model's ability to ground data visualizations in precise, machine-readable form. Yet many existing multimodal benchmarks largely focus primarily on answering questions about charts or summarizing them. To bridge this gap, we present ChartGen, a fully-automated pipeline for code-guided synthetic chart generation. Starting from seed chart images, ChartGen (i) prompts a vision-language model (VLM) to reconstruct each image into a python script, and (ii) iteratively augments that script with a code-oriented large language model (LLM). Using ChartGen, we create 222.5K unique chart-image code pairs from 13K seed chart images, and present an open-source synthetic chart dataset covering 27 chart types, 11 plotting libraries, and multiple data modalities (image, code, text, CSV, DocTags). From this corpus, we curate a held-out chart-to-code evaluation subset of 4.3K chart image-code pairs, and evaluate six open-weight VLMs (3B - 26B parameters), highlighting substantial room for progress. We release the pipeline, prompts, and the dataset to help accelerate efforts towards robust chart understanding and vision-conditioned code generation: https://github.com/SD122025/ChartGen/</summary>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-31T02:35:38Z</published>
+    <arxiv:primary_category term="cs.HC"/>
+    <author>
+      <name>Jovana Kondic</name>
+    </author>
+    <author>
+      <name>Pengyuan Li</name>
+    </author>
+    <author>
+      <name>Dhiraj Joshi</name>
+    </author>
+    <author>
+      <name>Zexue He</name>
+    </author>
+    <author>
+      <name>Shafiq Abedin</name>
+    </author>
+    <author>
+      <name>Jennifer Sun</name>
+    </author>
+    <author>
+      <name>Ben Wiesel</name>
+    </author>
+    <author>
+      <name>Eli Schwartz</name>
+    </author>
+    <author>
+      <name>Ahmed Nassar</name>
+    </author>
+    <author>
+      <name>Bo Wu</name>
+    </author>
+    <author>
+      <name>Assaf Arbelle</name>
+    </author>
+    <author>
+      <name>Aude Oliva</name>
+    </author>
+    <author>
+      <name>Dan Gutfreund</name>
+    </author>
+    <author>
+      <name>Leonid Karlinsky</name>
+    </author>
+    <author>
+      <name>Rogerio Feris</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.01017v3</id>
+    <title>ChartAnchor: Chart Grounding with Structural-Semantic Fidelity</title>
+    <updated>2026-01-30T09:29:52Z</updated>
+    <link href="https://arxiv.org/abs/2512.01017v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.01017v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent advances in multimodal large language models (MLLMs) highlight the need for benchmarks that rigorously evaluate structured chart comprehension. Chart grounding refers to the bidirectional alignment between a chart's visual appearance and its structured semantics. This task requires models to produce a symbolic specification that faithfully captures the chart's visual and structural intent, while also recovering the underlying tabular data with precise values and relationships. Chart grounding directly reflects a model's capabilities in numerical reasoning, multimodal alignment, and structural reconstruction, and has several important real-world applications. Existing benchmarks, constrained by narrow chart diversity, isolated tasks, and incomplete evaluation frameworks, fail to holistically assess grounding. To address this, we propose ChartAnchor, a comprehensive benchmark of 8k+ chart-table-code triples spanning 30 chart types drawn from diverse real-world and augmented sources. ChartAnchor introduces two complementary tasks: chart-to-code generation and controlled chart-to-table reconstruction, enabling cross-validation of visual and numerical fidelity. A multi-level evaluation framework integrates semantic validation, stylistic analysis, and perceptual metrics to assess both structural and content-level correctness. Extensive experiments on MLLMs reveal critical limitations in numerical precision and code synthesis, emphasizing the need for structured reasoning beyond surface-level perception. By unifying symbolic and data-driven grounding, ChartAnchor establishes a rigorous foundation for chart grounding, offering meaningful insights for advancing MLLMs in scientific, financial, and industrial domains.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-30T18:28:09Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Xinhang Li</name>
+    </author>
+    <author>
+      <name>Jingbo Zhou</name>
+    </author>
+    <author>
+      <name>Pengfei Luo</name>
+    </author>
+    <author>
+      <name>Yixiong Xiao</name>
+    </author>
+    <author>
+      <name>Tong Xu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.07186v1</id>
+    <title>START: Spatial and Textual Learning for Chart Understanding</title>
+    <updated>2025-12-08T05:43:14Z</updated>
+    <link href="https://arxiv.org/abs/2512.07186v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.07186v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Chart understanding is crucial for deploying multimodal large language models (MLLMs) in real-world scenarios such as analyzing scientific papers and technical reports. Unlike natural images, charts pair a structured visual layout (spatial property) with an underlying data representation (textual property) -- grasping both is essential for precise, fine-grained chart reasoning. Motivated by this observation, we propose START, the Spatial and Textual learning for chART understanding. Specifically, we introduce (i) chart-element grounding and (ii) chart-to-code generation to strengthen an MLLM's understanding of both chart visual layout and data details. To facilitate spatial and textual learning, we propose the START-Dataset generated with a novel data-generation pipeline that first leverages an MLLM to translate real chart images into executable chart code, recovering the underlying data representation while preserving the visual distribution of real-world charts. We then evolve the code with a Large Language Model (LLM) to ascertain the positions of chart elements that capture the chart's visual structure, addressing challenges that existing methods cannot handle. To evaluate a model's ability to understand chart spatial structures, we propose the Chart Spatial understanding Benchmark (CS-Bench), filling a critical gap in comprehensive chart understanding evaluation. Leveraging spatial and textual learning, START delivers consistent gains across model sizes and benchmarks over the base models and surpasses prior state-of-the-art by a clear margin. Code, data and models will be publicly available.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-08T05:43:14Z</published>
+    <arxiv:comment>WACV2026 Camera Ready</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Zhuoming Liu</name>
+    </author>
+    <author>
+      <name>Xiaofeng Gao</name>
+    </author>
+    <author>
+      <name>Feiyang Niu</name>
+    </author>
+    <author>
+      <name>Qiaozi Gao</name>
+    </author>
+    <author>
+      <name>Liu Liu</name>
+    </author>
+    <author>
+      <name>Robinson Piramuthu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.17932v5</id>
+    <title>From Charts to Code: A Hierarchical Benchmark for Multimodal Models</title>
+    <updated>2026-09-30T10:39:25Z</updated>
+    <link href="https://arxiv.org/abs/2510.17932v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.17932v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce Chart2Code, a new benchmark for evaluating the chart understanding and code generation capabilities of large multimodal models (LMMs). Chart2Code is explicitly designed from a user-driven perspective, capturing diverse real-world scenarios and progressively increasing task difficulty. It consists of three levels: Level 1 (Chart Reproduction) reproduces charts from a reference figure and user query; Level 2 (Chart Editing) involves complex modifications such as changing chart types or adding elements; and Level 3 (Long-Table to Chart Generation) requires models to transform long, information-dense tables into faithful charts following user instructions. To our knowledge, this is the first hierarchical benchmark that reflects practical chart2code usage while systematically scaling task complexity. In total, Chart2Code contains 2,023 tasks across 22 chart types, paired with multi-level evaluation metrics that assess both code correctness and the visual fidelity of rendered charts. We benchmark 25 state-of-the-art (SoTA) LMMs, including both proprietary and the latest open-source models such as GPT-5, Qwen2.5-VL, InternVL3/3.5, MiMo-VL, and Seed-1.6-VL. Experimental results demonstrate that even the SoTA model GPT-5 averages only 0.57 on code-based evaluation and 0.22 on chart-quality assessment across the editing tasks, underscoring the difficulty of Chart2Code. We anticipate this benchmark will drive advances in multimodal reasoning and foster the development of more robust and general-purpose LMMs. Our code and data are available on Chart2Code.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-20T15:11:56Z</published>
+    <arxiv:comment>This work has been accepted by ACL 2026 Main</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Jiahao Tang</name>
+    </author>
+    <author>
+      <name>Henry Hengyuan Zhao</name>
+    </author>
+    <author>
+      <name>Lijian Wu</name>
+    </author>
+    <author>
+      <name>Zijian Zhang</name>
+    </author>
+    <author>
+      <name>Yifei Tao</name>
+    </author>
+    <author>
+      <name>Dongxing Mao</name>
+    </author>
+    <author>
+      <name>Yang Wan</name>
+    </author>
+    <author>
+      <name>Jingru Tan</name>
+    </author>
+    <author>
+      <name>Min Zeng</name>
+    </author>
+    <author>
+      <name>Min Li</name>
+    </author>
+    <author>
+      <name>Alex Jinpeng Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.11307v2</id>
+    <title>Vision2Code: A Multi-Domain Benchmark for Evaluating Image-to-Code Generation</title>
+    <updated>2026-10-09T16:51:01Z</updated>
+    <link href="https://arxiv.org/abs/2605.11307v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.11307v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study whether vision-language models (VLMs) can reconstruct structured, graphics-based images by writing executable code to generate them. Existing benchmarks on image-to-code generation are generally limited in the domains they cover, rely on reference source code for evaluation, and do not provide metrics to quantify domain-specific issues. To address this, we introduce Vision2Code, a multi-domain, reference-code-free benchmark containing 539 test examples from 15 different datasets, spanning charts and plots, geometry, graphs, scientific diagrams, documents and 3D spatial scenes. Evaluation is done by executing the generated programs and comparing their rendered outputs to the source images using dataset- and domain-specific rubrics for a VLM judge. We find that the final scores obtained in this manner have substantially higher correlation with human ratings than those obtained via generic VLM rubrics or standard pixel-based, embedding-based or perceptual similarity metrics. We further demonstrate the reliability of our evaluation under repeated sampling from the VLM judges, varying rubric weights, and in the presence of controlled errors. Our results highlight the variability across domains of existing image-to-code generation models, with accuracy on charts and graphs being significantly higher than other domains. Lastly, we demonstrate the utility of our scoring method for rejection sampling of generated programs for fine-tuning, improving Qwen3.5-9B by 16% and Phi-4-MM by 28% compared to their base checkpoints. Our code and data are publicly available at https://image2code.github.io/vision2code/.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-11T22:50:12Z</published>
+    <arxiv:comment>Project page: https://image2code.github.io/vision2code/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Ajay Vikram Periasami</name>
+    </author>
+    <author>
+      <name>Junlin Wang</name>
+    </author>
+    <author>
+      <name>Bhuwan Dhingra</name>
+    </author>
+  </entry>
+</feed>

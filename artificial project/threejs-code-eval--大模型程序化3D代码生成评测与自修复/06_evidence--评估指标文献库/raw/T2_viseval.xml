@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/qR9ZjenGi2TSPSr+tP9eJW8Z6Cw</id>
+  <title>arXiv Query: search_query=ti:"VisEval"&amp;id_list=&amp;start=0&amp;max_results=5</title>
+  <updated>2026-11-28T12:51:13Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=ti:%22VisEval%22&amp;start=0&amp;max_results=5&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>5</opensearch:itemsPerPage>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2407.00981v2</id>
+    <title>VisEval: A Benchmark for Data Visualization in the Era of Large Language Models</title>
+    <updated>2024-08-07T09:52:44Z</updated>
+    <link href="https://arxiv.org/abs/2407.00981v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2407.00981v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Translating natural language to visualization (NL2VIS) has shown great promise for visual data analysis, but it remains a challenging task that requires multiple low-level implementations, such as natural language processing and visualization design. Recent advancements in pre-trained large language models (LLMs) are opening new avenues for generating visualizations from natural language. However, the lack of a comprehensive and reliable benchmark hinders our understanding of LLMs' capabilities in visualization generation. In this paper, we address this gap by proposing a new NL2VIS benchmark called VisEval. Firstly, we introduce a high-quality and large-scale dataset. This dataset includes 2,524 representative queries covering 146 databases, paired with accurately labeled ground truths. Secondly, we advocate for a comprehensive automated evaluation methodology covering multiple dimensions, including validity, legality, and readability. By systematically scanning for potential issues with a number of heterogeneous checkers, VisEval provides reliable and trustworthy evaluation outcomes. We run VisEval on a series of state-of-the-art LLMs. Our evaluation reveals prevalent challenges and delivers essential insights for future advancements.</summary>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-07-01T05:35:30Z</published>
+    <arxiv:primary_category term="cs.HC"/>
+    <author>
+      <name>Nan Chen</name>
+    </author>
+    <author>
+      <name>Yuge Zhang</name>
+    </author>
+    <author>
+      <name>Jiahang Xu</name>
+    </author>
+    <author>
+      <name>Kan Ren</name>
+    </author>
+    <author>
+      <name>Yuqing Yang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2108.05015v4</id>
+    <title>VisEvent: Reliable Object Tracking via Collaboration of Frame and Event Flows</title>
+    <updated>2023-09-21T06:50:36Z</updated>
+    <link href="https://arxiv.org/abs/2108.05015v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2108.05015v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Different from visible cameras which record intensity images frame by frame, the biologically inspired event camera produces a stream of asynchronous and sparse events with much lower latency. In practice, visible cameras can better perceive texture details and slow motion, while event cameras can be free from motion blurs and have a larger dynamic range which enables them to work well under fast motion and low illumination. Therefore, the two sensors can cooperate with each other to achieve more reliable object tracking. In this work, we propose a large-scale Visible-Event benchmark (termed VisEvent) due to the lack of a realistic and scaled dataset for this task. Our dataset consists of 820 video pairs captured under low illumination, high speed, and background clutter scenarios, and it is divided into a training and a testing subset, each of which contains 500 and 320 videos, respectively. Based on VisEvent, we transform the event flows into event images and construct more than 30 baseline methods by extending current single-modality trackers into dual-modality versions. More importantly, we further build a simple but effective tracking algorithm by proposing a cross-modality transformer, to achieve more effective feature fusion between visible and event data. Extensive experiments on the proposed VisEvent dataset, FE108, COESOT, and two simulated datasets (i.e., OTB-DVS and VOT-DVS), validated the effectiveness of our model. The dataset and source code have been released on: \url{https://github.com/wangxiao5791509/VisEvent_SOT_Benchmark}.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-08-11T03:55:12Z</published>
+    <arxiv:comment>Accepted by IEEE Transactions on Cybernetics</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Xiao Wang</name>
+    </author>
+    <author>
+      <name>Jianing Li</name>
+    </author>
+    <author>
+      <name>Lin Zhu</name>
+    </author>
+    <author>
+      <name>Zhipeng Zhang</name>
+    </author>
+    <author>
+      <name>Zhe Chen</name>
+    </author>
+    <author>
+      <name>Xin Li</name>
+    </author>
+    <author>
+      <name>Yaowei Wang</name>
+    </author>
+    <author>
+      <name>Yonghong Tian</name>
+    </author>
+    <author>
+      <name>Feng Wu</name>
+    </author>
+  </entry>
+</feed>

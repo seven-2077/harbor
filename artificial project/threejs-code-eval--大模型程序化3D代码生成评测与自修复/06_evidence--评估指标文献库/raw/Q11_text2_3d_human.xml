@@ -1,0 +1,249 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/DsHkSN3HsqOVPyoD27Oi8MD+eek</id>
+  <title>arXiv Query: search_query=all:"text-to-3D" AND all:"human evaluation"&amp;id_list=&amp;start=0&amp;max_results=12</title>
+  <updated>2026-11-28T12:50:43Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22text-to-3D%22+AND+all:%22human+evaluation%22&amp;start=0&amp;max_results=12&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>12</opensearch:itemsPerPage>
+  <opensearch:totalResults>9</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2312.01129v3</id>
+    <title>ControlDreamer: Blending Geometry and Style in Text-to-3D</title>
+    <updated>2024-08-23T01:05:36Z</updated>
+    <link href="https://arxiv.org/abs/2312.01129v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2312.01129v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent advancements in text-to-3D generation have significantly contributed to the automation and democratization of 3D content creation. Building upon these developments, we aim to address the limitations of current methods in blending geometries and styles in text-to-3D generation. We introduce multi-view ControlNet, a novel depth-aware multi-view diffusion model trained on generated datasets from a carefully curated text corpus. Our multi-view ControlNet is then integrated into our two-stage pipeline, ControlDreamer, enabling text-guided generation of stylized 3D models. Additionally, we present a comprehensive benchmark for 3D style editing, encompassing a broad range of subjects, including objects, animals, and characters, to further facilitate research on diverse 3D generation. Our comparative analysis reveals that this new pipeline outperforms existing text-to-3D methods as evidenced by human evaluations and CLIP score metrics. Project page: https://controldreamer.github.io</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-12-02T13:04:54Z</published>
+    <arxiv:comment>Project page: https://controldreamer.github.io/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Yeongtak Oh</name>
+    </author>
+    <author>
+      <name>Jooyoung Choi</name>
+    </author>
+    <author>
+      <name>Yongsung Kim</name>
+    </author>
+    <author>
+      <name>Minjun Park</name>
+    </author>
+    <author>
+      <name>Chaehun Shin</name>
+    </author>
+    <author>
+      <name>Sungroh Yoon</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2412.01765v2</id>
+    <title>Planning and Reasoning with 3D Deformable Objects for Hierarchical Text-to-3D Robotic Shaping</title>
+    <updated>2025-03-03T20:13:37Z</updated>
+    <link href="https://arxiv.org/abs/2412.01765v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2412.01765v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deformable object manipulation remains a key challenge in developing autonomous robotic systems that can be successfully deployed in real-world scenarios. In this work, we explore the challenges of deformable object manipulation through the task of sculpting clay into 3D shapes. We propose the first coarse-to-fine autonomous sculpting system in which the sculpting agent first selects how many and where to place discrete chunks of clay into the workspace to create a coarse shape, and then iteratively refines the shape with sequences of deformation actions. We leverage large language models for sub-goal generation, and train a point cloud region-based action model to predict robot actions from the desired point cloud sub-goals. Additionally, our method is the first autonomous sculpting system that is a real-world text-to-3D shaping pipeline without any explicit 3D goals or sub-goals provided to the system. We demonstrate our method is able to successfully create a set of simple shapes solely from text-based prompting. Furthermore, we explore rigorously how to best quantify success for the text-to-3D sculpting task, and compare existing text-image and text-point cloud similarity metrics to human evaluations for this task. For experimental videos, human evaluation details, and full prompts, please see our project website: https://sites.google.com/andrew.cmu.edu/hierarchicalsculpting</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-12-02T18:03:12Z</published>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Alison Bartsch</name>
+    </author>
+    <author>
+      <name>Amir Barati Farimani</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.09814v3</id>
+    <title>DreamCS: Geometry-Aware Text-to-3D Generation with Unpaired 3D Reward Supervision</title>
+    <updated>2026-03-20T14:50:51Z</updated>
+    <link href="https://arxiv.org/abs/2506.09814v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.09814v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>While text-to-3D generation has attracted growing interest, existing methods often struggle to produce 3D assets that align well with human preferences. Current preference alignment techniques for 3D content typically rely on hardly-collected preference-paired multi-view 2D images to train 2D reward models, when then guide 3D generation -- leading to geometric artifacts due to their inherent 2D bias. To address these limitations, we construct 3D-MeshPref, the first large-scale unpaired 3D preference dataset, featuring diverse 3D meshes annotated by a large language model and refined by human evaluators. We then develop RewardCS, the first reward model trained directly on unpaired 3D-MeshPref data using a novel Cauchy-Schwarz divergence objective, enabling effective learning of human-aligned 3D geometric preferences without requiring paired comparisons. Building on this, we propose DreamCS, a unified framework that integrates RewardCS into text-to-3D pipelines -- enhancing both implicit and explicit 3D generation with human preference feedback. Extensive experiments show DreamCS outperforms prior methods, producing 3D assets that are both geometrically faithful and human-preferred. Code and models will be released publicly.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-11T14:54:24Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Xiandong Zou</name>
+    </author>
+    <author>
+      <name>Ruihao Xia</name>
+    </author>
+    <author>
+      <name>Hongsong Wang</name>
+    </author>
+    <author>
+      <name>Pan Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2310.02596v2</id>
+    <title>SweetDreamer: Aligning Geometric Priors in 2D Diffusion for Consistent Text-to-3D</title>
+    <updated>2023-10-20T04:02:22Z</updated>
+    <link href="https://arxiv.org/abs/2310.02596v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2310.02596v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>It is inherently ambiguous to lift 2D results from pre-trained diffusion models to a 3D world for text-to-3D generation. 2D diffusion models solely learn view-agnostic priors and thus lack 3D knowledge during the lifting, leading to the multi-view inconsistency problem. We find that this problem primarily stems from geometric inconsistency, and avoiding misplaced geometric structures substantially mitigates the problem in the final outputs. Therefore, we improve the consistency by aligning the 2D geometric priors in diffusion models with well-defined 3D shapes during the lifting, addressing the vast majority of the problem. This is achieved by fine-tuning the 2D diffusion model to be viewpoint-aware and to produce view-specific coordinate maps of canonically oriented 3D objects. In our process, only coarse 3D information is used for aligning. This "coarse" alignment not only resolves the multi-view inconsistency in geometries but also retains the ability in 2D diffusion models to generate detailed and diversified high-quality objects unseen in the 3D datasets. Furthermore, our aligned geometric priors (AGP) are generic and can be seamlessly integrated into various state-of-the-art pipelines, obtaining high generalizability in terms of unseen shapes and visual appearance while greatly alleviating the multi-view inconsistency problem. Our method represents a new state-of-the-art performance with an 85+% consistency rate by human evaluation, while many previous methods are around 30%. Our project page is https://sweetdreamer3d.github.io/</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-04T05:59:50Z</published>
+    <arxiv:comment>Project page: https://sweetdreamer3d.github.io/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Weiyu Li</name>
+    </author>
+    <author>
+      <name>Rui Chen</name>
+    </author>
+    <author>
+      <name>Xuelin Chen</name>
+    </author>
+    <author>
+      <name>Ping Tan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.17945v2</id>
+    <title>MARVEL-40M+: Multi-Level Visual Elaboration for High-Fidelity Text-to-3D Content Creation</title>
+    <updated>2025-03-26T11:06:10Z</updated>
+    <link href="https://arxiv.org/abs/2411.17945v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.17945v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Generating high-fidelity 3D content from text prompts remains a significant challenge in computer vision due to the limited size, diversity, and annotation depth of the existing datasets. To address this, we introduce MARVEL-40M+, an extensive dataset with 40 million text annotations for over 8.9 million 3D assets aggregated from seven major 3D datasets. Our contribution is a novel multi-stage annotation pipeline that integrates open-source pretrained multi-view VLMs and LLMs to automatically produce multi-level descriptions, ranging from detailed (150-200 words) to concise semantic tags (10-20 words). This structure supports both fine-grained 3D reconstruction and rapid prototyping. Furthermore, we incorporate human metadata from source datasets into our annotation pipeline to add domain-specific information in our annotation and reduce VLM hallucinations. Additionally, we develop MARVEL-FX3D, a two-stage text-to-3D pipeline. We fine-tune Stable Diffusion with our annotations and use a pretrained image-to-3D network to generate 3D textured meshes within 15s. Extensive evaluations show that MARVEL-40M+ significantly outperforms existing datasets in annotation quality and linguistic diversity, achieving win rates of 72.41% by GPT-4 and 73.40% by human evaluators. Project page is available at https://sankalpsinha-cmos.github.io/MARVEL/.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-26T23:39:43Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Sankalp Sinha</name>
+    </author>
+    <author>
+      <name>Mohammad Sadil Khan</name>
+    </author>
+    <author>
+      <name>Muhammad Usama</name>
+    </author>
+    <author>
+      <name>Shino Sam</name>
+    </author>
+    <author>
+      <name>Didier Stricker</name>
+    </author>
+    <author>
+      <name>Sk Aziz Ali</name>
+    </author>
+    <author>
+      <name>Muhammad Zeshan Afzal</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2305.09662v1</id>
+    <title>Make-An-Animation: Large-Scale Text-conditional 3D Human Motion Generation</title>
+    <updated>2023-05-16T17:58:43Z</updated>
+    <link href="https://arxiv.org/abs/2305.09662v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2305.09662v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Text-guided human motion generation has drawn significant interest because of its impactful applications spanning animation and robotics. Recently, application of diffusion models for motion generation has enabled improvements in the quality of generated motions. However, existing approaches are limited by their reliance on relatively small-scale motion capture data, leading to poor performance on more diverse, in-the-wild prompts. In this paper, we introduce Make-An-Animation, a text-conditioned human motion generation model which learns more diverse poses and prompts from large-scale image-text datasets, enabling significant improvement in performance over prior works. Make-An-Animation is trained in two stages. First, we train on a curated large-scale dataset of (text, static pseudo-pose) pairs extracted from image-text datasets. Second, we fine-tune on motion capture data, adding additional layers to model the temporal dimension. Unlike prior diffusion models for motion generation, Make-An-Animation uses a U-Net architecture similar to recent text-to-video generation models. Human evaluation of motion realism and alignment with input text shows that our model reaches state-of-the-art performance on text-to-motion generation.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-05-16T17:58:43Z</published>
+    <arxiv:comment>arXiv admin note: text overlap with arXiv:2304.07410</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Samaneh Azadi</name>
+    </author>
+    <author>
+      <name>Akbar Shah</name>
+    </author>
+    <author>
+      <name>Thomas Hayes</name>
+    </author>
+    <author>
+      <name>Devi Parikh</name>
+    </author>
+    <author>
+      <name>Sonal Gupta</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2402.09052v1</id>
+    <title>L3GO: Language Agents with Chain-of-3D-Thoughts for Generating Unconventional Objects</title>
+    <updated>2024-02-14T09:51:05Z</updated>
+    <link href="https://arxiv.org/abs/2402.09052v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2402.09052v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Diffusion-based image generation models such as DALL-E 3 and Stable Diffusion-XL demonstrate remarkable capabilities in generating images with realistic and unique compositions. Yet, these models are not robust in precisely reasoning about physical and spatial configurations of objects, especially when instructed with unconventional, thereby out-of-distribution descriptions, such as "a chair with five legs". In this paper, we propose a language agent with chain-of-3D-thoughts (L3GO), an inference-time approach that can reason about part-based 3D mesh generation of unconventional objects that current data-driven diffusion models struggle with. More concretely, we use large language models as agents to compose a desired object via trial-and-error within the 3D simulation environment. To facilitate our investigation, we develop a new benchmark, Unconventionally Feasible Objects (UFO), as well as SimpleBlenv, a wrapper environment built on top of Blender where language agents can build and compose atomic building blocks via API calls. Human and automatic GPT-4V evaluations show that our approach surpasses the standard GPT-4 and other language agents (e.g., ReAct and Reflexion) for 3D mesh generation on ShapeNet. Moreover, when tested on our UFO benchmark, our approach outperforms other state-of-the-art text-to-2D image and text-to-3D models based on human evaluation.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-02-14T09:51:05Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Yutaro Yamada</name>
+    </author>
+    <author>
+      <name>Khyathi Chandu</name>
+    </author>
+    <author>
+      <name>Yuchen Lin</name>
+    </author>
+    <author>
+      <name>Jack Hessel</name>
+    </author>
+    <author>
+      <name>Ilker Yildirim</name>
+    </author>
+    <author>
+      <name>Yejin Choi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.12238v1</id>
+    <title>SceneAssistant: A Visual Feedback Agent for Open-Vocabulary 3D Scene Generation</title>
+    <updated>2026-03-12T17:55:07Z</updated>
+    <link href="https://arxiv.org/abs/2603.12238v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.12238v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Text-to-3D scene generation from natural language is highly desirable for digital content creation. However, existing methods are largely domain-restricted or reliant on predefined spatial relationships, limiting their capacity for unconstrained, open-vocabulary 3D scene synthesis. In this paper, we introduce SceneAssistant, a visual-feedback-driven agent designed for open-vocabulary 3D scene generation. Our framework leverages modern 3D object generation model along with the spatial reasoning and planning capabilities of Vision-Language Models (VLMs). To enable open-vocabulary scene composition, we provide the VLMs with a comprehensive set of atomic operations (e.g., Scale, Rotate, FocusOn). At each interaction step, the VLM receives rendered visual feedback and takes actions accordingly, iteratively refining the scene to achieve more coherent spatial arrangements and better alignment with the input text. Experimental results demonstrate that our method can generate diverse, open-vocabulary, and high-quality 3D scenes. Both qualitative analysis and quantitative human evaluations demonstrate the superiority of our approach over existing methods. Furthermore, our method allows users to instruct the agent to edit existing scenes based on natural language commands. Our code is available at https://github.com/ROUJINN/SceneAssistant</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-12T17:55:07Z</published>
+    <arxiv:comment>Code: https://github.com/ROUJINN/SceneAssistant</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Jun Luo</name>
+    </author>
+    <author>
+      <name>Jiaxiang Tang</name>
+    </author>
+    <author>
+      <name>Ruijie Lu</name>
+    </author>
+    <author>
+      <name>Gang Zeng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.14168v1</id>
+    <title>MUSE: Agentic 3D Scene Authoring via Memory-Grounded Incremental Requirement Satisfaction</title>
+    <updated>2026-06-12T06:51:08Z</updated>
+    <link href="https://arxiv.org/abs/2606.14168v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.14168v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Text-driven 3D scene generation is a promising technique for digital content creation, embodied AI simulation, and interactive design, yet practical workflows often require refining, extending, or correcting existing scenes while preserving non-target content. Existing methods can produce realistic and structurally plausible scenes, but they generally lack editability with requirement-level state tracking, so part-level failures often lead to full-scene regeneration or manual intervention. To tackle this challenge, we formulate controllable 3D scene authoring as incremental requirement satisfaction, unifying construction and editing. In this paper, we present MUSE, a memory-grounded multi-agent framework in which an Architect compiles instructions into structured requirements, a Sculptor executes local scene operations, and an Inspector verifies each step while updating Working, Scene, and Skill Memory. To evaluate requirement-level controllability and preservation-aware editing, we introduce AuthorBench, offering 145 constrained construction cases and a 1,584-case preservation-aware editing pool paired with external structured checks. On full construction cases, MUSE improves All-Goal success from 37.9 to 80.7 and surface-constraint fulfillment from 35.0 to 92.6 over the strongest baseline. On a stratified 240-case editing test split, MUSE achieves 49.6 All-Goal success, 99.9 preservation rate, and only 0.6 unintended change rate. Beyond automated metrics, human evaluations on compared local-editing baselines support stronger alignment with user intent, and downstream navigation-proxy tests indicate stronger spatial stability. Combined with ablations validating our memory designs, these results establish MUSE as an effective framework for controllable 3D scene authoring.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-12T06:51:08Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Ruijie Xu</name>
+    </author>
+    <author>
+      <name>Xinnan Zhu</name>
+    </author>
+    <author>
+      <name>Jiayu Ying</name>
+    </author>
+    <author>
+      <name>Daoguo Dong</name>
+    </author>
+    <author>
+      <name>Yuzhou Ji</name>
+    </author>
+    <author>
+      <name>Xin Tan</name>
+    </author>
+  </entry>
+</feed>

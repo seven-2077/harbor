@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/lJXlkqNrpJ2lhiaVo6HR65POVXY</id>
+  <title>arXiv Query: search_query=all:"web page" AND all:"code generation" AND all:"benchmark"&amp;id_list=&amp;start=0&amp;max_results=12</title>
+  <updated>2026-11-28T12:50:33Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22web+page%22+AND+(all:%22code+generation%22+AND+all:%22benchmark%22)&amp;start=0&amp;max_results=12&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>12</opensearch:itemsPerPage>
+  <opensearch:totalResults>4</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2411.03292v3</id>
+    <title>Interaction2Code: Benchmarking MLLM-based Interactive Webpage Code Generation from Interactive Prototyping</title>
+    <updated>2026-03-01T04:44:05Z</updated>
+    <link href="https://arxiv.org/abs/2411.03292v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.03292v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multimodal Large Language Models (MLLMs) have demonstrated remarkable performance on the design-to-code task, i.e., generating UI code from UI mock-ups. However, existing benchmarks only contain static web pages for evaluation and ignore the dynamic interaction, limiting the practicality, usability and user engagement of the generated webpages.
+  To bridge these gaps, we present the first systematic investigation of MLLMs in generating interactive webpages. Specifically, we formulate the Interaction-to-Code task and establish the Interaction2Code benchmark, encompassing 127 unique webpages and 374 distinct interactions across 15 webpage types and 31 interaction categories. Through comprehensive experiments utilizing state-of-the-art (SOTA) MLLMs, evaluated via both automatic metrics and human assessments, we identify four critical limitations of MLLM on Interaction-to-Code task: (1) inadequate generation of interaction compared with full page, (2) prone to ten types of failure, (3) poor performance on visually subtle interactions, and (4) insufficient undestanding on interaction when limited to single-modality visual descriptions. To address these limitations, we propose four enhancement strategies: Interactive Element Highlighting, Failureaware Prompting (FAP), Visual Saliency Enhancement, and Visual-Textual Descriptions Combination, all aiming at improving MLLMs' performance on the Interaction-toCode task. The Interaction2Code benchmark and code are available in https://github. com/WebPAI/Interaction2Code.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-05T17:40:03Z</published>
+    <arxiv:comment>Published in the Proceedings of the 40th IEEE/ACM International Conference on Automated Software Engineering (ASE 2025)</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Jingyu Xiao</name>
+    </author>
+    <author>
+      <name>Yuxuan Wan</name>
+    </author>
+    <author>
+      <name>Yintong Huo</name>
+    </author>
+    <author>
+      <name>Zixin Wang</name>
+    </author>
+    <author>
+      <name>Xinyi Xu</name>
+    </author>
+    <author>
+      <name>Wenxuan Wang</name>
+    </author>
+    <author>
+      <name>Zhiyao Xu</name>
+    </author>
+    <author>
+      <name>Yuhang Wang</name>
+    </author>
+    <author>
+      <name>Michael R. Lyu</name>
+    </author>
+    <arxiv:doi>10.1109/ASE63991.2025.00028</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/ASE63991.2025.00028" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.10376v1</id>
+    <title>MLLM-Based UI2Code Automation Guided by UI Layout Information</title>
+    <updated>2025-06-12T06:04:16Z</updated>
+    <link href="https://arxiv.org/abs/2506.10376v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.10376v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Converting user interfaces into code (UI2Code) is a crucial step in website development, which is time-consuming and labor-intensive. The automation of UI2Code is essential to streamline this task, beneficial for improving the development efficiency. There exist deep learning-based methods for the task; however, they heavily rely on a large amount of labeled training data and struggle with generalizing to real-world, unseen web page designs. The advent of Multimodal Large Language Models (MLLMs) presents potential for alleviating the issue, but they are difficult to comprehend the complex layouts in UIs and generate the accurate code with layout preserved. To address these issues, we propose LayoutCoder, a novel MLLM-based framework generating UI code from real-world webpage images, which includes three key modules: (1) Element Relation Construction, which aims at capturing UI layout by identifying and grouping components with similar structures; (2) UI Layout Parsing, which aims at generating UI layout trees for guiding the subsequent code generation process; and (3) Layout-Guided Code Fusion, which aims at producing the accurate code with layout preserved. For evaluation, we build a new benchmark dataset which involves 350 real-world websites named Snap2Code, divided into seen and unseen parts for mitigating the data leakage issue, besides the popular dataset Design2Code. Extensive evaluation shows the superior performance of LayoutCoder over the state-of-the-art approaches. Compared with the best-performing baseline, LayoutCoder improves 10.14% in the BLEU score and 3.95% in the CLIP score on average across all datasets.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-12T06:04:16Z</published>
+    <arxiv:comment>Accepted by the 34th International Symposium on Software Testing and Analysis (ISSTA 2025)</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Fan Wu</name>
+    </author>
+    <author>
+      <name>Cuiyun Gao</name>
+    </author>
+    <author>
+      <name>Shuqing Li</name>
+    </author>
+    <author>
+      <name>Xin-Cheng Wen</name>
+    </author>
+    <author>
+      <name>Qing Liao</name>
+    </author>
+    <arxiv:doi>10.1145/3728925</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3728925" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.19918v2</id>
+    <title>Widget2Code: From Visual Widgets to UI Code via Multimodal LLMs</title>
+    <updated>2026-03-26T14:51:23Z</updated>
+    <link href="https://arxiv.org/abs/2512.19918v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.19918v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>User interface to code (UI2Code) aims to generate executable code that can faithfully reconstruct a given input UI. Prior work focuses largely on web pages and mobile screens, leaving app widgets underexplored. Unlike web or mobile UIs with rich hierarchical context, widgets are compact, context-free micro-interfaces that summarize key information through dense layouts and iconography under strict spatial constraints. Moreover, while (image, code) pairs are widely available for web or mobile UIs, widget designs are proprietary and lack accessible markup. We formalize this setting as the Widget-to-Code (Widget2Code) and introduce an image-only widget benchmark with fine-grained, multi-dimensional evaluation metrics. Benchmarking shows that although generalized multimodal large language models (MLLMs) outperform specialized UI2Code methods, they still produce unreliable and visually inconsistent code. To address these limitations, we develop a baseline that jointly advances perceptual understanding and structured code generation. At the perceptual level, we follow widget design principles to assemble atomic components into complete layouts, equipped with icon retrieval and reusable visualization modules. At the system level, we design an end-to-end infrastructure, WidgetFactory, which includes a framework-agnostic widget-tailored domain-specific language (WidgetDSL) and a compiler that translates it into multiple front-end implementations (e.g., React, HTML/CSS). An adaptive rendering module further refines spatial dimensions to satisfy compactness constraints. Together, these contributions substantially enhance visual fidelity, establishing a strong baseline and unified infrastructure for future Widget2Code research.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-22T22:45:39Z</published>
+    <arxiv:comment>CVPR 2026, Code: https://github.com/Djanghao/widget2code</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Houston H. Zhang</name>
+    </author>
+    <author>
+      <name>Tao Zhang</name>
+    </author>
+    <author>
+      <name>Baoze Lin</name>
+    </author>
+    <author>
+      <name>Yuanqi Xue</name>
+    </author>
+    <author>
+      <name>Yincheng Zhu</name>
+    </author>
+    <author>
+      <name>Huan Liu</name>
+    </author>
+    <author>
+      <name>Li Gu</name>
+    </author>
+    <author>
+      <name>Linfeng Ye</name>
+    </author>
+    <author>
+      <name>Ziqiang Wang</name>
+    </author>
+    <author>
+      <name>Xinxin Zuo</name>
+    </author>
+    <author>
+      <name>Yang Wang</name>
+    </author>
+    <author>
+      <name>Yuanhao Yu</name>
+    </author>
+    <author>
+      <name>Zhixiang Chi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.10334v1</id>
+    <title>Self-Distillation Policy Optimization via Visual Feedback: Bridging Code and Visual Artifacts</title>
+    <updated>2026-06-09T02:28:39Z</updated>
+    <link href="https://arxiv.org/abs/2606.10334v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.10334v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Code-generating large language models (LLMs) increasingly produce visual artifacts such as charts, web pages, and slides by writing programs that are executed by non-differentiable renderers, committing to code before observing the render. As a result, otherwise executable code often yields artifacts with visually salient defects, including overlapping elements, clipped text, broken alignment, low contrast, and overflow. We study visual-feedback self-distillation for code-generated visual artifacts. We propose Visual-SDPO, a self-distillation policy-optimization framework that treats rendered visual feedback as privileged context for a weight-sharing teacher and distills this feedback into a coding student. To make supervision spatially targeted rather than uniform, we introduce Visual-Grounded Code Credit Weighting, which traces each detected defect back to the code statements responsible for the affected elements and amplifies the distillation signal on those statements. A sequence-level GRPO (Group Relative Policy Optimization) term complements the dense token-level objective by rewarding executable, visually high-quality rollouts, while failed executions remain learnable through the self-distillation path by passing execution errors as privileged context to the teacher. We instantiate Visual-SDPO for chart, web/UI, and slide generation with a unified Qwen3-VL-8B-Instruct backbone. Across chart-to-code, UI-to-code, and slide-generation benchmarks (ChartMimic, Design2Code, and AeSlides), Visual-SDPO improves over the zero-shot base by more than 10 absolute points in the primary metric and over GRPO by at least 2.4 points, with fewer training steps and no added inference-time cost.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-09T02:28:39Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Haoyu Dong</name>
+    </author>
+  </entry>
+</feed>

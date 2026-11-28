@@ -1,0 +1,1993 @@
+1
+GT23D-Bench: A Comprehensive General
+Text-to-3D Generation Benchmark
+Xiao Cai1, Sitong Su1, Jingkuan Song2, Pengpeng Zeng2, Ji Zhang3, Qinhong Du1, Mengqi Li1,
+Heng Tao Shen1,2, and Lianli Gao1
+1University of Electronic Science and Technology of China
+2Tongji University 3Southwest Jiaotong University
+Abstract—Text-to-3D (T23D) generation has emerged as a
+crucial visual generation task, aiming at synthesizing 3D content
+from textual descriptions. Studies of this task are currently
+shifting from per-scene T23D, which requires optimization of the
+model for every content generated, to General T23D (GT23D),
+which requires only one pre-trained model to generate differ-
+ent content without re-optimization, for more generalized and
+efficient 3D generation. Despite notable advancements, GT23D
+is severely bottlenecked by two interconnected challenges: the
+lack of high-quality, large-scale training data and the prevalence
+of evaluation metrics that overlook intrinsic 3D properties.
+Existing datasets often suffer from incomplete annotations, noisy
+organization, and inconsistent quality, while current evaluations
+rely heavily on 2D image-text similarity or scoring, failing to thor-
+oughly assess 3D geometric integrity and semantic relevance. To
+address these fundamental gaps, we introduce GT23D-Bench, the
+first comprehensive benchmark specifically designed for GT23D
+training and evaluation. We first construct a high-quality dataset
+of 400K 3D assets, featuring diverse visual annotations (70M+
+visual samples) and multi-granularity hierarchical captions (1M+
+descriptions) to foster robust semantic learning. Second, we pro-
+pose a comprehensive evaluation suite with 10 metrics assessing
+both text-3D alignment and 3D visual quality at multiple levels.
+Crucially, we demonstrate through rigorous experiments that our
+proposed metrics exhibit significantly higher correlation with
+human judgment compared to existing methods. Our in-depth
+analysis of eight leading GT23D models using this benchmark
+provides the community with critical insights into current model
+capabilities and their shared failure modes. GT23D-Bench will be
+publicly available to facilitate rigorous and reproducible research.
+Index Terms—General Text-to-3D Benchmark, High-Quality
+3D Dataset, Comprehensive Evaluation Metrics.
+I. INTRODUCTION
+W
+ITH the rapid proliferation of digital 3D assets that
+play a critical role across architecture, gaming, and
+VR/AR, research on automatic 3D generation has attracted
+increasing attention in recent years [1]–[3]. Within the domain
+of automatic 3D generation, text-to-3D (T23D) generation has
+emerged as a particularly important task, as it enables the
+intuitive and accessible synthesis of 3D assets directly from
+natural language prompts. Despite the significant advances in
+vision generation, T23D remains an extremely challenging
+task rooted in its intrinsic properties, such as text–3D align-
+ment and 3D visual quality. Such a task can be viewed as
+a leap from the visual reconstruction toward true semantic
+understanding of the 3D world.
+At the earlier stage, T23D methods typically optimized
+a scene-specific 3D representation (e.g., NeRF or 3DGS)
+for each input prompt through iterative refinement, which is
+referred to as per-scene T23D (PT23D). For example, [4]–[6]
+adopt large-scale pre-trained text-to-image models as visual
+guidance and constrain the optimization of a 3D representation
+via Score Distillation Sampling (SDS). While PT23D achieves
+impressive results, its reliance on per-prompt optimization
+imposes significant computational and time costs, which in
+turn limit its generalization and scalability in practical appli-
+cations. Recently, inspired by the successes of feed-forward
+models in vision generation tasks, generating diverse 3D
+content in a single feed-forward pass, namely general T23D
+(GT23D) [2], [3], [7]–[12], has become a new research trend.
+In practice, such methods either lift pre-trained text-to-image
+models to generate multi-view representations [3], [8], [9] or
+leverage the features of diffusion models as priors to directly
+construct 3D representations [2], [7], [12], thereby avoiding
+per-prompt optimization. Consequently, GT23D substantially
+enhances inference efficiency and generalization, establishing
+itself as the prevailing paradigm for real-time and large-scale
+3D generation.
+Nevertheless, progress in GT23D is still constrained by
+two interrelated challenges: the scarcity of high-quality, large-
+scale training data and the reliance on evaluation metrics that
+fail to account for intrinsic 3D characteristics. In terms of
+data, existing 3D datasets [13], [14] typically suffer from
+incomplete annotations, noisy organization, and inconsistent
+quality. Specifically, their visual annotations are incomplete
+across modalities and views, while textual descriptions are
+limited to single-granularity captions (Tab. I). Moreover, noisy
+organization with mislabeled or overlapping categories (Fig. 3-
+b) and degraded asset quality, such as fragmented or abstract
+shapes (Fig. 3-c), collectively limit the utility of current 3D
+datasets. Regarding evaluation, current assessments predom-
+inantly rely on 2D image–text similarity [15] or GPT-based
+subjective scoring [16], [17]. Such metrics mainly measure
+overall semantic and visual quality at the appearance level,
+without adequately capturing fine-grained 3D semantic align-
+ment or intrinsic geometric fidelity. Moreover, GPT-based
+judgments may inherit model biases and deviate from gen-
+uine human perception. Taken together, these challenges in
+both data and metrics underscore that how to systematically
+facilitate large-scale pre-training and conduct robust, multi-
+dimensional evaluation for GT23D methods remains a pressing
+research imperative.
+To this end, we introduce GT23D-Bench, the first compre-
+arXiv:2412.09997v2  [cs.CV]  3 Dec 2025
+2
+Detailed Description: The cake 
+is … gray metal stand with …
+Structured 
+Detail:Category：food
+Label:  cake
+Brief Description: A two-tiered 
+chocolate cake ……
+…    – drak brown
+base – round
+A
+. 
+High
+-
+quality Refined Multimodal GT23D Dataset
+Multimodal Annotations
+B
+.
+ 
+Comprehensive 3D Aware 
+Evaluation Metrics
+Depth
+RGB
+Normal
+…
+…
+…
+Depth
+RGB
+Normal
+…
+…
+…
+Detailed Description: The sunglasses 
+have a rectangular shape …
+Structured
+Detail:Category：instrument
+Label:  sunglasses
+Brief Description: A …sunglasses 
+with a blue tint.
+Lenses – blue
+Frame – black
+Detailed Description: The rose has 
+a green stem … green leaves…
+Structured 
+Detail:Category：plant
+Label:  rose
+Brief Description: A single red 
+rose with green leaves.
+stem – green
+rose – red 
+70M+ Diverse Visual Annotations
+1M+ Hierarchical Captions
+400k+ 3D Objects
+a statue of a 
+green dinosaur 
+Body
+Attribute
+Point-Cloud
+Multi-View
+(ii) 3D Visual Quality
+CC
+Edge sharpness
+DR
+Texture details
+Shape-C
+Fragments check
+RA
+Perceptual realism
+Mv-consis
+Consistency across views
+GQ
+Overall fidelity
+(i) Text-3D Alignment
+98%
+36%
+90%
+(i) Multi-view & Multimodal (ii) Hierarchical Descriptions Text ConsistencyMulti-level 3D Sampling
+GA
+Structural alignment
+Reasonable shape
+Multi-view Point-cloud
+(iii) Well-organized & filtered
+Fig. 1. Illustration of GT23D-Bench. GT23D-Bench is the first benchmark for General Text-to-3D, which consists of two components: 1) a 400K multimodal-
+annotated label-organized thoroughly-filtered 3D Dataset (left) and 2) comprehensive 3D-Aware Evaluation Metrics (right).
+hensive benchmark specifically designed for General Text-to-
+3D training and evaluation. We first construct a high-quality
+400K multimodal 3D dataset through a three-stage pipeline
+of annotation, organization, and filtering. Specifically, each 3D
+asset is annotated with rich multimodal information, including
+multi-view RGB images, depths, normals (Fig. 1. A-i), and
+coarse-to-fine hierarchical textual descriptions (Fig. 1. A-ii)
+to enable diverse supervision signals. Then, following Ima-
+geNet’s [18] structure, the dataset is hierarchically organized
+into seven primary categories and numerous semantically
+consistent subcategories based on WordNet [19] (Fig. 1. A-
+iii), ensuring both diversity and structural clarity. Finally, we
+design a series of filtering algorithms specifically targeting
+different quality issues, ensuring both geometric completeness
+and visual fidelity. Second, we propose a comprehensive
+3D-aware evaluation suite, covering both text–3D alignment
+and 3D visual quality. The former measures the consistency
+between textual descriptions and 3D outputs at multiple gran-
+ularities (Fig. 1. B-i), while the latter evaluates texture fidelity
+(e.g., using CC to assess sharpness of texture boundaries),
+geometric plausibility (e.g., Shape-C to detect fragments), and
+multi-view consistency (Fig. 1. B-ii). Extensive experiments
+also demonstrate that our 3D-aware metrics closely align
+with human perception. Thirdly, GT23D-Bench provides a
+comprehensive evaluation of current GT23D methods (Fig. 2),
+further revealing several valuable insights. (1) Existing
+methods effectively capture global semantics but struggle with
+fine-grained attribute alignment, revealing insufficient cross-
+modal supervision at detailed levels. (2) The intrinsic biases
+of different 3D representations shape the balance between
+Game
+Building
+Character
+Dataset
+Filter
+Organize
+Shap-E
+Point-E
+SeMv-3D
+VolumeDiff
+MVDream
+3DTopia
+Texture 
+Richness
+Contour 
+Clarity
+Multi-view 
+Quality
+3D 
+Alignmen
+t
+Shape 
+Completeness
+Textual-Point-
+Cloud
+Textual-Multi-
+View
+Textual-3D-
+Attribute
+Multi-View 
+Consistency
+Geometric 
+Validity
+DreamView
+SPAD
+High
+-
+quality Refined Multimodal GT23D Dataset
+Normal
+DepthRGB
+Camera
+Detailed Description: a xxxx statue of a green 
+dinosaur with xxx….
+Structured   Detail:
+Category：BuildingLabel: statue of dinosaur
+Brief Description: a statue of a green dinosaur 
+body – xxxxx…..
+base – xxxxxx …..
+Normal
+DepthRGB
+Camera
+Detailed Description: a xxxx statue of a green 
+dinosaur with xxx….
+Structured   Detail:
+Category：BuildingLabel: statue of dinosaur
+Brief Description: a statue of a green dinosaur 
+body – xxxxx…..
+base – xxxxxx …..
+Multimodal Annotations
+Organization
+ Filter
+Low-quality 
+Scan
+Fragmented
+objects
+Lacking 
+Texture
+……
+……
+Normal
+Depth
+RGB
+Camera
+…
+Detailed Description: a xxxx statue of 
+a green dinosaur with xxx….
+Structured   Detail:
+Label: statue of dinosaur
+Brief Description: a statue of a green 
+dinosaur 
+body – xxxxx…..
+base – xxxxxx …..
+…
+…
+…
+Hierarchical
+Caption
+Prompt Suite
+3D Aware Evaluation Metrics
+Text-to-Point Cloud
+Consistency
+Text-to-Multiview
+Consistency
+Text-to-3D Attribute
+Consistency
+Multi-View 
+Consistency
+Realism Assessment
+Shape Completeness
+Global Alignment
+Global Quality
+Detail Richness
+Contour Clarity
+Shap-E
+Point-E
+SeMv-3D
+VolumeDiff
+MVDream
+3DTopia
+DreamView
+SPAD
+Fig. 2. Evaluation Results of Current GT23D Models based on GT23D-
+Bench Metrics. We visualize the evaluation results of eight GT23D generation
+models in 10 dimensions. For comprehensive results, please refer to Tab.V
+geometric accuracy and visual fidelity, indicating that repre-
+sentation learning remains a central bottleneck. (3) The limited
+retention of image priors underscores the inherent difficulty
+of transferring 2D knowledge into 3D generative spaces. (4)
+Current GT23D models remain predominantly perception-
+driven, prioritizing visual fidelity while hindering genuine spa-
+tial reasoning and structural comprehension. (5) The tension
+between realism and imagination reflects an unresolved trade-
+3
+TABLE I
+STATISTICAL COMPARISON BETWEEN EXISTING GT23D DATASETS AND OUR GT23D-BENCH. COMPARED TO OTHER DATASETS, OUR
+GT23D-BENCH PROVIDES RICHER MULTIMODAL ANNOTATIONS FOR EACH OBJECT, INCLUDING RGB IMAGES, DEPTH MAPS, NORMAL MAPS, AND
+HIERARCHICAL CAPTIONS, WHICH DEMONSTRATES THE COMPREHENSIVE QUALITY AND STRONG ADVANTAGES OF OUR DATASET.
+Dataset Object Quantity Views per Obj RGB Depth Map Normal Map Caption Caption Level
+Limited
+Scale
+(<100k)
+ShapeNetCore [20] 51k – ✓ × × × ×
+ModelNet [21] 12k – ✓ × × × ×
+3DScan [22] 2k ∼2k ✓ × × × ×
+AMT Objects [23] 2k – ✓ × × × ×
+Objectron [24] 15k ∼300 ✓ × × × ×
+CO3D [25] 19k ∼200 ✓ × × × ×
+GSO [26] 1k 5 ✓ × × × ×
+Omniobject3D [27] 6k ✓ × × × ×
+Large
+Scale
+(>100k)
+MVImgNet [28] 220k ∼32 ✓ ✓ × × ×
+Objaverse [13] 818k – × × × × ×
+Cap3D [14] 661k 20 ✓ × × ✓ Coarse
+3DTopia [11] 120k – ✓ × × ✓ Detailed
+Ours 400k 64 ✓ ✓ ✓ ✓ Hierarchical
+off between fidelity and generalization.
+Our contribution could be summarized as follows:
+• To the best of our knowledge, GT23D-Bench is the first
+benchmark specifically tailored for GT23D, providing
+unified support for both large-scale pretraining and com-
+prehensive evaluation.
+• We construct a large-scale (400k+), high-quality text-to-
+3D dataset with rich multi-modal annotations (70M+)
+and hierarchical textual captions (1M+), and propose
+a comprehensive evaluation metrics (10) suite covering
+both text–3D alignment and 3D visual quality.
+• We perform a comprehensive evaluation and in-depth
+analysis of eight representative GT23D methods on
+GT23D-Bench, providing insights into their trade-offs
+between semantic alignment and geometric fidelity, and
+highlighting areas for future improvement.
+II. RELATED WORKS
+A. Text-to-3D Generation
+Text-to-3D generation [3]–[6], [29]–[31] is a task that aims
+to synthesize 3D representations (3D voxels, point clouds,
+multiview images, and meshes) from textual descriptions. De-
+pending on their generalization capability, existing approaches
+can be categorized into Per-scene Text-to-3D and General
+Text-to-3D methods. Per-scene Text-to-3D generation has
+primarily been advanced by optimization-based methods like
+NeRF [32] and 3DGS [33], but lacks zero-shot generalization.
+DreamFusion [4] pioneered the use of pretrained text-to-image
+(T2I) diffusion priors through Score Distillation Sampling
+(SDS) to iteratively optimize 3D representations. Subsequent
+methods, such as ProlificDreamer [6] and LucidDreamer [29],
+improve upon SDS via variational and interval formulations
+to enhance diversity and mitigate the Janus (multi-face) ar-
+tifact. To enforce multi-view consistency, approaches like
+Magic123 [34], RichDreamer [35], and ImageDream [36] fine-
+tune diffusion models toward 3D-aware generation. Mean-
+while, methods such as Fantasia3D [37], and Magic3D [5]
+explore explicit or hybrid representations, and amortized dis-
+tillation frameworks [38], [39] improve computational effi-
+ciency. Despite their ability to produce high-quality textures,
+these optimization-based pipelines remain computationally
+expensive—typically requiring several minutes to hours per
+instance. In contrast, General Text-to-3D approaches adopt
+a feed-forward paradigm, aiming for efficient, scalable, and
+generalizable 3D generation without per-scene optimization.
+General Text-to-3D methods enable feed-forward 3D gen-
+eration without per-scene optimization. According to their
+implementation strategies, they can be broadly classified into
+native-3D-based and multi-view-based approaches. For native-
+3D-based methods, SDFusion [40] employs dense signed
+distance fields (SDFs) as 3D representations, which are com-
+putationally expensive and cannot render textures. Point-E [7]
+and Shap-E [2] leverage large-scale 3D datasets to generate
+point clouds and meshes, respectively. 3DGen [1] integrates a
+triplane variational autoencoder for learning latent representa-
+tions of textured meshes with a conditional diffusion model
+that generates corresponding triplane features. VolumeDiffu-
+sion [10] enhances data efficiency by training a volumetric
+encoder to produce compact supervision for diffusion training.
+Given the scarcity of high-quality 3D data, recent works [12]
+increasingly incorporate 3D priors to facilitate model learning.
+For multi-view-based approaches, inspired by image-to-3D
+methods [41], [42], image diffusion models are adapted for
+3D generation. MVDream [3] and DreamView [8] jointly
+train diffusion models on high-quality single-view and limited
+multi-view datasets to improve cross-view consistency and
+visual fidelity. Building upon MVDream, SPAD [9] extends
+the capability to arbitrary-view generation. Despite these ad-
+vancements, existing methods still struggle to achieve strong
+text–3D semantic alignment while maintaining high 3D visual
+fidelity, highlighting the need for improved 3D-aware super-
+vision and evaluation frameworks.
+4
+Base: The base is brown.
+Frosting: The frosting is purple …with 
+white and red sprinkles …
+Label & 
+Category
+Semantic 
+Summary
+A purple frosted donut with sprinkles.
+A purple frosted donut with sprinkles. 
+The donut has a brown base and is 
+topped with purple frosting …white and 
+red sprinkles scattered across it…
+Cap3D
+Objaverse
+A large, round, colorful doughnut with a purple and 
+pink appearance…with sugar or sprinkles.
+Overlap
+(No Label)
+Absence
+a purple frosted donut with sprinkles.
+Ours
+Coarse
+Fine
+Donut  &  Food 
+Detailed 
+Description
+Structured 
+Details
+Front
+Side
+Top
+3DTopia
+None Texture Fragment Scanned
+a) Annotation
+b) Organization Issues
+c) Quality Issues
+a) Annotation Issues
+b) Organization c) Quality
+Normals
+Depths
+RGBs
+Summary
+Dense Description
+Components & Attribute 
+Tag
+Hierarchical Captions:
+Depth
+RGB
+Normal
+…
+…
+…
+Multi Visions:
+…
+？
+？
+car-vehicles
+Misalignment
+science-technology
+????
+Textual Issues
+Visual Issues
+NormalsDepths
+Limited Views
+Missing
+Multi-Modality
+Human
+Dataset1
+Dataset2
+(No Label)
+Mismatch
+Single-Level Multi-Level
+Overlap
+Absence
+car-vehicles
+Misalignment
+Missing
+Science-technology
+Car-vehicles
+ObjectsLabel
+Missing Texture
+Fragmented
+geometry
+Meaningless
+objects
+Fig. 3. Illustration of current GT23D dataset issues: (a) annotation issues, including overly generic or overly detailed text and insufficient multi-modal or
+multi-view visual annotations; (b) organizational issues, such as absent, misaligned, or overlapping category labels; (c) asset quality issues, including missing
+textures, fragmented geometry, and non-semantic or abstract 3D objects. These issues collectively highlight the urgent need for a more structured, semantically
+aligned, and high-quality 3D dataset.
+B. Text-to-3D Benchmarks
+The benchmarks consist of two main components: datasets
+and evaluation metrics. In terms of data, to systematically
+analyze existing available datasets for Text-to-3D, we cate-
+gorize them into Limited-Scale datasets (≤100K objects) and
+Large-Scale datasets (>100K objects) based on their object
+quantity. Representative statistics are summarized in Tab. I. For
+limited-scale datasets, early 3D datasets like ShapeNet [20]
+and ModelNet [21] are two object-centric datasets offering
+extensive 3D Computer-Aided Design (CAD) models for early
+shape analysis. However, these models are often low-quality,
+untextured, and exhibit a significant domain gap from real-
+world objects. Later 3D datasets such as 3DScan [22], AMT
+Objects [23], and CO3D [25] provide real-world scans but are
+still limited in quality (e.g., sparse point clouds) and exhibit
+constrained category distributions, restricting their general-
+izability for diverse 3D generation tasks. While GSO [26]
+and OmniObject3D [27] make efforts to provide high-quality
+datasets with category distributions more aligned with the real
+world, their limited scale—at most 6,000 objects—remains
+insufficient for comprehensive training in general 3D genera-
+tion. In terms of large-scale datasets, recently, Objaverse [13]
+introduced a large-scale dataset comprising numerous richly
+textured 3D objects. However, its web-sourced nature results
+in coarse or missing annotations, inconsistent quality, and
+labeling errors. While Cap3D [14] and 3DTopia [11] en-
+hance Objaverse with textual captions and Objaverse-XL [43]
+expands it to 10 million objects, these challenges remain
+unresolved. Therefore, a more comprehensive, well-annotated,
+meticulously organized, and high-quality text-to-3D dataset is
+crucial for advancing text-to-3D generation.
+Moving on to the evaluation methods of the benchmarks,
+evaluating text-guided generative models is challenging, yet
+crucial for assessing their generative capabilities. For text-to-
+image (T2I) generation, early evaluations rely on distribution-
+based metrics such as FID [44] and IS [45], which assess
+visual realism against reference images. However, these met-
+rics lose validity in open-domain settings where no ground
+truth exists. Consequently, recent benchmarks [46]–[50] in-
+corporate large multimodal models [51] and vision-language
+tools [52], [53] to enable semantic- and alignment-aware
+assessments. Similarly, early text-to-video (T2V) methods em-
+ploy FVD [54], a temporal extension of FID, to quantify visual
+quality against reference sequences. Modern benchmarks [55]–
+[59] further adopt pretrained perceptual models to measure
+motion realism, temporal coherence, and prompt consistency,
+providing a more holistic evaluation protocol. In text-to-
+3D (T23D) generation, evaluations have mostly extended 2D
+metrics (e.g., CLIP Score [15], Aesthetic Score [60]) to
+rendered images, enabling partial assessment of semantic and
+perceptual quality. Recent benchmarks like GPTEval3D [17]
+and T3Bench [16] attempt to assess overall text-3D align-
+ment and geometric quality, marking a step toward holistic
+evaluation of 3D generation. However, these benchmarks are
+primarily designed for PT23D methods that depend on fine-
+grained mesh reconstructions, rendering them less compatible
+with GT23D evaluation. In addition, their GPT-based scoring
+inherently carries model-induced biases, leading to subjec-
+tive and potentially unreliable assessments. Consequently, a
+dedicated evaluation benchmark specifically tailored to the
+characteristics and objectives of GT23D is urgently needed.
+III. THE PROPOSED GT23D-BENCH
+In light of the aforementioned challenges in GT23D dataset
+and evaluation, we propose GT23D-Bench, the first compre-
+hensive benchmark featuring a high-quality refined multimodal
+dataset (Sec. III-A) and a suite of 3D-aware evaluation metrics
+(Sec. III-B) for reliable and holistic pretraining and assessment
+of general text-to-3D generation.
+A. High-quality Refined Multimodal GT23D Dataset
+In response to the limitations observed in existing datasets,
+we introduce a systematic dataset construction pipeline con-
+sisting of three key stages: annotation, reorganization, and
+quality control. These stages are designed to ensure both
+structural consistency and data reliability, as detailed in the
+following subsections.
+1) Rich Annotation: Multi-Visual Annotation: We pro-
+vide Objaverse [13] with multimodal annotations to facilitate
+paired data supervision in GT23D training and evaluation. As
+5
+Plants
+Game
+Building
+Character
+Step1: Multi-modal Views Rendering
+…
+…
+…
+RGB
+Depth
+Normal
+LLaVA
+Step2: Hierarchical Descriptions Creation
+MLLMs
+Top ✓ Detailed Description
+Side
+Front
+✓ Structured   Detail
+Body:
+Face:
+✓ Category✓ Label
+……
+……
+Designed
+Prompts
+Fig. 4. Illustration of Dataset Annotation Pipeline. 1) We render each object from 64 uniformly distributed viewpoints to obtain RGB images, depth
+maps, and normal maps by leveraging Pyvista. 2) We aggregate visual features from the front, top, and side views and use a large multimodal model to
+generate hierarchical textual annotations, ranging from coarse-grained category labels to fine-grained attribute-level descriptions. The more detailed design of
+the hierarchical description prompts is provided in Suppl. I-C.
+Base: The base is brown.
+Frosting: The frosting is purple …with 
+white and red sprinkles …
+Label & 
+Category
+Semantic 
+Summary
+A purple frosted donut with sprinkles.
+A purple frosted donut with sprinkles. 
+The donut has a brown base and is 
+topped with purple frosting …white and 
+red sprinkles scattered across it…
+Cap3D
+Objaverse
+A large, round, colorful doughnut with a purple and 
+pink appearance…with sugar or sprinkles.
+Overlap
+(No Label)
+Absence
+a purple frosted donut with sprinkles.
+Ours
+Coarse
+Fine
+Donut  &  Food 
+Detailed 
+Description
+Structured 
+Details
+Front
+Side
+Top
+3DTopia
+None Texture Fragment Scanned
+a) Annotation Issues
+b) Organization Issues
+c) Quality Issues
+Too SpecificToo Generic
+Dataset 1 Dataset 2
+Human-like dynamic mixed style
+a) Annotation Issues
+b) Organization Issues c) Quality Issues
+Normals
+Depths
+RGBs
+Summary
+Dense Description
+Components & Attribute 
+Tag
+Hierarchical Captions:
+Depth
+RGB
+Normal
+…
+…
+…
+Multi Visions:
+…
+Limited views
+Missing normals
+ Missing depths ？
+？
+？
+Textual Annotation Issues Visual Annotation Issues
+car-vehicles
+Misalignment
+science-technology
+????
+Fig. 5. Illustration of caption granularity differences across datasets.
+Existing text–3D datasets typically provide captions of a single granular-
+ity—either overly simple or excessively detailed. In contrast, our hierarchical
+captions deliver more comprehensive and balanced object descriptions, inte-
+grating global semantics with fine-grained attribute details.
+illustrated in Fig. 4, we uniformly sample [61] 64 multi-view
+RGB images by rotating around the azimuth angle at 360 de-
+grees within three elevation orbits: 0 degrees, 30 degrees, and
+60 to 90 degrees. We further include depth maps, normal maps,
+and camera parameters for each view, as previous works [62]
+have shown that multi-modal visual signals effectively im-
+prove 3D representation learning, facilitating more accurate
+and geometry-aware understanding. Hierarchical Captioning:
+Beyond enriched visual annotations, we further introduce
+hierarchical textual captions to enhance models’ robustness
+in semantic understanding. For caption annotation, we adopt
+a multi-level strategy to capture varying levels of descriptive
+detail. Specifically, we employ the pre-trained multimodal
+model LLaVA [63] to caption a 3D object from its rendered
+three views(front, side, and top) with increasing levels of
+detail. As shown in Fig. 5, each 3D object is annotated with a
+Label, a Semantic Summary, and a Detailed Description that
+characterizes part-level attributes and inter-part relationships
+from multiple viewpoints. In addition, we construct Struc-
+tured Details by leveraging the pre-trained large language
+Fig. 6. Statistical overview of the GT23D-Bench dataset. (i) Subcategory
+distribution visualization showing the overall composition of our dataset. (ii)
+CLIP score distribution representing the semantic diversity. (iii) Aesthetic
+score distribution reflecting the visual diversity.
+model LLaMA [64], which transforms detailed descriptions
+into dictionary-style entries (e.g., Base: The base is brown
+...) for more precise and machine-readable component-level
+understanding. More details on caption generation procedures
+are provided in Suppl. I-A.
+Human Alignment Comparison. To demonstrate that cap-
+tions in our dataset better reflect human expressions, we
+conduct a user study comparing different caption methods on
+Objaverse, as shown in the first row (“Human Alignment”) of
+6
+Multiview Feature 
+{wooden stand;
+ coiled black cord;
+ black receiver;
+ circular dial}
+wooden stand
+confidence=0.9727
+black receiver;
+confidence=0.9297
+coiled black cord;
+confidence=0.9687
+circular dial 
+confidence=0.9844
+Textual 3D-Attribute = 0.9639
+Probability Average
+… rotary dial telephone… mounted on a wooden stand … circular dial … black receiver and a coiled black cord. 
+(b) Text-to-Multiview Consistency(a) Text-to-Point Cloud Consistency (c) Text-to-3D Attribute Consistency
+Prompt
+Point Cloud
+Global semanticsVQAScore
+Average Score
+Confidence & Probability
+wooden stand circular dial 
+black receiver coiled black cord
+Attributes semantics
+Uni3D
+Point Cloud Feature 
+Semantic questions
+Similarity
+“Does the images show ‘prompt’? 
+Please answer yes or no.” 
+P(“yes”)
+VQAScore
+Fig. 7. Illustration of Text-3D Alignment Metrics. We assess the alignment between textual descriptions and different levels of 3D representation, ranging
+from high-level semantics to detailed attributes: (a) point cloud–level evaluation measuring global semantic consistency, (b) multi-view–level evaluation
+assessing cross-view textual alignment, and (c) attribute–level evaluation capturing fine-grained text–3D correspondence.
+Tab. IV. We invite 40 users to score caption quality from 1
+to 5, collecting a total of 1600 scores. As shown in Tab. IV,
+our method significantly outperforms other caption methods
+on Objaverse in terms of human alignment.
+2) Object Reorganization: To address the dataset disorga-
+nization caused by label misalignment, label absence, and
+semantic overlap (with two labels), we implement a systematic
+approach during the Label-based Organization stage.
+To ensure accurate label semantics, we first use the large
+language model LLaMA [64] to extract the main subject
+from each generated caption (e.g., “dinosaur” from “A green
+dinosaur with a gray pedestal”). We then classify these labels
+into seven primary categories—scene, instrument, plant, food,
+animal, artwork, and natural object—designed to align with
+ImageNet’s structure [18]. For each category, we identify
+subcategories using WordNet [19] and select appropriate sub-
+nodes. Following this hierarchy, we assign each label to
+a primary category and its relevant subcategory, leveraging
+LLaMA [64] to generate new subcategories as needed, en-
+suring comprehensive dataset organization. More details on
+re-organization process are presented in Suppl. I-B. The final
+category distribution after the reorganization process is shown
+in Fig. 6 (i), while the subclass distribution after reorganization
+still follows a long-tail pattern consistent with real-world data,
+as shown in Fig. 1 (c).
+3) Quality Control: Since Objaverse is collected from the
+Internet, it suffers from issues such as fragmented objects, low
+scan quality, missing textures, and meaningless 3D shapes.
+To address these problems, we design a series of filtering
+algorithms: To remove fragmented objects, we perform con-
+nected component analysis on each rendered sample. An object
+is flagged as noisy and discarded if the cumulative area of
+isolated components smaller than 10 pixels exceeds 1% of
+the object’s total area. We then eliminate objects lacking
+texture or exhibiting failed renders by detecting images with
+uniformly gray RGB values. To further refine data quality,
+we utilize the multimodal model LLaVA [65] to identify and
+exclude unrecognizable or non-semantic objects by evaluating
+their multi-view images and captions for real-world relevance.
+Finally, we compute both the CLIP Score and Aesthetic Score
+for each object, removing those below the bottom 20% and
+30% thresholds, respectively, to ensure high textual-visual
+alignment and visual quality. The statistics are illustrated in
+Fig. 6 (ii) and (iii). More details on the quality control process
+are provided in Suppl. I-C.
+B. Comprehensive 3D-Aware Evaluation Metrics
+Given the limitations in current GT23D evaluation, we
+argue for a rethinking of evaluation protocols: rather than
+solely extending scene-specific mesh benchmarks or relying
+on 2D proxies, there is a need for a more general, geometry-
+aware, and human-aligned evaluation framework that can
+accommodate diverse output modalities and provide a holistic
+assessment of GT23D generation quality.
+Accordingly, we divide the evaluation of GT23D into
+two key components: Text-3D Alignment Metrics (Sec-
+tion III-B1) and 3D-Visual Quality Metrics (Section III-B2),
+which together provide a more holistic understanding of the
+GT23D generation performance. More implementation details
+are provided in Suppl. II.
+During the evaluation, given a textual description T and
+a GT23D generation model G, we obtain the generated 3D
+representation G(T ). Then we render an image I every 30°
+and obtain a total of 12 multiview images Imv, and extract the
+corresponding point clouds P . The evaluation is then carried
+out based on the following criteria.
+1) Text-3D Alignment Metrics: To thoroughly evaluate se-
+mantic consistency, we assess the alignment between textual
+descriptions and various levels of 3D representation, ranging
+from high-level semantics to detailed features. Specifically,
+we measure text-to-point-cloud consistency, text-to-multi-view
+consistency, and text-to-3D attribute consistency.
+Text to Point Cloud Consistency (TP). To evaluate semantic
+alignment from a global 3D perspective, we leverage the 3D
+representations produced by GT23D. However, unlike per-
+scene text-to-3D methods, GT23D is optimized for multi-
+view image synthesis, which often results in coarse and noisy
+7
+Stable 
+Diffusion 
+:
+ : Canny edge density
+Shap-E
+(TR = 0.3223)
+A fluffy rabbit with long ears and a 
+constantly twitching nose.
+MvDream 
+(TR = 0.9402)
+𝐼 𝐼𝑏𝑙𝑢𝑟
+𝑆 𝑆𝑏𝑙𝑢𝑟
+Sharpness of image
+Gaussian 
+Blur
+:  𝑆𝑐𝑜𝑟𝑒𝐶𝐶 = 𝑆 − 𝑆𝑏𝑙𝑢𝑟 𝑆
+A fluffy rabbit …
+Stable 
+Diffusion 
+𝑡0 𝑡𝑖
+…
+𝑡0 𝑡𝑖
+regenerate𝐼𝑖𝑛𝑣
+𝐼
+inversion
+Stable 
+Diffusion 𝑡0
+…
+Stable 
+Diffusion 
+A fluffy rabbit …
+…Stable 
+Diffusion 
+:  𝑆𝑐𝑜𝑟𝑒𝐷𝑅 = 𝐶𝑒𝑑(𝐼) 𝐶𝑒𝑑 𝐼 + 𝐶𝑒𝑑(𝐼𝑖𝑛𝑣)
+(a) Global Quality (b) Contour Clarity (c) Details Richness
+Multiview
+Rendering
+…
+…
+𝐼𝑀𝑉
+LIQE
+Global 
+Assessment
+Fig. 8. Illustration of Texture Fidelity Metrics. We employ a hierarchical evaluation strategy to provide a comprehensive assessment of both global
+perceptual fidelity and local textural quality: (a) overall visual realism of rendered textures, (b) texture sharpness capturing fine-grained detail clarity, and (c)
+texture richness evaluating color and pattern diversity.
+3D structures. Directly employing such representations for
+semantic evaluation may therefore introduce substantial noise.
+To mitigate this issue and ensure a more stable assessment,
+we extract 3D visual features instead of relying on raw
+geometry. Specifically, we convert all 3D outputs into a unified
+point cloud representation P . We then employ the open-
+domain text–point-cloud model Uni3D [66] to extract visual
+features from the point cloud P , and compute their similarity
+to textual features derived from the prompt T , formulated as:
+ScoreT P = U ni3D(T , P ). (1)
+Text to Multi-Views Consistency (TV). In order to further as-
+sess semantic consistency at a finer level, we turn to the multi-
+view perspective analysis. Although the Clip Score is designed
+to assess textual-image alignment, it primarily evaluates global
+alignment, often overlooking fine-grained details. To overcome
+this limitation, we employ VQAScore [67], which is more
+sensitive to detailed and compositional text prompts. Given a
+text prompt T and a set of multi-view rendered images Imv,
+VQAScore computes the Text to Multi-view Consistency as:
+ScoreT V = V QAScore(T , Imv ). (2)
+Text to 3D Attribute Consistency (TA). To assess the fine-
+grained semantic alignment of generated results, we conduct
+a component-level analysis from a localized attribute perspec-
+tive. As illustrated in Fig. 7 (c), we leverage attribute terms in
+the input prompts to identify and match corresponding object
+components across multiple views, using Grounded-SAM [68]
+for attribute grounding and localization. For each attribute
+i, we compute both the detection confidence (confi) and
+the attribute classification probability (probi), capturing the
+presence and semantic correctness of the detected component.
+These signals are jointly aggregated to produce the final
+alignment score ScoreT A across all N attributes:
+ScoreT A = 1 N
+N∑
+i=1
+confi × probi. (3)
+This score quantitatively reflects both the detectability and se-
+mantic consistency of localized attributes within the generated
+3D content.
+2) 3D-Visual Quality Metrics: We decompose and evalu-
+ate a 3D shape quality from two vital components: Texture
+Fidelity and Geometry Correctness. The texture encapsulates
+the surface appearance of a 3D object. Differently, geometry
+defines the overall structure and shape of the object. Addi-
+tionally, for the GT23D methods that only generate multi-view
+images, it is also crucial to evaluate the correspondence among
+different views.
+In evaluating Texture Fidelity, we adopt a coarse-to-fine
+strategy: we first assess the overall visual realism of the
+rendered textures, and then perform a more detailed analysis
+focusing on texture sharpness and richness. This multi-level
+evaluation allows us to capture both global perceptual quality
+and local textural details.
+Texture Fidelity – Global Quality (GQ) assesses the overall
+perceptual quality of rendered textures across multiple views
+of a 3D shape, taking into account both aesthetic character-
+istics and consistency with real-world geometry. To quantify
+this, we apply LIQE [69], a powerful image quality assessment
+model, to evaluate the set of multi-view renderings IM V :
+ScoreGQ = LIQE(IM V ). (4)
+Texture Fidelity – Contour Clarity (CC) assesses the clarity
+and definition of object contours and edges, determining the
+presence of blurring or noise in the generated 3D model.
+As shown in Fig. 8 (b), to evaluate the clarity of gener-
+ated objects’ views, we propose a re-blur evaluation strategy
+inspired by super-resolution. In this approach, we apply a
+Gaussian blur filter to the original view I, producing a blurred
+version Iblur. The assessment score is based on the degree
+of change in sharpness between I and Iblur. To quantify the
+sharpness, we measure the variation in pixel intensity gradients
+across the image for I and Iblur, which are respectively denoted
+as S and Sblur. By comparing the sharpness of I and Iblur and
+normalizing this difference, we obtain a final clarity score that
+reflects the fidelity of the generated image:
+ScoreCC = S − Sblur S . (5)
+Texture Fidelity – Details Richness (DR) evaluates how well
+the textures capture details and realism. To determine whether
+an object is texture-rich, we leverage the powerful capabilities
+8
+:
+ : Canny edge density
+Shap-E
+(TR = 0.3223)
+A fluffy rabbit with long ears and a 
+constantly twitching nose.
+MvDream 
+(TR = 0.9402)
+Stable 
+Diffusion 𝑡0
+…
+(a) Global Alignment (b) Shape Completeness (c) Realism Assessment
+Point Clouds from Dataset
+…
+Generated
+Point Clouds
+Cosine Similarity
+𝑆𝑐𝑜𝑟𝑒𝑆ℎ𝑎𝑝𝑒−𝐶 = 1 − ∑𝑆𝑓𝑟𝑎𝑔 𝑆𝑜𝑏𝑗
+𝑆𝑜𝑏𝑗
+ 𝑆𝑓𝑟𝑎𝑔 …
+…
+Physical Realism
+Semantic Accuracy
+Geometric Quality
+Unreasonable!
+Two spouts
+Accurate shape
+Great quality
+Fig. 9. Illustration of Geometry Correctness Metrics. We evaluate geometric correctness across three complementary aspects reflecting the structural
+integrity and realism of generated 3D shapes: (a) global alignment, assessing the overall geometric similarity to real-world distributions; (b) shape completeness,
+measuring the integrity of the 3D shape; and (c) realism assessment, evaluating whether the overall structure is physically plausible and visually coherent.
+𝐼0° 𝐼180°
+ሚ𝐼180°ሚ𝐼0°
+Rotate
+𝑺𝑺𝑰𝑴(𝑰𝟎°, ෨𝑰𝟎°) 𝑺𝑺𝑰𝑴(𝑰𝟏𝟖𝟎°, ෨𝑰𝟏𝟖𝟎°)
+Multiview Consistency
+Rotate
+Depth map 0° view
+Point cloud
+180°
+rerender
+180° view
+𝐼0°
+ሚ𝐼180°
+Fig. 10. Illustration of Multi-View Consistency (MV-Consis) Metric. We
+predict the depth map of the original view I0◦ and project it into 3D space
+to obtain a point cloud representation. This point cloud is then reprojected
+into the target view at 180◦ to generate ˜I180◦ . The visual similarity between
+I180◦ and ˜I180◦ is measured to evaluate the multi-view consistency of the
+generated 3D object.
+of the pre-trained image generation model, Stable Diffusion
+[70]. As illustrated in Fig. 8 (c), by applying an inversion
+process [71], we map a rendered view I back into the noise
+space, allowing Stable Diffusion to regenerate the object based
+on the inverted noise.
+Subsequently, we evaluate detail richness by comparing the
+level of detail between the regenerated view Iinv and the
+original rendered view I of the 3D object. Specifically, we
+employ a canny edge density metric Ced(·) to quantify texture
+complexity. The detail richness score is then defined as:
+ScoreDR = Ced(I) Ced(I) + Ced(Iinv) . (6)
+To evaluate Geometry Correctness, we focus on three
+core aspects that ensure the structural integrity and logical
+coherence of 3D shapes.
+Geometry Correctness – Global Alignment (GA) evaluates
+whether the generated 3D representations align with real-
+world distributions, we measure the feature-space distance
+between generated and real 3D representations. Specifically,
+we employ Uni3D [66], a pre-trained cross-modal 3D-text
+alignment model, to extract 3D features for both generated
+point clouds Pg and ground truth point clouds Pgt from real
+objects and then compute their cosine similarity.
+ScoreGA = Cosine(U ni3D(Pg ), U ni3D(Pgt)) (7)
+Geometry Correctness – Shape Completeness (Shape-C)
+verifies the integrity of the generated 3D shape. Concretely,
+if two regions lack directly connected colored pixels, they
+are identified as separate connected components. Components
+with an area smaller than a predefined pixel threshold (e.g., 50
+pixels) are regarded as fragments, denoted as Sf rag. The ratio
+between the total area of all fragments and the object’s total
+area Sobj reflects the degree of incompleteness. Accordingly,
+the final completeness score is defined as:
+ScoreShape−C = 1 −
+∑ Sf rag
+Sobj
+, (8)
+where a higher score indicates better geometric integrity.
+Geometry Correctness – Realism Assessment (RA). To
+assess the geometric quality and realism of 3D models, we
+prompt (detailed prompts are provided in Suppl. II) GPT [51]
+with multi-view rendered images and request scoring based
+on three criteria: physical realism, semantic accuracy, and
+geometric quality.
+First, for physical realism, GPT evaluates whether model
+structures are realistic and obey physical rules Score1. Second,
+in alignment with the textual description (semantic accuracy),
+GPT assesses whether the model’s shape intuitively reflects its
+described object class Score2. Finally, for geometric quality,
+GPT evaluates 3D coherence by identifying issues such as
+fragmentation, and disjointed parts Score3. Ultimately, the
+three scores are averaged to assess the model’s geometric
+realism and quality:
+ScoreRA = Average(Score1, Score2, Score3) (9)
+9
+Multi-view Visual Consistency (MV-Consis). For GT23D
+methods that generate only multi-view images, such as MV-
+Dream, which produces four distinct 3D views, evaluating
+generation quality and semantic alignment alone is insufficient.
+Such methods often struggle to maintain coherence across
+views, resulting in inconsistent 3D representations that may
+still obtain deceptively high scores under conventional image-
+based metrics. This inconsistency highlights the need for
+evaluation protocols that explicitly account for cross-view
+geometric consistency.
+To address this issue and ensure a more equitable evaluation,
+we propose a metric for assessing multi-view consistency -
+MV-Consis. As illustrated in Fig. 10, we leverage the pre-
+trained model DepthAnything [72] to estimate depth maps
+for multi-view images. These depth maps enable us to back-
+project the source view image into 3D space to form a
+point cloud, which is subsequently re-rendered into the target
+view using its corresponding camera parameters, yielding the
+reprojected image Irerender. Although minor geometric or
+color information may be lost during reprojection, the essential
+color distributions and contour structures remain preserved.
+To evaluate cross-view similarity, we compare the re-rendered
+image Irerender with the target view Itar using the Structural
+Similarity Index (SSIM) [73], which focuses on structural and
+perceptual alignment rather than raw pixel correspondence.
+This choice mitigates sensitivity to reprojection-induced pixel
+discrepancies and provides a more robust measure of multi-
+view coherence.
+ScoreM V −Consis = SSIM (Irerender , Itar ) (10)
+IV. EXPERIMENTS
+In this section, we first introduce our experimental settings
+(Sec. IV-A), and then conduct a series of experiments covering
+dataset validation (Sec. IV-B), metric validation (Sec. IV-C),
+comprehensive GT23D evaluation (Sec. IV-D), and analysis
+for GT23D (Sec. IV-E). These experiments aim to com-
+prehensively validate our proposed benchmark, ensuring the
+credibility, robustness, and insightfulness of GT23D-Bench.
+A. Experiment Setting up
+GT23D Baseline Methods. We adopt eight representative
+GT23D methods for evaluation, including native-3D-based
+approaches Point-E [7], Shap-E [2], 3DTopia [11], VolumeD-
+iffusion [10], SeMv-3D [12] and multi-view-based approaches
+MVDream [3], DreamView [8], SPAD [9].
+Prompt Suite Construction. To ensure comprehensive and
+balanced evaluation, we design a two-part test prompt
+suite covering both open-domain generation and ground-
+truth–measurable accuracy. For open-domain evaluation, we
+use GPT-4 [51] to generate 200 prompts across nine tiers
+formed by three levels of object complexity and conceptual
+creativity. These prompts span from simple, realistic objects
+to imaginative and abstract compositions, enabling system-
+atic assessment of generative generalization beyond prede-
+fined datasets. For ground-truth evaluation, we sample 180
+prompts uniformly from six categories in our GT23D-Bench
+“A strawberry of  a green leafy cap.”
+VS
+Text-to-3D Attribute Consistency
+Clip ↑   33.63             31.64
+Ours ↑  0.371   0.575
+>
+<
+VS
+“A 3D animated dog.”
+Shape Completeness
+T3Bench ↑   44.9             28.5
+Ours ↑   0.992   1.00
+>
+<
+“A crimson apple.”
+VS
+Text-to-Multiview Consistency
+Clip ↑   31.07             28.45
+Ours ↑  0.541   0.597
+>
+<
+GPTEval ↑   836             689
+Ours ↑  0.47     0.84
+>
+<
+“A chocolate donut with sprinkles on top.”
+VS
+Realism Assessment
+“A long bus with large panoramic windows.”
+VS
+Detail Richness
+Aesthetic ↑  3.31             3.99
+Ours ↑  0.93   0.65
+< 
+>
+“A milk carton with a rectangular form.”
+VS
+Aesthetic ↑  3.73               3.96
+Ours ↑  0.482   0.424
+<
+>
+Multiview Consistency
+32 v-single
+32 v-dual
+16 v-single
+64 v-tri
+GPTEval ↑   1666             1055 T3Bench ↑   5.0             19.1
+Ours ↑       0.200  0.624
+GPTEval ↑   1017                                 850
+T3Bench ↑    38.1                                 25.3
+Aesthetic ↑   31.07                               28.45
+Con
+tour 
+Cla
+rity
+Shape Completeness
+“A strawberry of  a green leafy cap.”
+VS
+Text-to-3D Attribute Consistency
+Clip ↑   33.63             31.64
+Ours ↑  0.371   
+0.575
+>
+<
+VS
+“A 3D animated dog.”
+Shape Completeness
+T3Bench ↑   44.9             28.5
+Ours ↑   0.992   1.00
+>
+<
+GPTEval ↑   1666             1055
+Aesthetic ↑   31.07             28.45
+GPTEval ↑   1017             850
+T3Bench ↑   38.1             25.3
+VS
+>
+>
+>
+<
+32 v-tri
+Fig. 11. Qualitative Analysis of Different View Quantity and Orbit
+Configuration in GT23D. v denotes the number of training views, and
+single/dual/tri indicate the number of camera orbits used for rendering.
+We observe that increasing both the number of viewpoints and the angular
+coverage provided by multiple orbits leads to more stable and geometrically
+consistent 3D generation.
+dataset, which provides paired text–3D data, ensuring diverse
+coverage of object types and scenes for direct evaluation of
+geometric and semantic fidelity. Together, these two sets pro-
+vide a robust foundation for assessing both grounded accuracy
+and open-domain generative capability. Implementation details
+are provided in Suppl. III.
+B. Validity Evaluation of GT23D-Bench Dataset
+To validate the effectiveness of our dataset, we conduct
+comprehensive experiments to analyze its advantages, demon-
+strating how it contributes to improving GT23D generation.
+All validation finetuning studies adopt the same GT23D base
+method, SeMv-3D.
+Effect of View Diversity. Fig. 11 presents the results of several
+controlled finetuning experiments to investigate the impact of
+view diversity. Specifically, we examine five configurations:
+i) 16v-single: 16 views from a single orbit, ii) 32v-single: 32
+views from a single orbit, iii) 32v-dual: 32 views from two
+orbits, iv) 32v-tri: 32 views from three orbits, and v) 64v-tri:
+64 views from three orbits. Intuitively, within a fixed orbital
+range, increasing the number of rendered views yields more
+complete and geometrically consistent reconstructions, as evi-
+dent from the comparison between 16v-single and 32v-single.
+Moreover, when holding the number of views constant, ex-
+panding the orbital coverage further improves both geometric
+accuracy and textural fidelity. For instance, the 32v-tri results
+exhibit a more solid structure and fewer fragmented artifacts
+than 32v-dual or 32v-single. In conclusion, the full multi-orbit,
+multi-view configuration (64v-tri) produces the most faithful
+and detailed reconstructions, validating the effectiveness of our
+dataset design and view annotation strategy.
+Effect of Hierarchical Captions. In Tab. III, we analyze the
+effect of caption granularity by finetuning the base model with
+either detailed-only captions (Detailed-only) or mixed multi-
+granularity captions (Hierarchical). To this end, we compute
+CLIP scores between rendered views of the generated 3D
+content and the text prompts of different lengths (brief, normal,
+detailed), evaluating how well the model preserves semantic
+10
+TABLE II
+COMPARISON OF HUMAN ALIGNMENT WITH CURRENT GT23D EVALUATION METRICS IN 10 DIMENSIONS. CORRELATION COEFFICIENT
+PEARSON’S ρ, SPEARMAN’S ρ, AND KENDALL’S τ ARE USED TO MEASURE THE CORRELATION BETWEEN HUMAN JUDGMENTS AND METRIC SCORES,
+DEMONSTRATING THAT OUR PROPOSED METRICS EXHIBIT STRONGER ALIGNMENT WITH HUMAN EVALUATIONS COMPARED TO EXISTING METRICS.
+Correlation Metric Baselines Text to PC Consistency Text to MV Consistency Text to Attri Consistency Texture Fidelity Geometry Correctness Multi-View ConsistencyGQ CC DR GA SC RA
+Person(ρ) ↑
+Clip Score [15] 0.2315 0.3032 0.1792 0.1899 0.2088 0.2509 -0.0795 0.0245 0.0837 0.0868
+Aesthetic Score [60] 0.1979 0.5077 0.3910 0.0703 0.1486 -0.0721 0.2421 0.1560 0.4177 -0.0158
+T3Bench [16] 0.1100 0.3280 0.3025 0.0650 0.1815 -0.1697 0.1950 0.2294 -0.0655 0.2338
+GPTEval3D [17] -0.0033 0.3339 0.3165 0.0160 0.0758 -0.2464 0.3307 0.1413 0.1474 -0.0986
+Ours 0.3637 0.5190 0.5061 0.4413 0.4815 0.3659 0.5785 0.4046 0.7379 0.6061
+Spearsman(ρ) ↑
+Clip Score [15] 0.2157 0.2693 0.0724 0.2041 0.1871 0.2815 -0.0177 0.0635 0.0612 0.2585
+Aesthetic Score [60] 0.2910 0.4836 0.3842 0.1683 0.1171 -0.0895 0.1807 0.0726 0.4005 0.0749
+T3Bench [16] 0.2138 0.3380 0.3416 0.0974 0.1276 -0.0405 0.2016 0.2189 -0.0215 0.2188
+GPTEval3D [17] 0.0210 0.3836 0.4084 0.0468 0.1845 -0.2841 0.3819 0.1229 0.3396 -0.0476
+Ours 0.2721 0.5597 0.4762 0.4804 0.5515 0.3090 0.5637 0.4222 0.6683 0.4518
+Kendall(τ) ↑
+Clip Score [15] 0.1402 0.2003 0.0488 0.1400 0.1387 0.2016 0.0197 0.0686 0.0160 0.1889
+Aesthetic Score [60] 0.2081 0.3705 0.2830 0.1193 0.0892 -0.0344 0.1084 0.0081 0.2937 0.0533
+T3Bench [16] 0.1921 0.2706 0.2985 0.0882 0.0892 -0.0147 0.1479 0.1486 -0.0267 0.1017
+GPTEval3D [17] 0.0501 0.2616 0.2733 0.0001 0.0991 -0.2016 0.2886 0.0709 0.2575 -0.0438
+Ours 0.1802 0.3905 0.3318 0.3475 0.4434 0.1917 0.4338 0.3506 0.5538 0.3632
+TABLE III
+QUANTITATIVE COMPARISON OF CAPTION DATASETS WITH VARYING
+GRANULARITY. THE COLUMNS CORRESPOND TO DIFFERENT LEVELS OF
+TEST PROMPT GRANULARITY (BRIEF, NORMAL, AND DETAILED), WHILE
+THE ROWS REPRESENT DIFFERENT FINE-TUNING DATASETS. MODELS
+FINE-TUNED ON OUR HIERARCHICAL CAPTION DATASET ACHIEVE THE
+HIGHEST CLIP SCORES ACROSS ALL PROMPT GRANULARITIES,
+DEMONSTRATING THE EFFECTIVENESS AND ROBUSTNESS OF
+HIERARCHICAL CAPTIONING.
+Training Setting Brief Normal Detailed Average
+Detailed-only 25.49 26.79 32.26 27.68
+Hierarchical (Ours) 30.79 31.88 33.16 31.76
+alignment across varying levels of prompt granularity. Obvi-
+ously, the Hierarchical model substantially outperforms the
+Detailed-only model, achieving an average gain of 14.7% and
+improvements of 20.8%, 19.0%, and 2.8% on brief, normal,
+and detailed prompts, respectively. Remarkably, the +2.8%
+improvement on detailed prompts indicates that introducing
+coarse-to-fine caption diversity does not dilute fine-grained
+semantics but instead reinforces them. Taken together, these
+results demonstrate that hierarchical captioning significantly
+enhances both semantic fidelity and robustness, enabling the
+model to handle diverse linguistic expressions more reliably.
+Effect of Re-organization and Quality Control. To evaluate
+the effectiveness of our re-organization and quality control
+pipeline, we compare dataset statistics before and after cura-
+tion. Specifically, we assess improvements using CLIP Score
+and Aesthetic Score, which respectively measure text–visual
+alignment and perceptual quality. After curation, the average
+CLIP Score increases from 30.2 to 31.1, and the Aesthetic
+Score rises from 3.91 to 4.23, indicating clearer semantic
+correspondence and enhanced visual appeal. More qualitative
+results are provided in Suppl. I. Overall, these results demon-
+strate that re-organization and quality control meaningfully
+TABLE IV
+USER STUDY ON DATA QUALITY ACROSS CURRENT GT23D DATASETS.
+WE CONDUCT A COMPARATIVE STUDY ON OBJAVERSE, CAP3D,
+3DTOPIA, AND OURS. SPECIFICALLY, Human Alignment MEASURES
+HUMAN PREFERENCE FOR THE QUALITY AND SEMANTIC COHERENCE OF
+DATASET CAPTIONS, WHILE Training Boost REFLECTS HUMAN
+PREFERENCE FOR THE VISUAL AND SEMANTIC QUALITY OF 3D
+GENERATIONS PRODUCED BY GT23D MODELS TRAINED WITH CAPTIONS
+FROM DIFFERENT DATASETS.
+Objaverse Cap3D 3DTopia Ours
+Human Alignment ↑ 2.34 3.11 3.50 3.89
+Training Boost ↑ 2.81 3.68 3.85 4.28
+improve both the semantic reliability and perceptual quality
+of the dataset, thereby providing a stronger foundation for
+subsequent GT23D training and evaluation.
+Effect of Overall Training Boost. To verify whether our
+dataset more effectively supports GT23D model training, we
+compare the performance of the same base model after fine-
+tuning on different datasets. In practice, we fine-tune the
+base model on four representative datasets (Objaverse [13],
+Cap3D [14], 3DTopia [11], and our dataset) and conduct a
+user study to evaluate the generated outputs under identical
+prompts, as reported in Training Boost row of Table IV.
+Notably, the model trained on our dataset attains the highest
+mean rating of 4.28, demonstrating that our data provides
+stronger supervision and yields 3D results with improved
+semantic consistency and perceptual fidelity.
+C. Validity Evaluation of GT23D-Bench Metrics
+To demonstrate the validity and human alignment of our
+GT23D-Bench metrics, we analyze them from both quanti-
+tative and qualitative perspectives, including: (i) quantitative
+correlation studies that assesses their consistency with human
+11
+“A strawberry of  a green leafy cap.”
+VS
+Text-to-3D Attribute Consistency
+Clip ↑   33.63             31.64
+Ours ↑  0.371   0.575
+>
+<
+VS
+“A 3D animated dog.”
+Shape Completeness
+T3Bench ↑   44.9             28.5
+Ours ↑   0.992   1.00
+>
+<
+“A crimson apple.”
+VS
+Text-to-Multiview Consistency
+Clip ↑   31.07             28.45
+Ours ↑  0.541   0.597
+>
+<
+GPTEval ↑   836             689
+Ours ↑  0.47     0.84
+>
+<
+“A chocolate donut with sprinkles on top.”
+VS
+Realism Assessment
+“A long bus with large panoramic windows.”
+VS
+Detail Richness
+Aesthetic ↑  3.31             3.99
+Ours ↑  0.93   0.65
+< 
+>
+“A milk carton with a rectangular form.”
+VS
+Aesthetic ↑  3.73               3.96
+Ours ↑  0.482   0.424
+<
+>
+Multiview Consistency
+32 v
+32 v-dual
+16 v
+64 v-tri
+GPTEval ↑   1666             1055 T3Bench ↑   5.0             19.1
+Ours ↑  0.373  0.717
+GPTEval ↑ 1091                                  453
+T3Bench ↑ 1/5 1/5
+Clip ↑ 33.00             32.63
+Contour Clarity
+Shape Completeness
+Clip ↑   33.63             31.64
+Ours ↑  0.371   0.575
+>
+<
+“A 3D animated dog.”
+3D Visual Quality Metrics
+T3Bench ↑   44.9             28.5
+GPTEval ↑   1666             1055
+Aesthetic ↑   31.07             28.45
+GPTEval ↑   1017             850
+T3Bench ↑   38.1             25.3
+VS
+=
+>
+<
+“A black glass cup contains a sundae with a scoop of 
+vanilla ice cream … a cherry on top. ”
+Ours ↑  0.93  0.65
+GPTEval ↑ 1017 850
+T3Bench ↑ 38.1 25.3
+Aesthetic ↑ 3.31 3.99
+>
+<
+>
+>
+Aesthetic ↑  3.31             3.99
+Ours ↑  0.93   0.65
+< 
+>
+“A milk carton with a rectangular form.”
+VS
+Ours ↑   0.992   1.000
+GPTEval ↑ 1666 1055
+T3Bench ↑ 44.9 28.5
+Aesthetic ↑   3.88    3.82
+VS
+<
+Shape Completeness
+>
+>
+>
+Text-to-3D Attribute Consistency
+Text-to-Multiview Consistency
+Text-to-Multiview Consistency
+VS
+Ours ↑ 0.371 0.575
+GPTEval ↑ ------ 1514
+T3Bench ↑ ------ 3/5
+Clip ↑ 33.63 31.64
+>
+<
+Text-to-3D Attribute 
+Consistency
+Ours ↑ 0.200 0.624
+GPTEval ↑ 1017 850
+T3Bench ↑ 38.1 25.3
+Aesthetic ↑   4.11    4.03
+VS
+<
+Contour Clarity
+>
+>
+>
+Ours ↑ 0.673 0.895
+GPTEval ↑ ----- 1275
+T3Bench ↑ -----                         15.1
+Aesthetic ↑   4.43    4.28
+VS
+<
+Multiview Consistency
+?
+>
+(b) 3D Visual Quality Metrics
+(a) Text-3D Alignment Metrics
+Text-to-Multiview 
+Consistency
+?
+?
+?
+“A strawberry of  a green leafy cap.”
+>
+Fig. 12. Qualitative Comparison with Current GT23D Metrics. We compare several evaluation metrics, including CLIP Score (Clip), Aesthetic Score
+(Aesthetic), T3Bench, GPTEval3D (GPTEval), and our proposed metric, across identical evaluation dimensions. For benchmarks incapable of assessing pure
+multi-view generation methods, the corresponding entries are denoted as “—-”. The results show that our metric achieves higher consistency with the observed
+semantic alignment and visual quality in each dimension, underscoring its reliability and effectiveness.
+judgments, (ii) qualitative comparisons demonstrating their
+advantages over existing benchmarks, and (iii) qualitative sen-
+sitivity analyses validating their responsiveness to perceptible
+quality variations.
+Quantitative Correlation with Human Judgments. To eval-
+uate whether our proposed metrics align with human per-
+ception, we analyze the correlation between metric scores
+and human ratings of GT23D outputs. Specifically, for hu-
+man ratings, we conduct a user study on 8 representative
+GT23D baselines to assess their text-to-3D alignment and
+visual fidelity (details in Suppl. IV). Correspondingly, for
+metric scores, we evaluate the exact same set of 3D outputs
+using existing evaluation methods (including CLIP Score [15],
+Aesthetic Score [60], T3Bench [16], and GPTEval3D [17])
+and our proposed metrics. Finally, we measure Pearson’s
+ρ, Spearman’s ρ, and Kendall’s τ correlations between the
+collected human ratings and the calculated metric scores.
+For a fair comparison, correlations are computed only for
+dimension-matched metrics (e.g., T3Bench’s text-alignment
+sub-metric with Text-to-Multiview Consistency). As summa-
+rized in Tab. II, our proposed metrics consistently achieve the
+highest correlations across most dimensions, demonstrating
+superior alignment with human judgments in both semantic
+consistency and visual fidelity.
+Qualitative Comparison across Evaluation Dimensions.
+To further validate the superiority of our metrics from a
+visual perspective, we present qualitative comparisons with
+CLIP Score (CLIP), Aesthetic Score (Aesthetic), T3Bench,
+and GPTEval3D (GPTEval) in Fig. 12. As shown, our scores
+exhibit greater alignment with perceptual quality across dif-
+ferent evaluation dimensions. For text–3D alignment, CLIP
+assigns a higher score to the left strawberry due to its vivid
+0.450.34 0.42 0.46
+Detail 
+Richness↑
+Shape
+Completeness↑ 
+0.700.43 0.59 0.90
+Without 
+ribbon
+Detailed 
+ribbon
+Detailed 
+ribbon
+Outlier 
+noise
+Outlier 
+noise
+Without 
+noise
+Without 
+noise
+Fig. 13. Visual Illustration of Metric Sensitivity. Visual examples demon-
+strating our metrics’ ability to reflect variations in “Detail Richness” and
+“Shape Completeness.”
+appearance, yet fails to recognize that only the right strawberry
+corresponds to the textual attribute “green leafy cap” (Fig. 12a-
+i). Meanwhile, existing benchmarks such as T3Bench lack
+sufficient semantic granularity. As shown in Fig. 12a-ii, it
+assigns identical low scores (1/5) to both objects and fails
+to identify the semantically correct one on the right. For 3D
+visual quality, conventional metrics are similarly biased toward
+surface-level realism. In the “Multiview Consistency” example
+(Fig. 12b-iii), the Aesthetic metric favors the left model for its
+visual appeal despite inconsistent views, whereas our metric
+accurately reflects this inconsistency. Likewise, in the “Shape
+Completeness” example (Fig. 12b-ii), GPTEval3D gives a
+high score to the left dog due to its photorealistic rendering
+while overlooking its structural incompleteness. In contrast,
+our method directly evaluates the structural integrity of the
+3D shape, yielding scores that more faithfully correspond to
+the actual geometric quality. These results confirm that our
+GT23D-Bench metrics more accurately capture both seman-
+tic fidelity and structural integrity, providing a perceptually
+aligned and geometry-aware evaluation framework for GT23D.
+Qualitative Analysis of Metric Sensitivity. Moreover, to
+12
+TABLE V
+QUANTITATIVE COMPARISON OF DIFFERENT GT23D BASELINES USING GT23D-BENCH METRICS IN 10 DIFFERENT EVALUATION DIMENSIONS.
+THE HIGHER SCORES INDICATE BETTER PERFORMANCE. SINCE SOME METHODS DO NOT OUTPUT EXPLICIT 3D REPRESENTATIONS, THEIR SCORES ARE
+ABSENT IN TP AND GA WHICH NEED POINT CLOUDS.
+TP TV TA GQ CC DR GA Shape-C RA MV-Consis
+Point-E [7] 0.1964 0.3041 0.3518 1.8919 0.4314 0.4706 0.36 99.1669 0.5447 0.8423
+Shap-E [2] 0.3017 0.5543 0.3617 2.0165 0.5495 0.8276 0.4639 100 0.6733 0.8974
+VolumeDiff [10] - 0.3188 0.3364 1.6988 0.4399 0.7243 - 99.99 0.3567 0.8802
+3DTopia [11] 0.2559 0.4989 0.3673 1.1683 0.2322 0.8261 0.4122 97.9655 0.5753 0.8956
+SeMv-3D [12] 0.1746 0.6068 0.3828 1.7031 0.5765 0.8 0.3138 98.9453 0.686 0.9008
+MVDream [3] - 0.7510 0.4007 3.4995 0.5707 0.9468 - 99.9578 0.84 0.8484
+DreamView [8] - 0.7717 0.3574 3.8768 0.6203 0.9727 - 99.9805 0.8533 0.8302
+SPAD [9] - 0.7138 0.3725 3.8419 0.5224 0.9082 - 99.9892 0.8033 0.8430
+Min 0.0498 0.0977 0.2507 1.001 0.1271 0.2724 0.2407 95.9823 0.2433 0.7839
+Max 0.3031 0.8358 0.4661 3.6995 0.7902 0.9490 1.000 100.00 0.8767 0.9326
+validate that our metrics are sensitive to variations in 3D gener-
+ation quality, we provide qualitative results in Fig. 13 focusing
+on Detail Richness and Shape Completeness. As shown in the
+bottom row, when outlier noise is progressively reduced from
+left to right, the corresponding Shape-C scores increase in a
+consistent and monotonic manner. This trend confirms that the
+metric responds appropriately to improvements in geometric
+integrity and can reliably capture quality differences across
+generated 3D outputs.
+D. Comprehensive Evaluation of GT23D
+1) Per-Dimension Evaluation: For each evaluation dimen-
+sion described in Sec. III-B, we evaluate GT23D-Bench across
+different GT23D methods and report the results in Tab. V. In
+addition, inspired by [55], we introduce two reference base-
+lines to approximate the empirical upper and lower bounds.
+Empirical Max. To approximate the upper bound for each
+metric, we randomly sample 2,000 cases from the Obja-
+verse dataset and compute scores across most dimensions,
+taking the average of the top 5% as the empirical maximum.
+For semantics-related metrics, we retrieve the corresponding
+ground-truth objects based on captions from the prompt suite
+and compute their scores as the theoretical upper bound.
+Empirical Min. For most metrics, we approximate the lower
+bound by evaluating randomly generated objects composed of
+Gaussian noise. For dimensions such as “multi-view consis-
+tency, we instead construct view concatenations from ground-
+truth objects specifically designed to yield low scores. Further
+implementation details are provided in the Suppl. V.
+Observations. As shown in the table, multi-view–based meth-
+ods generally achieve superior performance in texture fidelity
+and overall semantic alignment, in some cases even surpassing
+the empirical upper bound, such as DreamView on the DR
+metric (0.9727 > 0.9490). However, these methods tend to
+exhibit inferior multi-view consistency compared with native-
+3D–based approaches (as shown in the MV-Consis row). In
+contrast, native-3D–based methods achieve stronger geometric
+accuracy and cross-view coherence, albeit with lower texture
+quality. Overall, current GT23D methods demonstrate com-
+plementary advantages and limitations, suggesting that effec-
+tively balancing semantic alignment, texture fidelity, geometric
+correctness, and multi-view consistency remains an open and
+challenging research problem.
+2) Per-Category Evaluation: We evaluate GT23D methods
+across six primary categories defined in our dataset (excluding
+the ”others” class). For each category, corresponding subsets
+from our prompt suite in Sec. IV-A are employed to assess the
+performance of different methods across multiple evaluation
+dimensions. The results, visualized in Fig. 14, reveal distinct
+performance characteristics of each method under varying
+semantic and geometric conditions.
+Observations. We observe that for relatively common cate-
+gories such as Instrument and Food, most methods perform
+reasonably well. However, when it comes to more complex
+categories like Artwork or large-scale Scene, native-3D–based
+methods exhibit a noticeable decline in performance. Mean-
+while, although multi-view–based methods maintain relatively
+high semantic alignment and visual quality, they suffer a
+substantial drop in multi-view consistency. These results sug-
+gest that existing GT23D methods still struggle to handle
+complex and abstract 3D generation tasks that require coherent
+geometry and semantics across diverse spatial contexts.
+E. Insights and Discussions
+In this section, we discuss the observations we draw from
+our comprehensive evaluation experiments. These analyses
+aim to uncover performance trends, identify current limita-
+tions, and provide insights to guide future research in GT23D.
+(1) Existing methods effectively capture global semantics
+but struggle with fine-grained attribute alignment, reveal-
+ing insufficient cross-modal supervision at detailed levels.
+Current GT23D approaches can generally align generated 3D
+content with overall textual semantics but often fail to preserve
+fine-grained attributes, particularly in compositional or multi-
+object scenarios. Even advanced models such as MVDream,
+13
+Point-E Shap-E VolumeDiff 3DTopia MVDreamSeMv-3D
+Artwork Instrument
+Plant
+Scene
+DreamView SPAD
+AnimalFood
+Fig. 14. Visualization of Quantitative Comparisons of Different GT23D baselines. Radar plots showing the performance of existing GT23D baselines
+evaluated using GT23D-Bench metrics across six major categories. More qualitative comparison results are provided in Suppl. VI.
+which leverage powerful pre-trained text-to-image priors, ex-
+hibit noticeable inconsistencies in component structures and
+appearances. This limitation likely stems from the scarcity
+of high-quality, fine-grained text–3D annotations. Our experi-
+ments (Tab. III) empirically validate this observation: models
+trained with hierarchical captions achieve substantially higher
+semantic accuracy, underscoring the importance of dataset
+granularity for robust GT23D performance.
+(2) The intrinsic biases of different 3D representations
+shape the balance between geometric accuracy and visual
+fidelity. Distinct 3D representations introduce specific biases
+in how textual semantics are translated into spatial and visual
+domains. Multi-view image–based models (e.g., MVDream,
+DreamView) inherit rich 2D priors, producing high-fidelity
+textures yet inconsistent geometry (high DR and GQ but low
+Shape-C and MV-Consis in Tab. V). In contrast, explicit 3D
+formats such as point or voxel representations (e.g., Point-
+E) provide stronger geometric grounding (high TP) but often
+sacrifice visual realism. Implicit neural fields (e.g., Shap-E)
+demonstrate a more balanced capability across DR, TP, and
+MV-Consis by jointly encoding geometry and appearance in
+a continuous latent space. These findings suggest that implicit
+representations may offer a promising path toward reconciling
+geometric and visual fidelity within a unified GT23D frame-
+work.
+(3) The limited retention of image priors underscores
+the inherent difficulty of transferring 2D knowledge into
+3D generative spaces. Models such as DreamView show
+that leveraging strong pre-trained text-to-image priors can
+markedly enhance high-fidelity 3D synthesis under multi-view
+supervision, even surpassing empirical upper bounds in global
+quality (GQ) and detail richness (DR) (Tab. V). However,
+models generating explicit 3D outputs (e.g., meshes or point
+clouds) fail to preserve similar benefits, despite initialization
+from image-pretrained backbones. We attribute this gap to
+semantic drift during cross-modal transfer, where high-level
+visual and structural knowledge learned in 2D becomes atten-
+uated in 3D adaptation. Overcoming this degradation remains
+an open challenge for achieving coherent and knowledge-
+consistent GT23D generation.
+(4) Current GT23D models remain predominantly
+perception-driven, prioritizing visual fidelity over genuine
+spatial reasoning and structural comprehension. While re-
+cent approaches have improved global text–3D alignment, they
+continue to struggle with accurately capturing spatial relations
+among multiple entities and representing hierarchical scene
+structures, as reflected in the relatively low scores in the Scene
+category (Fig. 14). This indicates that current approaches
+primarily rely on perceptual correlations rather than grounded
+spatial understanding. These observations highlight the ne-
+cessity of advancing beyond pixel-level perceptual objectives
+toward incorporating structured spatial representations and
+relational reasoning, enabling GT23D models to internalize
+and reason about the underlying organization of 3D scenes
+rather than merely reproducing their appearances.
+(5) The tension between realism and imagination reflects
+an unresolved trade-off between fidelity and general-
+ization. Existing methods face a persistent tension between
+14
+generating photorealistic 3D content and producing creative
+or stylized results. Multi-view image–based models, such as
+the MVDream series, tend to generate stylized or cartoon-
+like outputs due to their 2D diffusion priors, whereas native
+3D models achieve relatively higher realism yet still exhibit
+stylization. This phenomenon suggests that current 3D datasets
+inherently encode aesthetic biases. Building more diverse and
+photorealistic 3D datasets is therefore crucial to mitigating
+these biases and reconciling fidelity with generalization in
+future GT23D development.
+V. CONCLUSION
+We present GT23D-Bench, the first comprehensive bench-
+mark tailored to the General Text-to-3D (GT23D) generation
+task, addressing long-standing challenges in dataset construc-
+tion and evaluation standardization. Our benchmark delivers
+three key contributions that jointly advance the field: (1)
+a large-scale, well-structured 3D dataset comprising 400K
+high-quality shapes curated from Objaverse, enriched with
+multimodal annotations including 64-view renderings, depth
+and normal maps, and hierarchical textual descriptions; (2)
+a suite of holistic 3D-aware evaluation metrics covering 10
+dimensions, designed to assess both Text-3D Alignment and
+3D Visual Quality, thereby capturing fine-grained aspects
+of semantics and geometry beyond conventional image-level
+assessments; and (3) actionable benchmarking insights from
+evaluating 8 state-of-the-art GT23D methods, providing a clear
+view of current capabilities and limitations.
+Our extensive experiments demonstrate that GT23D-Bench
+exhibits strong correlation with human preference, highlight-
+ing its reliability and interpretability. Moreover, the benchmark
+reveals critical gaps in current models, particularly in multi-
+view consistency and shape completeness, which are often
+overlooked by existing evaluation tools. By filling these gaps,
+GT23D-Bench not only enables fair and rigorous comparison
+of GT23D methods but also sets a new standard for future re-
+search in this rapidly evolving area. We believe our benchmark
+will serve as a foundational resource to guide the development
+of more faithful, robust, and semantically aligned general text-
+to-3D generation.
+REFERENCES
+[1] A. Gupta, W. Xiong, Y. Nie, I. Jones, and B. Oguz, “3dgen: Triplane
+latent diffusion for textured mesh generation,” arXiv, 2023.
+[2] H. Jun and A. Nichol, “Shap-e: Generating conditional 3d implicit
+functions,” arXiv, 2023.
+[3] Y. Shi, P. Wang, J. Ye, M. Long, K. Li, and X. Yang, “Mvdream: Multi-
+view diffusion for 3d generation,” arXiv, 2023.
+[4] B. Poole, A. Jain, J. T. Barron, and B. Mildenhall, “Dreamfusion: Text-
+to-3d using 2d diffusion,” in ICLR, 2023.
+[5] C. Lin, J. Gao, L. Tang, T. Takikawa, X. Zeng, X. Huang, K. Kreis,
+S. Fidler, M. Liu, and T. Lin, “Magic3d: High-resolution text-to-3d
+content creation,” in CVPR, 2023, pp. 300–309.
+[6] Z. Wang, C. Lu, Y. Wang, F. Bao, C. Li, H. Su, and J. Zhu, “Prolific-
+dreamer: High-fidelity and diverse text-to-3d generation with variational
+score distillation,” in NeurIPS, 2023.
+[7] A. Nichol, H. Jun, P. Dhariwal, P. Mishkin, and M. Chen, “Point-e: A
+system for generating 3d point clouds from complex prompts,” arXiv,
+2022.
+[8] J. Yan, Y. Gao, Q. Yang, X. Wei, X. Xie, A. Wu, and W. Zheng,
+“Dreamview: Injecting view-specific text guidance into text-to-3d gener-
+ation,” in Computer Vision - ECCV 2024 - 18th European Conference,
+Milan, Italy, September 29-October 4, 2024, Proceedings, Part XXV,
+vol. 15083. Springer, 2024, pp. 358–374.
+[9] Y. Kant, Z. Wu, M. Vasilkovsky, G. Qian, J. Ren, R. A. Guler,
+B. Ghanem, S. Tulyakov, I. Gilitschenski, and A. Siarohin, “Spad :
+Spatially aware multiview diffusers,” 2024.
+[10] Z. Tang, S. Gu, C. Wang, T. Zhang, J. Bao, D. Chen, and B. Guo, “Vol-
+umediffusion: Flexible text-to-3d generation with efficient volumetric
+encoder,” arXiv, 2023.
+[11] F. Hong, J. Tang, Z. Cao, M. Shi, T. Wu, Z. Chen, T. Wang, L. Pan,
+D. Lin, and Z. Liu, “3dtopia: Large text-to-3d generation model with
+hybrid diffusion priors,” arXiv, 2024.
+[12] X. Cai, P. Zeng, L. Gao, S. Su, H. T. Shen, and J. Song, “Semv-3d:
+Towards concurrency of semantic and multi-view consistency in general
+text-to-3d generation,” arXiv preprint arXiv:2410.07658, 2024.
+[13] M. Deitke, D. Schwenk, J. Salvador, L. Weihs, O. Michel, E. VanderBilt,
+L. Schmidt, K. Ehsani, A. Kembhavi, and A. Farhadi, “Objaverse: A
+universe of annotated 3d objects,” in CVPR, 2023, pp. 13 142–13 153.
+[14] T. Luo, C. Rockwell, H. Lee, and J. Johnson, “Scalable 3d captioning
+with pretrained models,” in NeurIPS, 2023.
+[15] A. Radford, J. W. Kim, C. Hallacy, A. Ramesh, G. Goh, S. Agarwal,
+G. Sastry, A. Askell, P. Mishkin, J. Clark, G. Krueger, and I. Sutskever,
+“Learning transferable visual models from natural language supervi-
+sion,” in ICML, vol. 139, 2021, pp. 8748–8763.
+[16] Y. He, Y. Bai, M. Lin, W. Zhao, Y. Hu, J. Sheng, R. Yi, J. Li, and Y.-J.
+Liu, “T bench: Benchmarking current progress in text-to-3d generation,”
+arXiv preprint arXiv:2310.02977, 2023.
+[17] T. Wu, G. Yang, Z. Li, K. Zhang, Z. Liu, L. Guibas, D. Lin, and
+G. Wetzstein, “Gpt-4v (ision) is a human-aligned evaluator for text-to-3d
+generation,” in CVPR, 2024.
+[18] J. Deng, W. Dong, R. Socher, L.-J. Li, K. Li, and L. Fei-Fei, “Imagenet:
+A large-scale hierarchical image database,” in CVPR, 2009.
+[19] P. University. (n.d.) Wordnet: A lexical database for english. [Online].
+Available: https://wordnet.princeton.edu/
+[20] A. X. Chang, T. A. Funkhouser, L. J. Guibas, P. Hanrahan, Q. Huang,
+Z. Li, S. Savarese, M. Savva, S. Song, H. Su, J. Xiao, L. Yi, and F. Yu,
+“Shapenet: An information-rich 3d model repository,” arXiv, 2015.
+[21] Z. Wu, S. Song, A. Khosla, F. Yu, L. Zhang, X. Tang, and J. Xiao,
+“3d shapenets: A deep representation for volumetric shapes,” in CVPR,
+2015, pp. 1912–1920.
+[22] S. Choi, Q. Zhou, S. Miller, and V. Koltun, “A large dataset of object
+scans,” arXiv, 2016.
+[23] P. Henzler, J. Reizenstein, P. Labatut, R. Shapovalov, T. Ritschel,
+A. Vedaldi, and D. Novotn´y, “Unsupervised learning of 3d object
+categories from videos in the wild,” in CVPR, 2021, pp. 4700–4709.
+[24] A. Ahmadyan, L. Zhang, A. Ablavatski, J. Wei, and M. Grundmann,
+“Objectron: A large scale dataset of object-centric videos in the wild
+with pose annotations,” in CVPR, 2021, pp. 7822–7831.
+[25] J. Reizenstein, R. Shapovalov, P. Henzler, L. Sbordone, P. Labatut,
+and D. Novotn´y, “Common objects in 3d: Large-scale learning and
+evaluation of real-life 3d category reconstruction,” in ICCV, 2021, pp.
+10 881–10 891.
+[26] L. Downs, A. Francis, N. Koenig, B. Kinman, R. Hickman, K. Reymann,
+T. B. McHugh, and V. Vanhoucke, “Google scanned objects: A high-
+quality dataset of 3d scanned household items,” in ICRA, 2022, pp.
+2553–2560.
+[27] T. Wu, J. Zhang, X. Fu, Y. Wang, L. P. Jiawei Ren, W. Wu, L. Yang,
+J. Wang, C. Qian, D. Lin, and Z. Liu, “Omniobject3d: Large-vocabulary
+3d object dataset for realistic perception, reconstruction and generation,”
+in IEEE/CVF Conference on Computer Vision and Pattern Recognition
+(CVPR), 2023.
+[28] X. Yu, M. Xu, Y. Zhang, H. Liu, C. Ye, Y. Wu, Z. Yan, C. Zhu, Z. Xiong,
+T. Liang, G. Chen, S. Cui, and X. Han, “Mvimgnet: A large-scale dataset
+of multi-view images,” in CVPR, 2023, pp. 9150–9161.
+[29] Y. Liang, X. Yang, J. Lin, H. Li, X. Xu, and Y. Chen,
+“Luciddreamer: Towards high-fidelity text-to-3d generation via interval
+score matching,” in IEEE/CVF Conference on Computer Vision
+and Pattern Recognition, CVPR 2024, Seattle, WA, USA, June
+16-22, 2024. IEEE, 2024, pp. 6517–6526. [Online]. Available:
+https://doi.org/10.1109/CVPR52733.2024.00623
+[30] H. Li, Y. Tian, K. Lan, Y. Liao, L. Wang, P. Hui, and P. Y. Zhou, “Dream-
+scene: 3d gaussian-based end-to-end text-to-3d scene generation,” IEEE
+Transactions on Pattern Analysis and Machine Intelligence, pp. 1–15,
+2025.
+15
+[31] W. Nie, R. Chen, W. Wang, B. Lepri, and N. Sebe, “T2td: Text-3d gener-
+ation model based on prior knowledge guidance,” IEEE Transactions on
+Pattern Analysis and Machine Intelligence, vol. 47, no. 1, pp. 172–189,
+2025.
+[32] B. Mildenhall, P. P. Srinivasan, M. Tancik, J. T. Barron, R. Ramamoorthi,
+and R. Ng, “Nerf: Representing scenes as neural radiance fields for view
+synthesis,” in ECCV, 2020, pp. 405–421.
+[33] B. Kerbl, G. Kopanas, T. Leimk¨uhler, and G. Drettakis, “3d gaussian
+splatting for real-time radiance field rendering,” ACM Transactions
+on Graphics, vol. 42, no. 4, July 2023. [Online]. Available:
+https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/
+[34] G. Qian, J. Mai, A. Hamdi, J. Ren, A. Siarohin, B. Li, H. Lee,
+I. Skorokhodov, P. Wonka, S. Tulyakov, and B. Ghanem, “Magic123:
+One image to high-quality 3d object generation using both 2d and 3d
+diffusion priors,” arXiv, 2023.
+[35] L. Qiu, G. Chen, X. Gu, Q. Zuo, M. Xu, Y. Wu, W. Yuan, Z. Dong,
+L. Bo, and X. Han, “Richdreamer: A generalizable normal-depth diffu-
+sion model for detail richness in text-to-3d,” arXiv, 2023.
+[36] P. Wang and Y. Shi, “Imagedream: Image-prompt multi-view diffusion
+for 3d generation,” arXiv, 2023.
+[37] R. Chen, Y. Chen, N. Jiao, and K. Jia, “Fantasia3d: Disentangling
+geometry and appearance for high-quality text-to-3d content creation,”
+in ICCV, 2023, pp. 22 189–22 199.
+[38] J. Lorraine, K. Xie, X. Zeng, C. Lin, T. Takikawa, N. Sharp, T. Lin,
+M. Liu, S. Fidler, and J. Lucas, “ATT3D: amortized text-to-3d object
+synthesis,” in ICCV, 2023, pp. 17 900–17 910.
+[39] G. Qian, J. Cao, A. Siarohin, Y. Kant, C. Wang, M. Vasilkovsky, H. Lee,
+Y. Fang, I. Skorokhodov, P. Zhuang, I. Gilitschenski, J. Ren, B. Ghanem,
+K. Aberman, and S. Tulyakov, “Atom: Amortized text-to-mesh using 2d
+diffusion,” arXiv, 2024.
+[40] Y. Cheng, H. Lee, S. Tulyakov, A. G. Schwing, and L. Gui, “Sdfusion:
+Multimodal 3d shape completion, reconstruction, and generation,” in
+CVPR, 2023, pp. 4456–4465.
+[41] R. Liu, R. Wu, B. V. Hoorick, P. Tokmakov, S. Zakharov, and C. Von-
+drick, “Zero-1-to-3: Zero-shot one image to 3d object,” in ICCV, 2023,
+pp. 9264–9275.
+[42] M. Liu, C. Xu, H. Jin, L. Chen, M. V. T, Z. Xu, and H. Su, “One-2-
+3-45: Any single image to 3d mesh in 45 seconds without per-shape
+optimization,” in NeurIPS, 2023.
+[43] M. Deitke, R. Liu, M. Wallingford, H. Ngo, O. Michel, A. Kusu-
+pati, A. Fan, C. Laforte, V. Voleti, S. Y. Gadre, E. VanderBilt,
+A. Kembhavi, C. Vondrick, G. Gkioxari, K. Ehsani, L. Schmidt, and
+A. Farhadi, “Objaverse-xl: A universe of 10m+ 3d objects,” arXiv
+preprint arXiv:2307.05663, 2023.
+[44] M. Heusel, H. Ramsauer, T. Unterthiner, B. Nessler, and S. Hochreiter,
+“Gans trained by a two time-scale update rule converge to a local nash
+equilibrium,” NeurIPs, 2017.
+[45] T. Salimans, I. Goodfellow, W. Zaremba, V. Cheung, A. Radford, and
+X. Chen, “Improved techniques for training gans,” Advances in neural
+information processing systems, vol. 29, 2016.
+[46] M. Kang, J. Shin, and J. Park, “Studiogan: A taxonomy and benchmark
+of gans for image synthesis,” IEEE Transactions on Pattern Analysis
+and Machine Intelligence, vol. 45, no. 12, pp. 15 725–15 742, 2023.
+[47] K. Huang, K. Sun, E. Xie, Z. Li, and X. Liu, “T2i-compbench: A
+comprehensive benchmark for open-world compositional text-to-image
+generation,” NeurIPS, 2023.
+[48] K. Huang, C. Duan, K. Sun, E. Xie, Z. Li, and X. Liu, “T2i-
+compbench++: An enhanced and comprehensive benchmark for com-
+positional text-to-image generation,” IEEE Transactions on Pattern
+Analysis and Machine Intelligence, vol. 47, no. 5, pp. 3563–3579, 2025.
+[49] Y. Lu, X. Yang, X. Li, X. E. Wang, and W. Y. Wang, “Llmscore:
+Unveiling the power of large language models in text-to-image synthesis
+evaluation,” NeurIPS, 2024.
+[50] B. Li, Z. Lin, D. Pathak, J. E. Li, X. Xia, G. Neubig, P. Zhang, and
+D. Ramanan, “Genai-bench: A holistic benchmark for compositional
+text-to-visual generation,” in Synthetic Data for Computer Vision Work-
+shop@ CVPR 2024, 2024.
+[51] OpenAI, “Gpt-4 technical report,” 2023.
+[52] J. Li, D. Li, C. Xiong, and S. Hoi, “Blip: Bootstrapping language-image
+pre-training for unified vision-language understanding and generation,”
+in ICML. PMLR, 2022.
+[53] X. Zhou, V. Koltun, and P. Kr¨ahenb¨uhl, “Simple multi-dataset detection,”
+in Proceedings of the IEEE/CVF conference on computer vision and
+pattern recognition, 2022, pp. 7571–7580.
+[54] T. Unterthiner, S. Van Steenkiste, K. Kurach, R. Marinier, M. Michalski,
+and S. Gelly, “Towards accurate generative models of video: A new
+metric & challenges,” arXiv preprint arXiv:1812.01717, 2018.
+[55] Z. Huang, Y. He, J. Yu, F. Zhang, C. Si, Y. Jiang, Y. Zhang, T. Wu,
+Q. Jin, N. Chanpaisit et al., “Vbench: Comprehensive benchmark suite
+for video generative models,” in CVPR, 2024.
+[56] P. Ji, C. Xiao, H. Tai, and M. Huo, “T2vbench: Benchmarking temporal
+dynamics for text-to-video generation,” in Proceedings of the IEEE/CVF
+Conference on Computer Vision and Pattern Recognition, 2024, pp.
+5325–5335.
+[57] Y. Liu, X. Cun, X. Liu, X. Wang, Y. Zhang, H. Chen, Y. Liu, T. Zeng,
+R. Chan, and Y. Shan, “Evalcrafter: Benchmarking and evaluating large
+video generation models,” in CVPR, 2024.
+[58] Z. Huang, F. Zhang, X. Xu, Y. He, J. Yu, Z. Dong, Q. Ma, N. Chanpaisit,
+C. Si, Y. Jiang, Y. Wang, X. Chen, Y.-C. Chen, L. Wang, D. Lin, Y. Qiao,
+and Z. Liu, “Vbench++: Comprehensive and versatile benchmark suite
+for video generative models,” IEEE Transactions on Pattern Analysis
+and Machine Intelligence, pp. 1–18, 2025.
+[59] Y. Liu, L. Li, S. Ren, R. Gao, S. Li, S. Chen, X. Sun, and L. Hou, “Fetv:
+A benchmark for fine-grained evaluation of open-domain text-to-video
+generation,” NeurIPS, 2024.
+[60] Grexzen. (2024) Sd-chad. [Online]. Available: https://github.com/
+grexzen/SD-Chad/tree/main
+[61] C. B. Sullivan and A. A. Kaszynski, “Pyvista: 3d plotting and mesh
+analysis through a streamlined interface for the visualization toolkit
+(vtk),” Journal of Open Source Software, vol. 4, no. 37, p. 1450, 2019.
+[Online]. Available: https://doi.org/10.21105/joss.01450
+[62] J. Xu, W. Cheng, Y. Gao, X. Wang, S. Gao, and Y. Shan, “Instantmesh:
+Efficient 3d mesh generation from a single image with sparse-view large
+reconstruction models,” CoRR, vol. abs/2404.07191, 2024. [Online].
+Available: https://doi.org/10.48550/arXiv.2404.07191
+[63] H. Liu, C. Li, Q. Wu, and Y. J. Lee, “Visual instruction tuning,” in
+NeurIPS, 2023.
+[64] H. Touvron, T. Lavril, G. Izacard, X. Martinet, M.-A. Lachaux,
+T. Lacroix, B. Rozi`ere, N. Goyal, E. Hambro, F. Azhar et al.,
+“Llama: Open and efficient foundation language models,” arXiv preprint
+arXiv:2302.13971, 2023.
+[65] H. Liu, C. Li, Y. Li, B. Li, Y. Zhang, S. Shen, and Y. J. Lee, “Llava-next:
+Improved reasoning, ocr, and world knowledge,” arXiv, 2024.
+[66] J. Zhou, J. Wang, B. Ma, Y.-S. Liu, T. Huang, and X. Wang, “Uni3d: Ex-
+ploring unified 3d representation at scale,” in International Conference
+on Learning Representations (ICLR), 2024.
+[67] Z. Lin, D. Pathak, B. Li, J. Li, X. Xia, G. Neubig, P. Zhang, and
+D. Ramanan, “Evaluating text-to-visual generation with image-to-text
+generation,” arXiv preprint arXiv:2404.01291, 2024.
+[68] T. Ren, S. Liu, A. Zeng, J. Lin, K. Li, H. Cao, J. Chen, X. Huang,
+Y. Chen, F. Yan, Z. Zeng, H. Zhang, F. Li, J. Yang, H. Li, Q. Jiang, and
+L. Zhang, “Grounded sam: Assembling open-world models for diverse
+visual tasks,” 2024.
+[69] W. Zhang, G. Zhai, Y. Wei, X. Yang, and K. Ma, “Blind image quality
+assessment via vision-language correspondence: A multitask learning
+perspective,” in IEEE Conference on Computer Vision and Pattern
+Recognition, 2023, pp. 14 071–14 081.
+[70] R. Rombach, A. Blattmann, D. Lorenz, P. Esser, and B. Ommer, “High-
+resolution image synthesis with latent diffusion models,” in Proceedings
+of the IEEE/CVF conference on computer vision and pattern recognition,
+2022, pp. 10 684–10 695.
+[71] L. Tsaban and A. Passos, “Ledits: Real image editing with ddpm
+inversion and semantic guidance,” 2023.
+[72] L. Yang, B. Kang, Z. Huang, Z. Zhao, X. Xu, J. Feng, and H. Zhao,
+“Depth anything v2,” arXiv:2406.09414, 2024.
+[73] Z. Wang, A. C. Bovik, H. R. Sheikh, and E. P. Simoncelli, “Image
+quality assessment: from error visibility to structural similarity,” IEEE
+transactions on image processing, vol. 13, no. 4, pp. 600–612, 2004.

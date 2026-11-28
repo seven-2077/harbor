@@ -1,0 +1,407 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/35RTsxtAVhrWkYkqQQ65kEJXfVE</id>
+  <title>arXiv Query: search_query=all:"scene" AND all:"consistency" AND all:"generation" AND all:"metric"&amp;id_list=&amp;start=0&amp;max_results=12</title>
+  <updated>2026-11-28T12:50:51Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22scene%22+AND+(all:%22consistency%22+AND+(all:%22generation%22+AND+all:%22metric%22))&amp;start=0&amp;max_results=12&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>12</opensearch:itemsPerPage>
+  <opensearch:totalResults>494</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2605.18754v1</id>
+    <title>Can These Views Be One Scene? Evaluating Multiview 3D Consistency when 3D Foundation Models Hallucinate</title>
+    <updated>2026-05-18T17:59:58Z</updated>
+    <link href="https://arxiv.org/abs/2605.18754v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.18754v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multiview 3D evaluation assumes that the images being scored are observations of one static 3D scene. This assumption can fail in NVS and sparse-view reconstruction: inputs or generated outputs may contain artifacts, outlier frames, repeated views, or noise, yet still receive high 3D consistency scores. Existing reference-based metrics require ground truth, while ground-truth-free metrics such as MEt3R depend on learned reconstruction backbones whose failure modes are poorly characterized. We study this reliability problem by comparing neural reconstruction priors with classical geometric verification. We introduce \benchmark, a controlled robustness benchmark for multiview 3D consistency, and a parametric family that decomposes neural metrics into backbone, residual, and aggregation components. This family recovers MEt3R and yields variants up to $3\times$ more robust. Our analysis shows that VGGT, MASt3R, DUSt3R, and Fast3R can hallucinate dense geometry and cross-view support for unrelated scenes, repeated images, and random noise. We introduce COLMAP-based metrics that use matches, registration, dense support, and reconstruction failure as failure-aware consistency signals. On real NVS outputs and a structured human study, these metrics achieve up to $4\times$ higher correlation with human judgments than MEt3R.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-18T17:59:58Z</published>
+    <arxiv:comment>Project Page at https://mvp18.github.io/3d-consistency-metrics/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Soumava Paul</name>
+    </author>
+    <author>
+      <name>Prakhar Kaushik</name>
+    </author>
+    <author>
+      <name>Alan Yuille</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.04147v1</id>
+    <title>IDCNet: Guided Video Diffusion for Metric-Consistent RGBD Scene Generation with Precise Camera Control</title>
+    <updated>2025-08-06T07:19:16Z</updated>
+    <link href="https://arxiv.org/abs/2508.04147v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.04147v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present IDC-Net (Image-Depth Consistency Network), a novel framework designed to generate RGB-D video sequences under explicit camera trajectory control. Unlike approaches that treat RGB and depth generation separately, IDC-Net jointly synthesizes both RGB images and corresponding depth maps within a unified geometry-aware diffusion model. The joint learning framework strengthens spatial and geometric alignment across frames, enabling more precise camera control in the generated sequences. To support the training of this camera-conditioned model and ensure high geometric fidelity, we construct a camera-image-depth consistent dataset with metric-aligned RGB videos, depth maps, and accurate camera poses, which provides precise geometric supervision with notably improved inter-frame geometric consistency. Moreover, we introduce a geometry-aware transformer block that enables fine-grained camera control, enhancing control over the generated sequences. Extensive experiments show that IDC-Net achieves improvements over state-of-the-art approaches in both visual quality and geometric consistency of generated scene sequences. Notably, the generated RGB-D sequences can be directly feed for downstream 3D Scene reconstruction tasks without extra post-processing steps, showcasing the practical benefits of our joint learning framework. See more at https://idcnet-scene.github.io.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-06T07:19:16Z</published>
+    <arxiv:comment>10 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Lijuan Liu</name>
+    </author>
+    <author>
+      <name>Wenfa Li</name>
+    </author>
+    <author>
+      <name>Dongbo Zhang</name>
+    </author>
+    <author>
+      <name>Shuo Wang</name>
+    </author>
+    <author>
+      <name>Shaohui Jiao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.27364v1</id>
+    <title>Fine-Tuning Open Video Generators for Cinematic Scene Synthesis: A Small-Data Pipeline with LoRA and Wan2.1 I2V</title>
+    <updated>2025-10-31T10:51:35Z</updated>
+    <link href="https://arxiv.org/abs/2510.27364v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.27364v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a practical pipeline for fine-tuning open-source video diffusion transformers to synthesize cinematic scenes for television and film production from small datasets. The proposed two-stage process decouples visual style learning from motion generation. In the first stage, Low-Rank Adaptation (LoRA) modules are integrated into the cross-attention layers of the Wan2.1 I2V-14B model to adapt its visual representations using a compact dataset of short clips from Ay Yapim's historical television film El Turco. This enables efficient domain transfer within hours on a single GPU. In the second stage, the fine-tuned model produces stylistically consistent keyframes that preserve costume, lighting, and color grading, which are then temporally expanded into coherent 720p sequences through the model's video decoder. We further apply lightweight parallelization and sequence partitioning strategies to accelerate inference without quality degradation. Quantitative and qualitative evaluations using FVD, CLIP-SIM, and LPIPS metrics, supported by a small expert user study, demonstrate measurable improvements in cinematic fidelity and temporal stability over the base model. The complete training and inference pipeline is released to support reproducibility and adaptation across cinematic domains.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-31T10:51:35Z</published>
+    <arxiv:comment>video generation, image-to-video, dif- fusion transformer, LoRA, fine-tuning, cinematic scene synthesis, multi-GPU inference, fully sharded data parallelism, computational efficiency</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Meftun Akarsu</name>
+    </author>
+    <author>
+      <name>Kerem Catay</name>
+    </author>
+    <author>
+      <name>Sedat Bin Vedat</name>
+    </author>
+    <author>
+      <name>Enes Kutay Yarkan</name>
+    </author>
+    <author>
+      <name>Ilke Senturk</name>
+    </author>
+    <author>
+      <name>Arda Sar</name>
+    </author>
+    <author>
+      <name>Dafne Eksioglu</name>
+    </author>
+    <arxiv:doi>10.5281/zenodo.17370356</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.5281/zenodo.17370356" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.15208v1</id>
+    <title>DiST-4D: Disentangled Spatiotemporal Diffusion with Metric Depth for 4D Driving Scene Generation</title>
+    <updated>2025-03-19T13:49:48Z</updated>
+    <link href="https://arxiv.org/abs/2503.15208v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.15208v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Current generative models struggle to synthesize dynamic 4D driving scenes that simultaneously support temporal extrapolation and spatial novel view synthesis (NVS) without per-scene optimization. A key challenge lies in finding an efficient and generalizable geometric representation that seamlessly connects temporal and spatial synthesis. To address this, we propose DiST-4D, the first disentangled spatiotemporal diffusion framework for 4D driving scene generation, which leverages metric depth as the core geometric representation. DiST-4D decomposes the problem into two diffusion processes: DiST-T, which predicts future metric depth and multi-view RGB sequences directly from past observations, and DiST-S, which enables spatial NVS by training only on existing viewpoints while enforcing cycle consistency. This cycle consistency mechanism introduces a forward-backward rendering constraint, reducing the generalization gap between observed and unseen viewpoints. Metric depth is essential for both accurate reliable forecasting and accurate spatial NVS, as it provides a view-consistent geometric representation that generalizes well to unseen perspectives. Experiments demonstrate that DiST-4D achieves state-of-the-art performance in both temporal prediction and NVS tasks, while also delivering competitive performance in planning-related evaluations.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-19T13:49:48Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Jiazhe Guo</name>
+    </author>
+    <author>
+      <name>Yikang Ding</name>
+    </author>
+    <author>
+      <name>Xiwu Chen</name>
+    </author>
+    <author>
+      <name>Shuo Chen</name>
+    </author>
+    <author>
+      <name>Bohan Li</name>
+    </author>
+    <author>
+      <name>Yingshuang Zou</name>
+    </author>
+    <author>
+      <name>Xiaoyang Lyu</name>
+    </author>
+    <author>
+      <name>Feiyang Tan</name>
+    </author>
+    <author>
+      <name>Xiaojuan Qi</name>
+    </author>
+    <author>
+      <name>Zhiheng Li</name>
+    </author>
+    <author>
+      <name>Hao Zhao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.15435v2</id>
+    <title>What Makes a Scene ? Scene Graph-based Evaluation and Feedback for Controllable Generation</title>
+    <updated>2025-05-26T11:55:56Z</updated>
+    <link href="https://arxiv.org/abs/2411.15435v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.15435v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>While text-to-image generation has been extensively studied, generating images from scene graphs remains relatively underexplored, primarily due to challenges in accurately modeling spatial relationships and object interactions. To fill this gap, we introduce Scene-Bench, a comprehensive benchmark designed to evaluate and enhance the factual consistency in generating natural scenes. Scene-Bench comprises MegaSG, a large-scale dataset of one million images annotated with scene graphs, facilitating the training and fair comparison of models across diverse and complex scenes. Additionally, we propose SGScore, a novel evaluation metric that leverages chain-of-thought reasoning capabilities of multimodal large language models (LLMs) to assess both object presence and relationship accuracy, offering a more effective measure of factual consistency than traditional metrics like FID and CLIPScore. Building upon this evaluation framework, we develop a scene graph feedback pipeline that iteratively refines generated images by identifying and correcting discrepancies between the scene graph and the image. Extensive experiments demonstrate that Scene-Bench provides a more comprehensive and effective evaluation framework compared to existing benchmarks, particularly for complex scene generation. Furthermore, our feedback strategy significantly enhances the factual consistency of image generation models, advancing the field of controllable image generation.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-23T03:40:25Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Zuyao Chen</name>
+    </author>
+    <author>
+      <name>Jinlin Wu</name>
+    </author>
+    <author>
+      <name>Zhen Lei</name>
+    </author>
+    <author>
+      <name>Chang Wen Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.12598v3</id>
+    <title>Setting the Stage: Text-Driven Scene-Consistent Image Generation</title>
+    <updated>2026-05-18T03:43:51Z</updated>
+    <link href="https://arxiv.org/abs/2512.12598v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.12598v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We focus on the foundational task of Scene Staging: given a reference scene image and a text condition specifying an actor category to be generated in the scene and its spatial relation to the scene, the goal is to synthesize an output image that preserves the same scene identity as the reference image while correctly generating the actor according to the spatial relation described in the text. Existing methods struggle with this task, largely due to the scarcity of high-quality paired data and unconstrained generation objectives. To overcome the data bottleneck, we propose a novel data construction pipeline that combines real-world photographs, entity removal, and image-to-video diffusion models to generate training pairs with diverse scenes, viewpoints and correct entity-scene relationships. Furthermore, we introduce a novel correspondence-guided attention loss that leverages cross-view cues to enforce spatial alignment with the reference scene. Experiments on our scene-consistent benchmark show that our approach achieves better scene alignment and text-image alignment than state-of-the-art baselines, according to both automatic metrics and human preference studies. Our method generates images with diverse viewpoints and compositions while faithfully following the textual instructions and preserving the reference scene identity.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-14T08:35:04Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Cong Xie</name>
+    </author>
+    <author>
+      <name>Che Wang</name>
+    </author>
+    <author>
+      <name>Yan Zhang</name>
+    </author>
+    <author>
+      <name>Ruiqi Yu</name>
+    </author>
+    <author>
+      <name>Han Zou</name>
+    </author>
+    <author>
+      <name>Zheng Pan</name>
+    </author>
+    <author>
+      <name>Zhenpeng Zhan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.07497v4</id>
+    <title>Genesis: Multimodal Driving Scene Generation with Spatio-Temporal and Cross-Modal Consistency</title>
+    <updated>2025-06-20T14:20:56Z</updated>
+    <link href="https://arxiv.org/abs/2506.07497v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.07497v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present Genesis, a unified framework for joint generation of multi-view driving videos and LiDAR sequences with spatio-temporal and cross-modal consistency. Genesis employs a two-stage architecture that integrates a DiT-based video diffusion model with 3D-VAE encoding, and a BEV-aware LiDAR generator with NeRF-based rendering and adaptive sampling. Both modalities are directly coupled through a shared latent space, enabling coherent evolution across visual and geometric domains. To guide the generation with structured semantics, we introduce DataCrafter, a captioning module built on vision-language models that provides scene-level and instance-level supervision. Extensive experiments on the nuScenes benchmark demonstrate that Genesis achieves state-of-the-art performance across video and LiDAR metrics (FVD 16.95, FID 4.24, Chamfer 0.611), and benefits downstream tasks including segmentation and 3D detection, validating the semantic fidelity and practical utility of the generated data.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-09T07:20:49Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Xiangyu Guo</name>
+    </author>
+    <author>
+      <name>Zhanqian Wu</name>
+    </author>
+    <author>
+      <name>Kaixin Xiong</name>
+    </author>
+    <author>
+      <name>Ziyang Xu</name>
+    </author>
+    <author>
+      <name>Lijun Zhou</name>
+    </author>
+    <author>
+      <name>Gangwei Xu</name>
+    </author>
+    <author>
+      <name>Shaoqing Xu</name>
+    </author>
+    <author>
+      <name>Haiyang Sun</name>
+    </author>
+    <author>
+      <name>Bing Wang</name>
+    </author>
+    <author>
+      <name>Guang Chen</name>
+    </author>
+    <author>
+      <name>Hangjun Ye</name>
+    </author>
+    <author>
+      <name>Wenyu Liu</name>
+    </author>
+    <author>
+      <name>Xinggang Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.04225v1</id>
+    <title>Voyager: Long-Range and World-Consistent Video Diffusion for Explorable 3D Scene Generation</title>
+    <updated>2025-06-04T17:59:04Z</updated>
+    <link href="https://arxiv.org/abs/2506.04225v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.04225v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Real-world applications like video gaming and virtual reality often demand the ability to model 3D scenes that users can explore along custom camera trajectories. While significant progress has been made in generating 3D objects from text or images, creating long-range, 3D-consistent, explorable 3D scenes remains a complex and challenging problem. In this work, we present Voyager, a novel video diffusion framework that generates world-consistent 3D point-cloud sequences from a single image with user-defined camera path. Unlike existing approaches, Voyager achieves end-to-end scene generation and reconstruction with inherent consistency across frames, eliminating the need for 3D reconstruction pipelines (e.g., structure-from-motion or multi-view stereo). Our method integrates three key components: 1) World-Consistent Video Diffusion: A unified architecture that jointly generates aligned RGB and depth video sequences, conditioned on existing world observation to ensure global coherence 2) Long-Range World Exploration: An efficient world cache with point culling and an auto-regressive inference with smooth video sampling for iterative scene extension with context-aware consistency, and 3) Scalable Data Engine: A video reconstruction pipeline that automates camera pose estimation and metric depth prediction for arbitrary videos, enabling large-scale, diverse training data curation without manual 3D annotations. Collectively, these designs result in a clear improvement over existing methods in visual quality and geometric accuracy, with versatile applications.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-04T17:59:04Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Tianyu Huang</name>
+    </author>
+    <author>
+      <name>Wangguandong Zheng</name>
+    </author>
+    <author>
+      <name>Tengfei Wang</name>
+    </author>
+    <author>
+      <name>Yuhao Liu</name>
+    </author>
+    <author>
+      <name>Zhenwei Wang</name>
+    </author>
+    <author>
+      <name>Junta Wu</name>
+    </author>
+    <author>
+      <name>Jie Jiang</name>
+    </author>
+    <author>
+      <name>Hui Li</name>
+    </author>
+    <author>
+      <name>Rynson W. H. Lau</name>
+    </author>
+    <author>
+      <name>Wangmeng Zuo</name>
+    </author>
+    <author>
+      <name>Chunchao Guo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.12415v2</id>
+    <title>TiP4GEN: Text to Immersive Panorama 4D Scene Generation</title>
+    <updated>2025-08-21T17:28:57Z</updated>
+    <link href="https://arxiv.org/abs/2508.12415v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.12415v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>With the rapid advancement and widespread adoption of VR/AR technologies, there is a growing demand for the creation of high-quality, immersive dynamic scenes. However, existing generation works predominantly concentrate on the creation of static scenes or narrow perspective-view dynamic scenes, falling short of delivering a truly 360-degree immersive experience from any viewpoint. In this paper, we introduce \textbf{TiP4GEN}, an advanced text-to-dynamic panorama scene generation framework that enables fine-grained content control and synthesizes motion-rich, geometry-consistent panoramic 4D scenes. TiP4GEN integrates panorama video generation and dynamic scene reconstruction to create 360-degree immersive virtual environments. For video generation, we introduce a \textbf{Dual-branch Generation Model} consisting of a panorama branch and a perspective branch, responsible for global and local view generation, respectively. A bidirectional cross-attention mechanism facilitates comprehensive information exchange between the branches. For scene reconstruction, we propose a \textbf{Geometry-aligned Reconstruction Model} based on 3D Gaussian Splatting. By aligning spatial-temporal point clouds using metric depth maps and initializing scene cameras with estimated poses, our method ensures geometric consistency and temporal coherence for the reconstructed scenes. Extensive experiments demonstrate the effectiveness of our proposed designs and the superiority of TiP4GEN in generating visually compelling and motion-coherent dynamic panoramic scenes. Our project page is at https://ke-xing.github.io/TiP4GEN/.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-17T16:02:24Z</published>
+    <arxiv:comment>Accepted In Proceedings of the 33rd ACM International Conference on Multimedia (MM' 25)</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Ke Xing</name>
+    </author>
+    <author>
+      <name>Hanwen Liang</name>
+    </author>
+    <author>
+      <name>Dejia Xu</name>
+    </author>
+    <author>
+      <name>Yuyang Yin</name>
+    </author>
+    <author>
+      <name>Konstantinos N. Plataniotis</name>
+    </author>
+    <author>
+      <name>Yao Zhao</name>
+    </author>
+    <author>
+      <name>Yunchao Wei</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.14981v1</id>
+    <title>From a Single RGB Image to Robot Execution: Metric Scene Alignment and Contact-Guided Retargeting</title>
+    <updated>2026-11-11T03:40:35Z</updated>
+    <link href="https://arxiv.org/abs/2611.14981v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.14981v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Extending humanoid interaction generation to new environments remains limited by the need for prebuilt 3D scene assets. Reconstructing scenes directly from single RGB images offers a way to overcome this limitation, but introduces a key challenge in maintaining geometric consistency throughout motion generation and transfer. Visually plausible human motions may be misaligned with the reconstructed scene, while retargeting can introduce additional support errors due to differences between human and robot embodiments.
+  We present a unified pipeline that transforms a single RGB image into a humanoid motion reference. It reconstructs scene geometry from the input image, generates a human interaction conditioned on the reconstructed scene, and retargets the motion to a humanoid robot. To maintain geometric consistency throughout this process, we incorporate two complementary refinement stages before and after embodiment transfer. Before retargeting, Joint Metric Interaction Refinement (JMIR) refines human motion alignment with the registered metric scene while preserving the generated interaction structure. Following retargeting, Contact Guided Residual Retargeting (CGRR) corrects robot specific support errors to restore the intended support relationships. Together, these stages produce motion references that are consistent with the reconstructed scene and can be followed by multiple pretrained humanoid trackers without scene specific policy fine tuning. Compared with GRAIL, our method reduces refinement time from 480 s to 87 s, yielding a speedup of 5.5 times. The complete pipeline achieves a success rate of 89% in simulation and 70% across 50 physical trials on the Unitree G1, demonstrating its effectiveness in generating executable humanoid motion references from single RGB images.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-11T03:40:35Z</published>
+    <arxiv:comment>8 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Zhenxuan Ding</name>
+    </author>
+    <author>
+      <name>Yu Huang</name>
+    </author>
+    <author>
+      <name>Xinmiao Wang</name>
+    </author>
+    <author>
+      <name>Chenghao Sun</name>
+    </author>
+    <author>
+      <name>Ziyang Dong</name>
+    </author>
+    <author>
+      <name>Wenhao Cui</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2104.00356v1</id>
+    <title>Exploiting Relationship for Complex-scene Image Generation</title>
+    <updated>2021-04-01T09:21:39Z</updated>
+    <link href="https://arxiv.org/abs/2104.00356v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2104.00356v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The significant progress on Generative Adversarial Networks (GANs) has facilitated realistic single-object image generation based on language input. However, complex-scene generation (with various interactions among multiple objects) still suffers from messy layouts and object distortions, due to diverse configurations in layouts and appearances. Prior methods are mostly object-driven and ignore their inter-relations that play a significant role in complex-scene images. This work explores relationship-aware complex-scene image generation, where multiple objects are inter-related as a scene graph. With the help of relationships, we propose three major updates in the generation framework. First, reasonable spatial layouts are inferred by jointly considering the semantics and relationships among objects. Compared to standard location regression, we show relative scales and distances serve a more reliable target. Second, since the relations between objects significantly influence an object's appearance, we design a relation-guided generator to generate objects reflecting their relationships. Third, a novel scene graph discriminator is proposed to guarantee the consistency between the generated image and the input scene graph. Our method tends to synthesize plausible layouts and objects, respecting the interplay of multiple objects in an image. Experimental results on Visual Genome and HICO-DET datasets show that our proposed method significantly outperforms prior arts in terms of IS and FID metrics. Based on our user study and visual inspection, our method is more effective in generating logical layout and appearance for complex-scenes.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-04-01T09:21:39Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Tianyu Hua</name>
+    </author>
+    <author>
+      <name>Hongdong Zheng</name>
+    </author>
+    <author>
+      <name>Yalong Bai</name>
+    </author>
+    <author>
+      <name>Wei Zhang</name>
+    </author>
+    <author>
+      <name>Xiao-Ping Zhang</name>
+    </author>
+    <author>
+      <name>Tao Mei</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.32482v1</id>
+    <title>COHERE4D: Training-Free Dense Surface Alignment for Coherent Metric 4D Human-Scene Reconstruction</title>
+    <updated>2026-11-24T12:09:36Z</updated>
+    <link href="https://arxiv.org/abs/2611.32482v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.32482v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Human and scene foundation models offer complementary strengths for monocular 4D reconstruction: human models recover metric-scale body meshes but lack scene grounding, whereas scene models estimate globally consistent 3D geometry and camera motion without reliable metric scale. Crucially, both models reconstruct the same foreground human surface. Yet existing methods do not directly exploit this shared surface: lacking reliable foreground human geometry in scene reconstructions, earlier approaches either resort to sparse contact constraints or learn data-driven alignment modules that generalize poorly to out-of-distribution scenes. We present COHERE4D, a training-free framework that directly registers the human surfaces predicted by independently pretrained human and scene foundation models to reconstruct a coherent, metric 4D world. COHERE4D establishes dense, pixel-aligned 3D correspondences over the visible human surface and employs RANSAC with cross-frame consensus to suppress outliers from occlusion, background contamination, and depth noise. This formulation solves for two complementary geometric quantities: a sequence-level shared scale that calibrates scene geometry and camera motion to metric human size, and per-frame human translations that align camera-space human meshes with the scaled scene geometry to enforce spatial and temporal consistency. Across diverse backbones and benchmarks, COHERE4D substantially outperforms prior methods in human--scene alignment, metric scene and camera pose reconstruction, and global human motion estimation, adding only 4,ms/frame, enabling overall inference at up to 14 FPS.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-24T12:09:36Z</published>
+    <arxiv:comment>Project page: https://wangzhumei.github.io/cohere4D/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Zhumei Wang</name>
+    </author>
+    <author>
+      <name>Shaofei Wang</name>
+    </author>
+    <author>
+      <name>Xiang An</name>
+    </author>
+    <author>
+      <name>Mingtao Pei</name>
+    </author>
+    <author>
+      <name>Siyuan Huang</name>
+    </author>
+  </entry>
+</feed>

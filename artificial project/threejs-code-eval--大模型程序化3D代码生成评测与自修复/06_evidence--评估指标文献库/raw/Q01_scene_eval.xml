@@ -1,0 +1,492 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/d6fIVA5cBnFZaSAjE+Va5WqeL7I</id>
+  <title>arXiv Query: search_query=all:"scene generation" AND all:"large language model" AND all:"evaluation"&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-28T12:49:45Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22scene+generation%22+AND+(all:%22large+language+model%22+AND+all:%22evaluation%22)&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>29</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2409.09575v4</id>
+    <title>Traffic Scene Generation from Natural Language Description for Autonomous Vehicles with Large Language Model</title>
+    <updated>2026-03-26T15:27:28Z</updated>
+    <link href="https://arxiv.org/abs/2409.09575v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2409.09575v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Generating realistic and controllable traffic scenes from natural language can greatly enhance the development and evaluation of autonomous driving systems. However, this task poses unique challenges: (1) grounding free-form text into spatially valid and semantically coherent layouts, (2) composing scenarios without predefined locations, and (3) planning multi-agent behaviors and selecting roads that respect agents' configurations. To address these, we propose a modular framework, TTSG, comprising prompt analysis, road retrieval, agent planning, and a novel plan-aware road ranking algorithm to solve these challenges. While large language models (LLMs) are used as general planners, our design integrates them into a tightly controlled pipeline that enforces structure, feasibility, and scene diversity. Notably, our ranking strategy ensures consistency between agent actions and road geometry, enabling scene generation without predefined routes or spawn points. The framework supports both routine and safety-critical scenarios, as well as multi-stage event composition. Experiments on SafeBench demonstrate that our method achieves the lowest average collision rate (3.5\%) across three critical scenarios. Moreover, driving captioning models trained on our generated scenes improve action reasoning by over 30 CIDEr points. These results underscore our proposed framework for flexible, interpretable, and safety-oriented simulation.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-15T01:32:57Z</published>
+    <arxiv:comment>Accepted by WAD@CVPR2026</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Bo-Kai Ruan</name>
+    </author>
+    <author>
+      <name>Hao-Tang Tsui</name>
+    </author>
+    <author>
+      <name>Yung-Hui Li</name>
+    </author>
+    <author>
+      <name>Hong-Han Shuai</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.12095v1</id>
+    <title>IL3D: A Large-Scale Indoor Layout Dataset for LLM-Driven 3D Scene Generation</title>
+    <updated>2025-10-14T03:02:33Z</updated>
+    <link href="https://arxiv.org/abs/2510.12095v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.12095v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this study, we present IL3D, a large-scale dataset meticulously designed for large language model (LLM)-driven 3D scene generation, addressing the pressing demand for diverse, high-quality training data in indoor layout design. Comprising 27,816 indoor layouts across 18 prevalent room types and a library of 29,215 high-fidelity 3D object assets, IL3D is enriched with instance-level natural language annotations to support robust multimodal learning for vision-language tasks. We establish rigorous benchmarks to evaluate LLM-driven scene generation. Experimental results show that supervised fine-tuning (SFT) of LLMs on IL3D significantly improves generalization and surpasses the performance of SFT on other datasets. IL3D offers flexible multimodal data export capabilities, including point clouds, 3D bounding boxes, multiview images, depth maps, normal maps, and semantic masks, enabling seamless adaptation to various visual tasks. As a versatile and robust resource, IL3D significantly advances research in 3D scene generation and embodied intelligence, by providing high-fidelity scene data to support environment perception tasks of embodied agents.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-14T03:02:33Z</published>
+    <arxiv:comment>9 pages main paper; 15 pages references and appendix</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Wenxu Zhou</name>
+    </author>
+    <author>
+      <name>Kaixuan Nie</name>
+    </author>
+    <author>
+      <name>Hang Du</name>
+    </author>
+    <author>
+      <name>Dong Yin</name>
+    </author>
+    <author>
+      <name>Wei Huang</name>
+    </author>
+    <author>
+      <name>Siqiang Guo</name>
+    </author>
+    <author>
+      <name>Xiaobo Zhang</name>
+    </author>
+    <author>
+      <name>Pengbo Hu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2403.09675v1</id>
+    <title>Open-Universe Indoor Scene Generation using LLM Program Synthesis and Uncurated Object Databases</title>
+    <updated>2024-02-05T01:59:31Z</updated>
+    <link href="https://arxiv.org/abs/2403.09675v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2403.09675v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a system for generating indoor scenes in response to text prompts. The prompts are not limited to a fixed vocabulary of scene descriptions, and the objects in generated scenes are not restricted to a fixed set of object categories -- we call this setting indoor scene generation. Unlike most prior work on indoor scene generation, our system does not require a large training dataset of existing 3D scenes. Instead, it leverages the world knowledge encoded in pre-trained large language models (LLMs) to synthesize programs in a domain-specific layout language that describe objects and spatial relations between them. Executing such a program produces a specification of a constraint satisfaction problem, which the system solves using a gradient-based optimization scheme to produce object positions and orientations. To produce object geometry, the system retrieves 3D meshes from a database. Unlike prior work which uses databases of category-annotated, mutually-aligned meshes, we develop a pipeline using vision-language models (VLMs) to retrieve meshes from massive databases of un-annotated, inconsistently-aligned meshes. Experimental evaluations show that our system outperforms generative models trained on 3D data for traditional, closed-universe scene generation tasks; it also outperforms a recent LLM-based layout generation method on open-universe scene generation.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-02-05T01:59:31Z</published>
+    <arxiv:comment>See ancillary files for link to supplemental material</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Rio Aguina-Kang</name>
+    </author>
+    <author>
+      <name>Maxim Gumin</name>
+    </author>
+    <author>
+      <name>Do Heon Han</name>
+    </author>
+    <author>
+      <name>Stewart Morris</name>
+    </author>
+    <author>
+      <name>Seung Jean Yoo</name>
+    </author>
+    <author>
+      <name>Aditya Ganeshan</name>
+    </author>
+    <author>
+      <name>R. Kenny Jones</name>
+    </author>
+    <author>
+      <name>Qiuhong Anna Wei</name>
+    </author>
+    <author>
+      <name>Kailiang Fu</name>
+    </author>
+    <author>
+      <name>Daniel Ritchie</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.23845v2</id>
+    <title>ReflectScene:MLLM-Guided Closed-Loop Diffusion for 3D Indoor Scene Generation</title>
+    <updated>2026-11-19T05:59:35Z</updated>
+    <link href="https://arxiv.org/abs/2611.23845v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.23845v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Text-conditioned 3D indoor scene generation requires layouts satisfying geometric, functional, and semantic constraints. However, existing diffusion methods rely primarily on static textual conditions, limiting their ability to assess evolving scenes and translate semantic discrepancies into executable object-level corrections. MLLM-based post-hoc refinement provides semantic feedback but remains decoupled from denoising, potentially disrupting scene coherence. We propose ReflectScene, an MLLM-guided closed-loop diffusion framework. First, we introduce Hierarchical Prior-Grounded Scene Understanding that aligns structured layouts with multi-view visual evidence, to interpret object-specific context and scene global semantics via a frozen multi-modal large language model (MLLM). Second, we propose MLLM-Guided Semantic Reward Evaluation to distill MLLM's diagnoses and assessments on possible candidate corrections into a lightweight Reward Predictor, enabling correction decision making with reduced computation burden. Finally, Decision-Conditioned Trajectory-Consistent Diffusion is proposed to integrate selected corrections through transient conditioning and persistent clean-estimate projection, correcting object layout in the generated scene while preserving non-target arrangements throughout denoising. Experiments on 3D-FRONT demonstrate improved functional consistency and semantic alignment while maintaining competitive generation quality and diversity.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-18T04:50:50Z</published>
+    <arxiv:comment>10 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Jiawei Shen</name>
+    </author>
+    <author>
+      <name>Jie Feng</name>
+    </author>
+    <author>
+      <name>Junpeng Zhang</name>
+    </author>
+    <author>
+      <name>Guanbin Li</name>
+    </author>
+    <author>
+      <name>Wanyi Chen</name>
+    </author>
+    <author>
+      <name>Weisheng Dong</name>
+    </author>
+    <author>
+      <name>Guangming Shi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.11706v1</id>
+    <title>LLM-Driven 3D Scene Generation of Agricultural Simulation Environments</title>
+    <updated>2026-02-12T08:33:01Z</updated>
+    <link href="https://arxiv.org/abs/2602.11706v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.11706v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Procedural generation techniques in 3D rendering engines have revolutionized the creation of complex environments, reducing reliance on manual design. Recent approaches using Large Language Models (LLMs) for 3D scene generation show promise but often lack domain-specific reasoning, verification mechanisms, and modular design. These limitations lead to reduced control and poor scalability. This paper investigates the use of LLMs to generate agricultural synthetic simulation environments from natural language prompts, specifically to address the limitations of lacking domain-specific reasoning, verification mechanisms, and modular design. A modular multi-LLM pipeline was developed, integrating 3D asset retrieval, domain knowledge injection, and code generation for the Unreal rendering engine using its API. This results in a 3D environment with realistic planting layouts and environmental context, all based on the input prompt and the domain knowledge. To enhance accuracy and scalability, the system employs a hybrid strategy combining LLM optimization techniques such as few-shot prompting, Retrieval-Augmented Generation (RAG), finetuning, and validation. Unlike monolithic models, the modular architecture enables structured data handling, intermediate verification, and flexible expansion. The system was evaluated using structured prompts and semantic accuracy metrics. A user study assessed realism and familiarity against real-world images, while an expert comparison demonstrated significant time savings over manual scene design. The results confirm the effectiveness of multi-LLM pipelines in automating domain-specific 3D scene generation with improved reliability and precision. Future work will explore expanding the asset hierarchy, incorporating real-time generation, and adapting the pipeline to other simulation domains beyond agriculture.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-12T08:33:01Z</published>
+    <arxiv:comment>Accepted at IEEE Conference on Artificial Intelligence 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Arafa Yoncalik</name>
+    </author>
+    <author>
+      <name>Wouter Jansen</name>
+    </author>
+    <author>
+      <name>Nico Huebel</name>
+    </author>
+    <author>
+      <name>Mohammad Hasan Rahmani</name>
+    </author>
+    <author>
+      <name>Jan Steckel</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.11804v1</id>
+    <title>MiDashengLM-Gen: Unified Audio Scene Generation via LLM-Driven Autoregressive Flow Matching</title>
+    <updated>2026-08-12T08:46:28Z</updated>
+    <link href="https://arxiv.org/abs/2608.11804v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.11804v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Generating coherent audio scenes that simultaneously blend speech, music, and sound effects remains a significant challenge. Current approaches typically rely on a disjointed pipeline where a frozen, decoupled text encoder feeds a separate audio decoder, limiting cross-modal optimization and leading to poor speech intelligibility. To overcome these limitations, we introduce MiDashengLM-Gen, an end-to-end framework that couples a pre-trained Large Language Model (LLM) with per-token conditional flow matching for autoregressive, variable-length mixed-audio scene generation. MiDashengLM-Gen represents a first approach for general text-to-audio generation with one end-to-end trained model. Empirical evaluations demonstrate that MiDashengLM-Gen drastically improves speech intelligibility over existing unified models. On the Seed-TTS benchmark, English Word Error Rate (WER) drops from 12.15% to 2.79%, approaching the performance of dedicated Text-to-Speech (TTS) systems (1.24%). Furthermore, the framework extends effectively to multilingual settings, yielding highly competitive multilingual WERs compared to existing baselines. Lastly, the model maintains competitive mixed-audio generation quality on the MECAT benchmark. Code and checkpoints are available at https://github.com/xiaomi-research/midashenglm-gen and https://huggingface.co/mispeech/midashenglm-gen, and the demo page is available at https://xingws.github.io/midashenglm-gen-demo/.</summary>
+    <category term="eess.AS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SD" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-12T08:46:28Z</published>
+    <arxiv:primary_category term="eess.AS"/>
+    <author>
+      <name>Xingwei Sun</name>
+    </author>
+    <author>
+      <name>Heinrich Dinkel</name>
+    </author>
+    <author>
+      <name>Gang Li</name>
+    </author>
+    <author>
+      <name>Jiahao Mei</name>
+    </author>
+    <author>
+      <name>Yadong Niu</name>
+    </author>
+    <author>
+      <name>Zerui Han</name>
+    </author>
+    <author>
+      <name>Yuepeng Jiang</name>
+    </author>
+    <author>
+      <name>Jiahao Zhou</name>
+    </author>
+    <author>
+      <name>Lichun Fan</name>
+    </author>
+    <author>
+      <name>Jian Luan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.04481v2</id>
+    <title>Narrative-to-Scene Generation: An LLM-Driven Pipeline for 2D Game Environments</title>
+    <updated>2025-12-31T23:32:38Z</updated>
+    <link href="https://arxiv.org/abs/2509.04481v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.04481v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent advances in large language models (LLMs) enable compelling story generation, but connecting narrative text to playable visual environments remains an open challenge in procedural content generation (PCG). We present a lightweight pipeline that transforms short narrative prompts into a sequence of 2D tile-based game scenes, reflecting the temporal structure of stories. Given an LLM-generated narrative, our system identifies three key time frames, extracts spatial predicates in the form of "Object-Relation-Object" triples, and retrieves visual assets using affordance-aware semantic embeddings from the GameTileNet dataset. A layered terrain is generated using Cellular Automata, and objects are placed using spatial rules grounded in the predicate structure. We evaluated our system in ten diverse stories, analyzing tile-object matching, affordance-layer alignment, and spatial constraint satisfaction across frames. This prototype offers a scalable approach to narrative-driven scene generation and lays the foundation for future work on multi-frame continuity, symbolic tracking, and multi-agent coordination in story-centered PCG.</summary>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-31T01:45:56Z</published>
+    <arxiv:comment>Camera-ready version of a paper accepted at the AIIDE 2025 Workshop on Experimental AI in Games (EXAG)</arxiv:comment>
+    <arxiv:primary_category term="cs.GR"/>
+    <author>
+      <name>Yi-Chun Chen</name>
+    </author>
+    <author>
+      <name>Arnav Jhala</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.14679v1</id>
+    <title>HCVR Scene Generation: High Compatibility Virtual Reality Environment Generation for Extended Redirected Walking</title>
+    <updated>2026-01-21T05:51:03Z</updated>
+    <link href="https://arxiv.org/abs/2601.14679v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.14679v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Natural walking enhances immersion in virtual environments (VEs), but physical space limitations and obstacles hinder exploration, especially in large virtual scenes. Redirected Walking (RDW) techniques mitigate this by subtly manipulating the virtual camera to guide users away from physical collisions within pre-defined VEs. However, RDW efficacy diminishes significantly when substantial geometric divergence exists between the physical and virtual environments, leading to unavoidable collisions. Existing scene generation methods primarily focus on object relationships or layout aesthetics, often neglecting the crucial aspect of physical compatibility required for effective RDW. To address this, we introduce HCVR (High Compatibility Virtual Reality Environment Generation), a novel framework that generates virtual scenes inherently optimized for alignment-based RDW controllers. HCVR first employs ENI++, a novel, boundary-sensitive metric to evaluate the incompatibility between physical and virtual spaces by comparing rotation-sensitive visibility polygons. Guided by the ENI++ compatibility map and user prompts, HCVR utilizes a Large Language Model (LLM) for context-aware 3D asset retrieval and initial layout generation. The framework then strategically adjusts object selection, scaling, and placement to maximize coverage of virtually incompatible regions, effectively guiding users towards RDW-feasible paths. User studies evaluating physical collisions and layout quality demonstrate HCVR's effectiveness with HCVR-generated scenes, resulting in 22.78 times fewer physical collisions and received 35.89\% less on ENI++ score compared to LLM-based generation with RDW, while also receiving 12.5\% higher scores on user feedback to layout design.</summary>
+    <category term="cs.MM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-21T05:51:03Z</published>
+    <arxiv:primary_category term="cs.MM"/>
+    <author>
+      <name>Yiran Zhang</name>
+    </author>
+    <author>
+      <name>Xingpeng Sun</name>
+    </author>
+    <author>
+      <name>Aniket Bera</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.11594v1</id>
+    <title>MAGIC: Transition-Aware Generation of Navigable Multi-Scene Game Worlds with Large Language Models</title>
+    <updated>2026-07-13T14:16:33Z</updated>
+    <link href="https://arxiv.org/abs/2607.11594v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.11594v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-scene navigation (clearing an objective in one bounded space and then crossing a portal into the next) is a defining feature of contemporary 3D games, but authoring it is laborious: every portal must have consistent endpoints on both sides, each interior must remain navigable once it is furnished, and the resulting connectivity must be kept consistent across many files. Recent large language model (LLM) and multimodal LLM (MLLM) scene generators have made single-interior synthesis dramatically cheaper, yet they produce one scene at a time and cannot, by naive repetition, yield a connected multi-scene world. We identify three obstacles that single-scene methods leave unsolved: cross-scene consistency, in-scene navigability, and the evaluation of whether a transition actually works. We present MAGIC, a prompt-to-project system that addresses all three. MAGIC is a four-stage pipeline that turns a single natural-language prompt into a runnable multi-scene game project: it plans a shared transition-aware intermediate representation, specifies each scene while enforcing portal reachability with a flood-fill validator, generates the scenes together with their transition scripts, and combines them into one project. Because existing single-scene fidelity metrics never execute a transition, we further introduce a transition-focused evaluation agent that runs each transition in play. On a new benchmark of 100 multi-scene cases, MAGIC produces an executable project for every case and reaches 0.99 precision, 0.95 recall, and 0.96 F1 on end-to-end transition identification; stage by stage, it recovers more ground-truth portals and yields markedly more navigable layouts than an LLM baseline and Holodeck. Our code is available at https://github.com/sereneee1201/MAGIC/.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-13T14:16:33Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Tsz Hei Fan</name>
+    </author>
+    <author>
+      <name>Choi Wing Fung</name>
+    </author>
+    <author>
+      <name>Yuxuan Wan</name>
+    </author>
+    <author>
+      <name>Shuqing Li</name>
+    </author>
+    <author>
+      <name>Michael R. Lyu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.15435v2</id>
+    <title>What Makes a Scene ? Scene Graph-based Evaluation and Feedback for Controllable Generation</title>
+    <updated>2025-05-26T11:55:56Z</updated>
+    <link href="https://arxiv.org/abs/2411.15435v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.15435v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>While text-to-image generation has been extensively studied, generating images from scene graphs remains relatively underexplored, primarily due to challenges in accurately modeling spatial relationships and object interactions. To fill this gap, we introduce Scene-Bench, a comprehensive benchmark designed to evaluate and enhance the factual consistency in generating natural scenes. Scene-Bench comprises MegaSG, a large-scale dataset of one million images annotated with scene graphs, facilitating the training and fair comparison of models across diverse and complex scenes. Additionally, we propose SGScore, a novel evaluation metric that leverages chain-of-thought reasoning capabilities of multimodal large language models (LLMs) to assess both object presence and relationship accuracy, offering a more effective measure of factual consistency than traditional metrics like FID and CLIPScore. Building upon this evaluation framework, we develop a scene graph feedback pipeline that iteratively refines generated images by identifying and correcting discrepancies between the scene graph and the image. Extensive experiments demonstrate that Scene-Bench provides a more comprehensive and effective evaluation framework compared to existing benchmarks, particularly for complex scene generation. Furthermore, our feedback strategy significantly enhances the factual consistency of image generation models, advancing the field of controllable image generation.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-23T03:40:25Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Zuyao Chen</name>
+    </author>
+    <author>
+      <name>Jinlin Wu</name>
+    </author>
+    <author>
+      <name>Zhen Lei</name>
+    </author>
+    <author>
+      <name>Chang Wen Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.05482v2</id>
+    <title>Imperative vs. Declarative Programming Paradigms for Open-Universe Scene Generation</title>
+    <updated>2025-10-17T15:41:29Z</updated>
+    <link href="https://arxiv.org/abs/2504.05482v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.05482v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Current methods for generating 3D scene layouts from text predominantly follow a declarative paradigm, where a Large Language Model (LLM) specifies high-level constraints that are then resolved by a separate solver. This paper challenges that consensus by introducing a more direct, imperative approach. We task an LLM with generating a step-by-step program that iteratively places each object relative to those already in the scene. This paradigm simplifies the underlying scene specification language, enabling the creation of more complex, varied, and highly structured layouts that are difficult to express declaratively. To improve the robustness, we complement our method with a novel, LLM-free error correction mechanism that operates directly on the generated code, iteratively adjusting parameters within the program to resolve collisions and other inconsistencies. In forced-choice perceptual studies, human participants overwhelmingly preferred our imperative layouts, choosing them over those from two state-of-the-art declarative systems 82% and 94% of the time, demonstrating the significant potential of this alternative paradigm. Finally, we present a simple automated evaluation metric for 3D scene layout generation that correlates strongly with human judgment.</summary>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-07T20:24:24Z</published>
+    <arxiv:primary_category term="cs.GR"/>
+    <author>
+      <name>Maxim Gumin</name>
+    </author>
+    <author>
+      <name>Do Heon Han</name>
+    </author>
+    <author>
+      <name>Seung Jean Yoo</name>
+    </author>
+    <author>
+      <name>Aditya Ganeshan</name>
+    </author>
+    <author>
+      <name>R. Kenny Jones</name>
+    </author>
+    <author>
+      <name>Rio Aguina-Kang</name>
+    </author>
+    <author>
+      <name>Stewart Morris</name>
+    </author>
+    <author>
+      <name>Daniel Ritchie</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.18155v2</id>
+    <title>Decorum: A Language-Based Approach For Style-Conditioned Synthesis of Indoor 3D Scenes</title>
+    <updated>2025-03-25T15:58:36Z</updated>
+    <link href="https://arxiv.org/abs/2503.18155v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.18155v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>3D indoor scene generation is an important problem for the design of digital and real-world environments. To automate this process, a scene generation model should be able to not only generate plausible scene layouts, but also take into consideration visual features and style preferences. Existing methods for this task exhibit very limited control over these attributes, only allowing text inputs in the form of simple object-level descriptions or pairwise spatial relationships. Our proposed method Decorum enables users to control the scene generation process with natural language by adopting language-based representations at each stage. This enables us to harness recent advancements in Large Language Models (LLMs) to model language-to-language mappings. In addition, we show that using a text-based representation allows us to select furniture for our scenes using a novel object retrieval method based on multimodal LLMs. Evaluations on the benchmark 3D-FRONT dataset show that our methods achieve improvements over existing work in text-conditioned scene synthesis and object retrieval.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-23T17:48:44Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Kelly O. Marshall</name>
+    </author>
+    <author>
+      <name>Omid Poursaeed</name>
+    </author>
+    <author>
+      <name>Sergiu Oprea</name>
+    </author>
+    <author>
+      <name>Amit Kumar</name>
+    </author>
+    <author>
+      <name>Anushrut Jignasu</name>
+    </author>
+    <author>
+      <name>Chinmay Hegde</name>
+    </author>
+    <author>
+      <name>Yilei Li</name>
+    </author>
+    <author>
+      <name>Rakesh Ranjan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.08060v1</id>
+    <title>CinemaWorld: Generative Augmented Reality with LLMs and 3D Scene Generation for Movie Augmentation</title>
+    <updated>2026-03-09T07:51:37Z</updated>
+    <link href="https://arxiv.org/abs/2603.08060v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.08060v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce CinemaWorld, a generative augmented reality system that augments the viewer's physical surroundings with automatically generated mixed reality 3D content extracted from and synchronized with 2D movie scenes. Our system preprocesses films to extract key features using multimodal large language models (LLMs), generates dynamic 3D augmentations with generative AI, and embeds them spatially into the viewer's physical environment on the Meta Quest 3. To explore the design space of CinemaWorld, we conducted an elicitation study with eight film students, which led us to identify several key augmentation types, including particle effects, surrounding objects, textural overlays, character-driven augmentation, and lighting effects. We evaluated our system through a technical evaluation (N=100 video clips), a user study (N=12), and expert interviews with film creators (N=8). Results indicate that CinemaWorld enhances immersion and enjoyment, suggesting its potential to enrich the film-viewing experience.</summary>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-09T07:51:37Z</published>
+    <arxiv:comment>13 pages, 16 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.HC"/>
+    <author>
+      <name>Keiichi Ihara</name>
+    </author>
+    <author>
+      <name>DaeHo Lee</name>
+    </author>
+    <author>
+      <name>Manato Abe</name>
+    </author>
+    <author>
+      <name>Hye-Young Jo</name>
+    </author>
+    <author>
+      <name>Ryo Suzuki</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.17384v3</id>
+    <title>IndustryNav: Evaluating Spatial Reasoning and Safety of Embodied Agents in Dynamic Industrial Navigation</title>
+    <updated>2026-10-25T19:42:15Z</updated>
+    <link href="https://arxiv.org/abs/2511.17384v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.17384v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Visual large language models (VLLMs) are increasingly used as embodied agents, yet industrial warehouses demand more than reaching a goal: agents must navigate safely around moving workers and vehicles. To evaluate embodied agents' goal reaching and safety, we introduce IndustryNav, a simulation environment with 24 warehouse scenes for closed-loop navigation to specified destinations. Alongside task success and efficiency, we introduce safety-aware metrics that capture collisions and near-collision warnings along each trajectory. Experiments with eleven leading open- and closed-source VLLMs and three navigation baselines show that agents can reach their goals yet collide with moving obstacles, exposing a gap between success and safe navigation. This gap matters in safety-critical settings, where a single collision can end the task. IndustryNav also supports policy learning through automated oracle trajectories and simulator interaction, with held-out scenes for generalization tests. These experiments show that policies can succeed on new routes in familiar warehouses yet fail to transfer to held-out layouts, making cross-scene generalization an open challenge.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-21T16:48:49Z</published>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Yifan Li</name>
+    </author>
+    <author>
+      <name>Lichi Li</name>
+    </author>
+    <author>
+      <name>Anh Dao</name>
+    </author>
+    <author>
+      <name>Xinyu Zhou</name>
+    </author>
+    <author>
+      <name>Wenjun Huang</name>
+    </author>
+    <author>
+      <name>Tianyi Ma</name>
+    </author>
+    <author>
+      <name>Yicheng Qiao</name>
+    </author>
+    <author>
+      <name>Zheda Mai</name>
+    </author>
+    <author>
+      <name>Daeun Lee</name>
+    </author>
+    <author>
+      <name>Zichen Chen</name>
+    </author>
+    <author>
+      <name>Pan Wang</name>
+    </author>
+    <author>
+      <name>Lehan Yang</name>
+    </author>
+    <author>
+      <name>Tianlong Wang</name>
+    </author>
+    <author>
+      <name>Zhen Tan</name>
+    </author>
+    <author>
+      <name>Sheng Li</name>
+    </author>
+    <author>
+      <name>Mohit Bansal</name>
+    </author>
+    <author>
+      <name>Yang Ni</name>
+    </author>
+    <author>
+      <name>Yu Kong</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.26942v1</id>
+    <title>The Observability Gap: Why Output-Level Human Feedback Fails for LLM Coding Agents</title>
+    <updated>2026-03-27T19:32:18Z</updated>
+    <link href="https://arxiv.org/abs/2603.26942v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.26942v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language model (LLM) multi-agent coding systems typically fix agent capabilities at design time. We study an alternative setting, earned autonomy, in which a coding agent starts with zero pre-defined functions and incrementally builds a reusable function library through lightweight human feedback on visual output alone. We evaluate this setup in a Blender-based 3D scene generation task requiring both spatial reasoning and programmatic geometric control. Although the agent rediscovered core utility functions comparable to a human reference implementation, it achieved 0% full-scene success under output-only feedback across multiple instruction granularities, where success required satisfying object completeness, ground contact, collision avoidance, and scale plausibility simultaneously. Our analysis identifies a structural observability gap: bugs originate in code logic and execution state, while human evaluation occurs only at the output layer, and the many-to-one mapping from internal states to visible outcomes prevents symptom-level feedback from reliably identifying root causes. This mismatch leads to persistent failure mode oscillation rather than convergence. A diagnostic intervention that injected minimal code-level knowledge restored convergence, strongly supporting the interpretation that the main bottleneck lies in feedback observability rather than programming competence. We formalize this phenomenon as a feedback paradox in domains with deep causal chains between internal code logic and perceptual outcomes, and argue that effective human-agent collaboration in such settings requires intermediate observability beyond output-only evaluation.</summary>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-27T19:32:18Z</published>
+    <arxiv:comment>Accepted to CHI 2026 Workshop on Human-Agent Collaboration</arxiv:comment>
+    <arxiv:primary_category term="cs.HC"/>
+    <author>
+      <name>Yinghao Wang</name>
+    </author>
+    <author>
+      <name>Cheng Wang</name>
+    </author>
+  </entry>
+</feed>

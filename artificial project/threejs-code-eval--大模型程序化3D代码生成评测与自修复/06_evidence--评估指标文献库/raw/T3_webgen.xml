@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/24TMHfzH9+54QxC5xJ4XfE5mgRQ</id>
+  <title>arXiv Query: search_query=ti:"WebGen-Bench" OR ti:"WebSight"&amp;id_list=&amp;start=0&amp;max_results=5</title>
+  <updated>2026-11-28T12:51:18Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=ti:%22WebGen-Bench%22+OR+ti:%22WebSight%22&amp;start=0&amp;max_results=5&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>5</opensearch:itemsPerPage>
+  <opensearch:totalResults>3</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2505.03733v2</id>
+    <title>WebGen-Bench: Evaluating LLMs on Generating Interactive and Functional Websites from Scratch</title>
+    <updated>2025-08-11T07:13:00Z</updated>
+    <link href="https://arxiv.org/abs/2505.03733v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.03733v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>LLM-based agents have demonstrated great potential in generating and managing code within complex codebases. In this paper, we introduce WebGen-Bench, a novel benchmark designed to measure an LLM-based agent's ability to create multi-file website codebases from scratch. It contains diverse instructions for website generation, created through the combined efforts of human annotators and GPT-4o. These instructions span three major categories and thirteen minor categories, encompassing nearly all important types of web applications. To assess the quality of the generated websites, we use GPT-4o to generate test cases targeting each functionality described in the instructions, and then manually filter, adjust, and organize them to ensure accuracy, resulting in 647 test cases. Each test case specifies an operation to be performed on the website and the expected result after the operation. To automate testing and improve reproducibility, we employ a powerful web-navigation agent to execute tests on the generated websites and determine whether the observed responses align with the expected results. We evaluate three high-performance code-agent frameworks, Bolt.diy, OpenHands, and Aider, using multiple proprietary and open-source LLMs as engines. The best-performing combination, Bolt.diy powered by DeepSeek-R1, achieves only 27.8\% accuracy on the test cases, highlighting the challenging nature of our benchmark. Additionally, we construct WebGen-Instruct, a training set consisting of 6,667 website-generation instructions. Training Qwen2.5-Coder-32B-Instruct on Bolt.diy trajectories generated from a subset of this training set achieves an accuracy of 38.2\%, surpassing the performance of the best proprietary model.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-06T17:59:15Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Zimu Lu</name>
+    </author>
+    <author>
+      <name>Yunqiao Yang</name>
+    </author>
+    <author>
+      <name>Houxing Ren</name>
+    </author>
+    <author>
+      <name>Haotian Hou</name>
+    </author>
+    <author>
+      <name>Han Xiao</name>
+    </author>
+    <author>
+      <name>Ke Wang</name>
+    </author>
+    <author>
+      <name>Weikang Shi</name>
+    </author>
+    <author>
+      <name>Aojun Zhou</name>
+    </author>
+    <author>
+      <name>Mingjie Zhan</name>
+    </author>
+    <author>
+      <name>Hongsheng Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.16987v1</id>
+    <title>WebSight: A Vision-First Architecture for Robust Web Agents</title>
+    <updated>2025-08-23T11:02:59Z</updated>
+    <link href="https://arxiv.org/abs/2508.16987v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.16987v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce WebSight, a vision-based autonomous web agent, designed to interact with web environments purely through visual perception, eliminating dependence on HTML or DOM-based inputs. Central to our approach we introduce our new model, WebSight-7B, a fine-tuned vision-language model optimized for UI element interaction, trained using LoRA on a web-focused subset of the Wave-UI-25K dataset. WebSight integrates this model into a modular multi-agent architecture, comprising planning, reasoning, vision-action, and verification agents, coordinated through an episodic memory mechanism.
+  WebSight-7B achieves a top-1 accuracy of 58.84% on the Showdown Clicks benchmark, outperforming several larger generalist models while maintaining lower latency. The full WebSight agent achieves a 68.0% success rate on the WebVoyager benchmark, surpassing systems from labs such as OpenAI (61.0%) and HCompany (Runner H, 67.0%). Among tasks completed, WebSight answers correctly 97.14% of the time, indicating high precision. Together, WebSight and WebSight-7B establish a new standard for interpretable, robust, and efficient visual web navigation.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-23T11:02:59Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Tanvir Bhathal</name>
+    </author>
+    <author>
+      <name>Asanshay Gupta</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2403.09029v1</id>
+    <title>Unlocking the conversion of Web Screenshots into HTML Code with the WebSight Dataset</title>
+    <updated>2024-03-14T01:40:40Z</updated>
+    <link href="https://arxiv.org/abs/2403.09029v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2403.09029v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Using vision-language models (VLMs) in web development presents a promising strategy to increase efficiency and unblock no-code solutions: by providing a screenshot or a sketch of a UI, a VLM could generate the code to reproduce it, for instance in a language like HTML. Despite the advancements in VLMs for various tasks, the specific challenge of converting a screenshot into a corresponding HTML has been minimally explored. We posit that this is mainly due to the absence of a suitable, high-quality dataset. This work introduces WebSight, a synthetic dataset consisting of 2 million pairs of HTML codes and their corresponding screenshots. We fine-tune a foundational VLM on our dataset and show proficiency in converting webpage screenshots to functional HTML code. To accelerate the research in this area, we open-source WebSight.</summary>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-03-14T01:40:40Z</published>
+    <arxiv:primary_category term="cs.HC"/>
+    <author>
+      <name>Hugo Laurençon</name>
+    </author>
+    <author>
+      <name>Léo Tronchon</name>
+    </author>
+    <author>
+      <name>Victor Sanh</name>
+    </author>
+  </entry>
+</feed>

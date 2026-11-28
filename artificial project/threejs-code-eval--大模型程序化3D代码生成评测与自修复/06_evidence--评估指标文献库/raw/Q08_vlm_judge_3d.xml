@@ -1,0 +1,474 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/fZrgjxcNaaeYEAnbGLNW32tmAyQ</id>
+  <title>arXiv Query: search_query=all:"vision language model" AND all:"3D" AND all:"evaluation"&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-28T12:50:12Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22vision+language+model%22+AND+(all:%223D%22+AND+all:%22evaluation%22)&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>430</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2403.14760v3</id>
+    <title>Can 3D Vision-Language Models Truly Understand Natural Language?</title>
+    <updated>2024-07-03T05:21:38Z</updated>
+    <link href="https://arxiv.org/abs/2403.14760v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2403.14760v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Rapid advancements in 3D vision-language (3D-VL) tasks have opened up new avenues for human interaction with embodied agents or robots using natural language. Despite this progress, we find a notable limitation: existing 3D-VL models exhibit sensitivity to the styles of language input, struggling to understand sentences with the same semantic meaning but written in different variants. This observation raises a critical question: Can 3D vision-language models truly understand natural language? To test the language understandability of 3D-VL models, we first propose a language robustness task for systematically assessing 3D-VL models across various tasks, benchmarking their performance when presented with different language style variants. Importantly, these variants are commonly encountered in applications requiring direct interaction with humans, such as embodied robotics, given the diversity and unpredictability of human language. We propose a 3D Language Robustness Dataset, designed based on the characteristics of human language, to facilitate the systematic study of robustness. Our comprehensive evaluation uncovers a significant drop in the performance of all existing models across various 3D-VL tasks. Even the state-of-the-art 3D-LLM fails to understand some variants of the same sentences. Further in-depth analysis suggests that the existing models have a fragile and biased fusion module, which stems from the low diversity of the existing dataset. Finally, we propose a training-free module driven by LLM, which improves language robustness. Datasets and code will be available at github.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-03-21T18:02:20Z</published>
+    <arxiv:comment>https://github.com/VincentDENGP/3D-LR</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Weipeng Deng</name>
+    </author>
+    <author>
+      <name>Jihan Yang</name>
+    </author>
+    <author>
+      <name>Runyu Ding</name>
+    </author>
+    <author>
+      <name>Jiahui Liu</name>
+    </author>
+    <author>
+      <name>Yijiang Li</name>
+    </author>
+    <author>
+      <name>Xiaojuan Qi</name>
+    </author>
+    <author>
+      <name>Edith Ngai</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.22429v1</id>
+    <title>Zero-Shot 3D Visual Grounding from Vision-Language Models</title>
+    <updated>2025-05-28T14:53:53Z</updated>
+    <link href="https://arxiv.org/abs/2505.22429v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.22429v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>3D Visual Grounding (3DVG) seeks to locate target objects in 3D scenes using natural language descriptions, enabling downstream applications such as augmented reality and robotics. Existing approaches typically rely on labeled 3D data and predefined categories, limiting scalability to open-world settings. We present SeeGround, a zero-shot 3DVG framework that leverages 2D Vision-Language Models (VLMs) to bypass the need for 3D-specific training. To bridge the modality gap, we introduce a hybrid input format that pairs query-aligned rendered views with spatially enriched textual descriptions. Our framework incorporates two core components: a Perspective Adaptation Module that dynamically selects optimal viewpoints based on the query, and a Fusion Alignment Module that integrates visual and spatial signals to enhance localization precision. Extensive evaluations on ScanRefer and Nr3D confirm that SeeGround achieves substantial improvements over existing zero-shot baselines -- outperforming them by 7.7% and 7.1%, respectively -- and even rivals fully supervised alternatives, demonstrating strong generalization under challenging conditions.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-28T14:53:53Z</published>
+    <arxiv:comment>3D-LLM/VLA @ CVPR 2025; Project Page at https://seeground.github.io/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Rong Li</name>
+    </author>
+    <author>
+      <name>Shijie Li</name>
+    </author>
+    <author>
+      <name>Lingdong Kong</name>
+    </author>
+    <author>
+      <name>Xulei Yang</name>
+    </author>
+    <author>
+      <name>Junwei Liang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.18738v1</id>
+    <title>A Review of 3D Object Detection with Vision-Language Models</title>
+    <updated>2025-04-25T23:27:26Z</updated>
+    <link href="https://arxiv.org/abs/2504.18738v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.18738v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This review provides a systematic analysis of comprehensive survey of 3D object detection with vision-language models(VLMs) , a rapidly advancing area at the intersection of 3D vision and multimodal AI. By examining over 100 research papers, we provide the first systematic analysis dedicated to 3D object detection with vision-language models. We begin by outlining the unique challenges of 3D object detection with vision-language models, emphasizing differences from 2D detection in spatial reasoning and data complexity. Traditional approaches using point clouds and voxel grids are compared to modern vision-language frameworks like CLIP and 3D LLMs, which enable open-vocabulary detection and zero-shot generalization. We review key architectures, pretraining strategies, and prompt engineering methods that align textual and 3D features for effective 3D object detection with vision-language models. Visualization examples and evaluation benchmarks are discussed to illustrate performance and behavior. Finally, we highlight current challenges, such as limited 3D-language datasets and computational demands, and propose future research directions to advance 3D object detection with vision-language models. &gt;Object Detection, Vision-Language Models, Agents, VLMs, LLMs, AI</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-25T23:27:26Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Ranjan Sapkota</name>
+    </author>
+    <author>
+      <name>Konstantinos I Roumeliotis</name>
+    </author>
+    <author>
+      <name>Rahul Harsha Cheppally</name>
+    </author>
+    <author>
+      <name>Marco Flores Calero</name>
+    </author>
+    <author>
+      <name>Manoj Karkee</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.10826v2</id>
+    <title>3D-DefectBench: A Controlled Factorial Study of Vision-Language Model Evaluation Pipelines for Fine-Grained 3D Generation Defects</title>
+    <updated>2026-10-06T05:25:52Z</updated>
+    <link href="https://arxiv.org/abs/2607.10826v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.10826v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Automated evaluation is essential for scaling generative 3D systems, where exhaustive human review is costly and slow. Yet the reliability of an automated judge depends on the full evaluation pipeline, including the vision-language model (VLM), asset rendering, visual evidence, task specification, and human reference labels. We introduce 3D-DefectBench, a large-scale benchmark for rigorous evaluation-pipeline analysis. It complements holistic ratings and pairwise preferences with nine fine-grained binary defects spanning geometry, texture, and prompt adherence, with optional human severity annotations. Using a balanced factorial design, we vary the VLM, camera protocol, visual input, and prompt schema across 84 inference designs, and validate the resulting conclusions on a broader set of frontier models. Model choice is the dominant source of variation in agreement with human labels, while other pipeline factors also influence agreement, interact with the model, and can alter the best configuration. A compact six-view RGB protocol performs comparably to denser view sets and configurations augmented with depth or normal channels, making it a strong cost-effective default. Under this fixed design, the best of 12 VLMs still trail trained human labelers, and texture agreement drops sharply from expert-agreement to noisier silver labels. Severity annotations further show that binary judges recover most defects humans flag as severe. These results highlight the importance of evaluating automated judges as complete pipelines and calibrating them across human reference regimes.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-12T16:41:24Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Zhenyu Zhao</name>
+    </author>
+    <author>
+      <name>Nanshan Jia</name>
+    </author>
+    <author>
+      <name>Jihyeon Je</name>
+    </author>
+    <author>
+      <name>Yifu Tang</name>
+    </author>
+    <author>
+      <name>Alvin Chan</name>
+    </author>
+    <author>
+      <name>Michael Spedden</name>
+    </author>
+    <author>
+      <name>Michael V. Palleschi</name>
+    </author>
+    <author>
+      <name>Sui Huang</name>
+    </author>
+    <author>
+      <name>Jingshen Wang</name>
+    </author>
+    <author>
+      <name>Zeyu Zheng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.07276v2</id>
+    <title>Geo3DVQA: Evaluating Vision-Language Models for 3D Geospatial Reasoning from Aerial Imagery</title>
+    <updated>2025-12-21T07:46:41Z</updated>
+    <link href="https://arxiv.org/abs/2512.07276v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.07276v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Three-dimensional geospatial analysis is critical for applications in urban planning, climate adaptation, and environmental assessment. However, current methodologies depend on costly, specialized sensors, such as LiDAR and multispectral sensors, which restrict global accessibility. Additionally, existing sensor-based and rule-driven methods struggle with tasks requiring the integration of multiple 3D cues, handling diverse queries, and providing interpretable reasoning. We present Geo3DVQA, a comprehensive benchmark that evaluates vision-language models (VLMs) in height-aware 3D geospatial reasoning from RGB imagery alone. Unlike conventional sensor-based frameworks, Geo3DVQA emphasizes realistic scenarios integrating elevation, sky view factors, and land cover patterns. The benchmark comprises 110k curated question-answer pairs across 16 task categories, including single-feature inference, multi-feature reasoning, and application-level analysis. Through a systematic evaluation of ten state-of-the-art VLMs, we reveal fundamental limitations in RGB-to-3D spatial reasoning. Our results further show that domain-specific instruction tuning consistently enhances model performance across all task categories, including height-aware and open-ended, application-oriented reasoning. Geo3DVQA provides a unified, interpretable framework for evaluating RGB-based 3D geospatial reasoning and identifies key challenges and opportunities for scalable 3D spatial analysis. The code and data are available at https://github.com/mm1129/Geo3DVQA.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-08T08:16:14Z</published>
+    <arxiv:comment>Accepted at WACV 2026. 32 pages long including the appendix. Revision details are provided in the supplements</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Mai Tsujimoto</name>
+    </author>
+    <author>
+      <name>Junjue Wang</name>
+    </author>
+    <author>
+      <name>Weihao Xuan</name>
+    </author>
+    <author>
+      <name>Naoto Yokoya</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.08787v2</id>
+    <title>Lost in Volume: The CT-SpatialVQA Benchmark for Evaluating Semantic-Spatial Understanding of 3D Medical Vision-Language Models</title>
+    <updated>2026-06-19T11:21:43Z</updated>
+    <link href="https://arxiv.org/abs/2605.08787v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.08787v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent advances in 3D medical vision-language models have enabled joint reasoning over volumetric images and text, showing strong performance in medical visual question-answering (VQA) and report generation. Despite this progress, it remains unclear whether these models learn spatially grounded anatomy from 3D volumes or rely primarily on learned priors and language correlations. This uncertainty stems from the lack of systematic evaluation of semantic-spatial reasoning in volumetric medical VLMs for clinically reliable decision support. To address this gap, we introduce CT-SpatialVQA, a benchmark designed to evaluate semantic-spatial reasoning in 3D CT data. The benchmark comprises 9077 clinically grounded question-answer (QA) pairs derived directly from 1601 radiology reports and CT volumes, which are validated via a robust LLM-assisted pipeline with a 95% human consensus agreement rate. Our dataset requires explicit anatomical localization, laterality awareness, structural comparison, and 3D inter-structure relational reasoning. We also introduce a standardized evaluation protocol and benchmark eight 3D medical VLMs, finding severe degradation on semantic-spatial reasoning tasks, averaging 34% accuracy and often below random, highlighting the need for deeper integration of volumetric evidence for trustworthy clinical use.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-09T08:16:00Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Mashrafi Monon</name>
+    </author>
+    <author>
+      <name>Umaima Rahman</name>
+    </author>
+    <author>
+      <name>Asif Hanif</name>
+    </author>
+    <author>
+      <name>Numan Saeed</name>
+    </author>
+    <author>
+      <name>Mohammad Yaqub</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.20279v5</id>
+    <title>VLM-3R: Vision-Language Models Augmented with Instruction-Aligned 3D Reconstruction</title>
+    <updated>2026-04-21T02:48:38Z</updated>
+    <link href="https://arxiv.org/abs/2505.20279v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.20279v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The rapid advancement of Large Multimodal Models (LMMs) for 2D images and videos has motivated extending these models to understand 3D scenes, aiming for human-like visual-spatial intelligence. Nevertheless, achieving deep spatial understanding comparable to human capabilities poses significant challenges in model encoding and data acquisition. Existing methods frequently depend on external depth sensors for geometry capture or utilize off-the-shelf algorithms for pre-constructing 3D maps, thereby limiting their scalability, especially with prevalent monocular video inputs and for time-sensitive applications. In this work, we introduce VLM-3R, a unified framework for Vision-Language Models (VLMs) that incorporates 3D Reconstructive instruction tuning. VLM-3R processes monocular video frames by employing a geometry encoder to derive implicit 3D tokens that represent spatial understanding. Leveraging our Spatial-Visual-View Fusion and over 200K curated 3D reconstructive instruction tuning question-answer (QA) pairs, VLM-3R effectively aligns real-world spatial context with language instructions. This enables monocular 3D spatial assistance and embodied reasoning. To facilitate the evaluation of temporal reasoning, we introduce the Vision-Spatial-Temporal Intelligence benchmark, featuring over 138.6K QA pairs across five distinct tasks focused on evolving spatial relationships. Extensive experiments demonstrate that our model, VLM-3R, not only facilitates robust visual-spatial reasoning but also enables the understanding of temporal 3D context changes, excelling in both accuracy and scalability.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-26T17:56:30Z</published>
+    <arxiv:comment>Project Page: https://vlm-3r.github.io/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Zhiwen Fan</name>
+    </author>
+    <author>
+      <name>Jian Zhang</name>
+    </author>
+    <author>
+      <name>Renjie Li</name>
+    </author>
+    <author>
+      <name>Junge Zhang</name>
+    </author>
+    <author>
+      <name>Runjin Chen</name>
+    </author>
+    <author>
+      <name>Hezhen Hu</name>
+    </author>
+    <author>
+      <name>Kevin Wang</name>
+    </author>
+    <author>
+      <name>Huaizhi Qu</name>
+    </author>
+    <author>
+      <name>Shijie Zhou</name>
+    </author>
+    <author>
+      <name>Dilin Wang</name>
+    </author>
+    <author>
+      <name>Zhicheng Yan</name>
+    </author>
+    <author>
+      <name>Hongyu Xu</name>
+    </author>
+    <author>
+      <name>Justin Theiss</name>
+    </author>
+    <author>
+      <name>Tianlong Chen</name>
+    </author>
+    <author>
+      <name>Jiachen Li</name>
+    </author>
+    <author>
+      <name>Zhengzhong Tu</name>
+    </author>
+    <author>
+      <name>Zhangyang Wang</name>
+    </author>
+    <author>
+      <name>Rakesh Ranjan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.13061v4</id>
+    <title>3D Visual Illusion Depth Estimation</title>
+    <updated>2025-10-22T16:13:49Z</updated>
+    <link href="https://arxiv.org/abs/2505.13061v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.13061v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>3D visual illusion is a perceptual phenomenon where a two-dimensional plane is manipulated to simulate three-dimensional spatial relationships, making a flat artwork or object look three-dimensional in the human visual system. In this paper, we reveal that the machine visual system is also seriously fooled by 3D visual illusions, including monocular and binocular depth estimation. In order to explore and analyze the impact of 3D visual illusion on depth estimation, we collect a large dataset containing almost 3k scenes and 200k images to train and evaluate SOTA monocular and binocular depth estimation methods. We also propose a 3D visual illusion depth estimation framework that uses common sense from the vision language model to adaptively fuse depth from binocular disparity and monocular depth. Experiments show that SOTA monocular, binocular, and multi-view depth estimation approaches are all fooled by various 3D visual illusions, while our method achieves SOTA performance.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-19T12:51:03Z</published>
+    <arxiv:comment>NeurIPS 2025, Project: https://github.com/YaoChengTang/3D-Visual-Illusion-Depth-Estimation</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Chengtang Yao</name>
+    </author>
+    <author>
+      <name>Zhidan Liu</name>
+    </author>
+    <author>
+      <name>Jiaxi Zeng</name>
+    </author>
+    <author>
+      <name>Lidong Yu</name>
+    </author>
+    <author>
+      <name>Yuwei Wu</name>
+    </author>
+    <author>
+      <name>Yunde Jia</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.10946v3</id>
+    <title>Abstract 3D Perception for Spatial Intelligence in Vision-Language Models</title>
+    <updated>2026-04-15T01:06:55Z</updated>
+    <link href="https://arxiv.org/abs/2511.10946v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.10946v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Vision-language models (VLMs) struggle with 3D-related tasks such as spatial cognition and physical understanding, which are crucial for real-world applications like robotics and embodied agents. We attribute this to a modality gap between the 3D tasks and the 2D training of VLM, which led to inefficient retrieval of 3D information from 2D input. To bridge this gap, we introduce SandboxVLM, a simple yet effective framework that leverages abstract bounding boxes to encode geometric structure and physical kinematics for VLM. Specifically, we design a 3D Sandbox reconstruction and perception pipeline comprising four stages: generating multi-view priors with abstract control, proxy elevation, multi-view voting and clustering, and 3D-aware reasoning. Evaluated in zero-shot settings across multiple benchmarks and VLM backbones, our approach consistently improves spatial intelligence, achieving an 8.3\% gain on SAT Real compared with baseline methods for instance. These results demonstrate that equipping VLMs with a 3D abstraction substantially enhances their 3D reasoning ability without additional training, suggesting new possibilities for general-purpose embodied intelligence.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-14T04:16:09Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Yifan Liu</name>
+    </author>
+    <author>
+      <name>Fangneng Zhan</name>
+    </author>
+    <author>
+      <name>Kaichen Zhou</name>
+    </author>
+    <author>
+      <name>Yilun Du</name>
+    </author>
+    <author>
+      <name>Paul Pu Liang</name>
+    </author>
+    <author>
+      <name>Hanspeter Pfister</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.06464v1</id>
+    <title>On the Adversarial Robustness of 3D Large Vision-Language Models</title>
+    <updated>2026-01-10T07:17:29Z</updated>
+    <link href="https://arxiv.org/abs/2601.06464v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.06464v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>3D Vision-Language Models (VLMs), such as PointLLM and GPT4Point, have shown strong reasoning and generalization abilities in 3D understanding tasks. However, their adversarial robustness remains largely unexplored. Prior work in 2D VLMs has shown that the integration of visual inputs significantly increases vulnerability to adversarial attacks, making these models easier to manipulate into generating toxic or misleading outputs. In this paper, we investigate whether incorporating 3D vision similarly compromises the robustness of 3D VLMs. To this end, we present the first systematic study of adversarial robustness in point-based 3D VLMs. We propose two complementary attack strategies: \textit{Vision Attack}, which perturbs the visual token features produced by the 3D encoder and projector to assess the robustness of vision-language alignment; and \textit{Caption Attack}, which directly manipulates output token sequences to evaluate end-to-end system robustness. Each attack includes both untargeted and targeted variants to measure general vulnerability and susceptibility to controlled manipulation. Our experiments reveal that 3D VLMs exhibit significant adversarial vulnerabilities under untargeted attacks, while demonstrating greater resilience against targeted attacks aimed at forcing specific harmful outputs, compared to their 2D counterparts. These findings highlight the importance of improving the adversarial robustness of 3D VLMs, especially as they are deployed in safety-critical applications.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-10T07:17:29Z</published>
+    <arxiv:comment>Under Review</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Chao Liu</name>
+    </author>
+    <author>
+      <name>Ngai-Man Cheung</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.06535v1</id>
+    <title>3DHarnessBench: Probing Agentic 3D-to-Code Capabilities of Frontier Vision-Language Models</title>
+    <updated>2026-09-06T10:59:15Z</updated>
+    <link href="https://arxiv.org/abs/2609.06535v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.06535v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce 3DHarnessBench, a benchmark that evaluates the agentic ability of frontier vision-language models (VLMs) to recover 3D geometry as Blender Python code from a variety of inputs. Unlike previous frameworks that prompt the VLMs with a fixed input (e.g., a single rendering or a text description), 3DHarnessBench evaluates four separate harness settings that progressively enable active agentic exploration, facilitated by recent Blender MCP functionality. Our hierarchy from Single-view, Multi-view, Active Visual (arbitrary viewpoint access), and Full 3D Interaction (complete access to the target object through Blender function calls) probes the models' abilities in both visual perception and active inference, tool calling, and self-correction. We observe that the ability of all frontier models to recover 3D geometry improves significantly with richer function call access, although the improvements are strongly model-dependent, revealing highly uneven agentic 3D-to-code capabilities. We will release the benchmark, code, outputs, and agent trajectories for reproducible 3D evaluation.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-06T10:59:15Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Ling Liu</name>
+    </author>
+    <author>
+      <name>Bingchen Gong</name>
+    </author>
+    <author>
+      <name>Amal Dev Parakkat</name>
+    </author>
+    <author>
+      <name>Maks Ovsjanikov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.02809v1</id>
+    <title>Automated Report-Derived Oncology VQA Benchmark for Evaluating Vision-Language Models on 3D Medical Imaging</title>
+    <updated>2026-06-01T19:27:42Z</updated>
+    <link href="https://arxiv.org/abs/2606.02809v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.02809v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Evaluating vision-language models (VLMs) on medical images requires benchmarks that are clinically grounded, scalable, and controlled for evaluation confounds. Existing public benchmarks are limited in scale, manually annotated, or potentially leaked into VLM pretraining corpora. We present an automated agent-driven pipeline that generates multiple-choice VQA datasets directly from paired private radiology reports and 3D oncology imaging, producing two complementary question types: RADS-style questions deterministically derived from clinician-defined reporting schemas, and radiology report-derived questions generated by an LLM from radiologist findings and verified against the source report. Applied to four in-house cancer cohorts, the pipeline yields an instance-contamination-controlled benchmark without per-question human annotation. Zero-shot evaluation of six VLMs reveals no dominant model and substantial headroom across all cells. A blind ablation reveals that visual reliance is highly dataset-specific: liver Report-derived questions genuinely require the image, while Lung CT is essentially solvable without it - the leading closed model exceeds its sighted accuracy on Lung CT when blinded - indicating that even private clinical data does not guarantee a contamination-controlled read of visual capability. The pipeline is released as an open agent skill for in-house redeployment.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-01T19:27:42Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Bo Liu</name>
+    </author>
+    <author>
+      <name>Hanxue Gu</name>
+    </author>
+    <author>
+      <name>Xiangru Li</name>
+    </author>
+    <author>
+      <name>Zheren Zhu</name>
+    </author>
+    <author>
+      <name>Jacob Ellison</name>
+    </author>
+    <author>
+      <name>Kang Wang</name>
+    </author>
+    <author>
+      <name>Janine M. Lupo</name>
+    </author>
+    <author>
+      <name>Yang Yang</name>
+    </author>
+    <author>
+      <name>Hui Lin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.20165v1</id>
+    <title>CaMo: Camera Motion Grounded Evaluation and Training for Vision-Language Models</title>
+    <updated>2026-05-19T17:50:25Z</updated>
+    <link href="https://arxiv.org/abs/2605.20165v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.20165v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Vision-Language Models (VLMs) achieve strong performance on spatial question answering benchmarks, yet it remains unclear whether such gains reflect genuine spatial intelligence. We show that existing spatial VLMs lack basic camera motion understanding, a key component of spatial cognition. We propose the Spatial Narrative Score (SNS), an evaluation framework that requires VLMs to generate explicit spatial narratives capturing both scene semantics and camera motion, followed by reasoning with a frozen proxy LLM. Under SNS, state-of-the-art spatial VLMs exhibit significant performance degradation despite high direct question answering accuracy. To address this gap, we introduce CaMo, a camera motion grounded VLM that achieves consistent performance across SNS evaluation and direct spatial question answering accuracy. Our results highlight the importance of explicit spatial narrative externalization for evaluating VLMs with transferable 3D spatial understanding. Our code, data, and model is available at https://github.com/hsiangwei0903/CaMo</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-19T17:50:25Z</published>
+    <arxiv:comment>Code and model available at https://github.com/hsiangwei0903/CaMo</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Hsiang-Wei Huang</name>
+    </author>
+    <author>
+      <name>Junbin Lu</name>
+    </author>
+    <author>
+      <name>Kuang-Ming Chen</name>
+    </author>
+    <author>
+      <name>Jianxu Shangguan</name>
+    </author>
+    <author>
+      <name>Cheng-Yen Yang</name>
+    </author>
+    <author>
+      <name>Jenq-Neng Hwang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.15772v1</id>
+    <title>Vision-Language Models as Differentiable Semantic and Spatial Rewards for Text-to-3D Generation</title>
+    <updated>2025-09-19T08:54:52Z</updated>
+    <link href="https://arxiv.org/abs/2509.15772v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.15772v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Score Distillation Sampling (SDS) enables high-quality text-to-3D generation by supervising 3D models through the denoising of multi-view 2D renderings, using a pretrained text-to-image diffusion model to align with the input prompt and ensure 3D consistency. However, existing SDS-based methods face two fundamental limitations: (1) their reliance on CLIP-style text encoders leads to coarse semantic alignment and struggles with fine-grained prompts; and (2) 2D diffusion priors lack explicit 3D spatial constraints, resulting in geometric inconsistencies and inaccurate object relationships in multi-object scenes. To address these challenges, we propose VLM3D, a novel text-to-3D generation framework that integrates large vision-language models (VLMs) into the SDS pipeline as differentiable semantic and spatial priors. Unlike standard text-to-image diffusion priors, VLMs leverage rich language-grounded supervision that enables fine-grained prompt alignment. Moreover, their inherent vision language modeling provides strong spatial understanding, which significantly enhances 3D consistency for single-object generation and improves relational reasoning in multi-object scenes. We instantiate VLM3D based on the open-source Qwen2.5-VL model and evaluate it on the GPTeval3D benchmark. Experiments across diverse objects and complex scenes show that VLM3D significantly outperforms prior SDS-based methods in semantic fidelity, geometric coherence, and spatial correctness.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-19T08:54:52Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Weimin Bai</name>
+    </author>
+    <author>
+      <name>Yubo Li</name>
+    </author>
+    <author>
+      <name>Weijian Luo</name>
+    </author>
+    <author>
+      <name>Wenzheng Chen</name>
+    </author>
+    <author>
+      <name>He Sun</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2502.05091v2</id>
+    <title>DCFormer: Efficient 3D Vision-Language Modeling with Decomposed Convolutions</title>
+    <updated>2025-04-25T16:36:21Z</updated>
+    <link href="https://arxiv.org/abs/2502.05091v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.05091v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Vision-language models (VLMs) have been widely applied to 2D medical image analysis due to their ability to align visual and textual representations. However, extending VLMs to 3D imaging remains computationally challenging. Existing 3D VLMs often rely on Vision Transformers (ViTs), which are computationally expensive due to the quadratic complexity of self-attention, or on 3D convolutions, which require large numbers of parameters and FLOPs as kernel size increases. We introduce DCFormer, an efficient 3D image encoder that factorizes 3D convolutions into three parallel 1D convolutions along the depth, height, and width dimensions. This design preserves spatial information while significantly reducing computational cost. Integrated into a CLIP-based vision-language framework, DCFormer is trained and evaluated on CT-RATE, a dataset of 50,188 paired 3D chest CT volumes and radiology reports. In zero-shot and fine-tuned detection of 18 pathologies, as well as in image-text retrieval tasks, DCFormer consistently outperforms state-of-the-art 3D vision encoders, including CT-ViT, ViT, ConvNeXt, PoolFormer, and TransUNet. These results highlight DCFormer's potential for scalable, clinically deployable 3D medical VLMs. Our code is available at: https://github.com/mirthAI/DCFormer.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-07T17:10:22Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Gorkem Can Ates</name>
+    </author>
+    <author>
+      <name>Yu Xin</name>
+    </author>
+    <author>
+      <name>Kuang Gong</name>
+    </author>
+    <author>
+      <name>Wei Shao</name>
+    </author>
+  </entry>
+</feed>

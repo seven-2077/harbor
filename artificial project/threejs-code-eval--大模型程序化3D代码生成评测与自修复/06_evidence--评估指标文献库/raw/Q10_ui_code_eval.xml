@@ -1,0 +1,426 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/+MIHGTn/kWZOdI4JG0t3lKaf6gk</id>
+  <title>arXiv Query: search_query=all:"UI" AND all:"code generation" AND all:"evaluation"&amp;id_list=&amp;start=0&amp;max_results=12</title>
+  <updated>2026-11-28T12:50:37Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22UI%22+AND+(all:%22code+generation%22+AND+all:%22evaluation%22)&amp;start=0&amp;max_results=12&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>12</opensearch:itemsPerPage>
+  <opensearch:totalResults>42</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2610.10374v1</id>
+    <title>TaoD2C-Bench: Benchmarking MLLMs for Industrial UI Code Generation Beyond Visual Fidelity</title>
+    <updated>2026-10-07T16:38:10Z</updated>
+    <link href="https://arxiv.org/abs/2610.10374v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.10374v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A key challenge for multimodal large language models (MLLMs) is moving beyond visual recognition to constraint-aware cross-modal reasoning. This involves combining visual cues with information from other modalities to understand elements' relationships under domain-specific rules. This challenge is acutely evident in industrial design-to-code (D2C), which converts user interface (UI) designs into code and requires MLLMs to connect design images with disorganized layer metadata, infer component and layout implementation requirements, and realize them in code under target-library constraints. However, these capabilities remain insufficiently evaluated in realistic industrial settings. To fill this gap, we present TaoD2C-Bench, a benchmark for evaluating MLLMs' ability to generate UI code that satisfies implementation requirements in industrial applications. The TaoD2C dataset consists of 2,861 production designs from 17 commercial platforms with 97,652 expert annotations across four categories: Component, Group, Alignment, and Position. These annotations distinguish required constraints from permitted implementation choices. TaoD2C-Bench defines three tasks: end-to-end UI code generation, requirement inference, and requirement realization. Evaluating eight MLLMs reveals substantial gaps in generating UI code that satisfies implementation requirements, alongside distinct performance profiles in inference and realization. We further show that MLLMs' visual reconstruction ability does not necessarily imply an ability to generate code that meets these requirements. We release TaoD2C to support research on industrial UI code generation.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-07T16:38:10Z</published>
+    <arxiv:comment>26 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Chengwei Shi</name>
+    </author>
+    <author>
+      <name>Yunnong Chen</name>
+    </author>
+    <author>
+      <name>Tingting Zhou</name>
+    </author>
+    <author>
+      <name>Qiang Lu</name>
+    </author>
+    <author>
+      <name>Shiyu Yue</name>
+    </author>
+    <author>
+      <name>Xinyuan Hu</name>
+    </author>
+    <author>
+      <name>Jianfang Ru</name>
+    </author>
+    <author>
+      <name>Liuqing Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.08195v4</id>
+    <title>UI2Code^N: UI-to-Code Generation as Interactive Visual Optimization</title>
+    <updated>2026-06-10T16:57:17Z</updated>
+    <link href="https://arxiv.org/abs/2511.08195v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.08195v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>UI-to-code aims to translate UI screenshots into executable front-end code. Despite progress with vision-language models (VLMs), most existing methods formulate UI-to-code as a single-pass generation, which mismatches real-world UI development that is inherently iterative and feedback-driven. We reformulate UI-to-code as an interactive visual optimization problem, where code generation is embedded in a closed-loop process of execution, visual inspection, and iterative refinement driven by rendered visual feedback. To address the non-differentiability of visual objectives and the noise of absolute visual evaluators, we propose Relative Visual Policy Optimization (RVPO), a preference-based reinforcement learning method that optimizes relative visual rankings among rendered candidates under execution feedback. We instantiate this paradigm in UI2Code^N, an open-source 9B model trained via continual pre-training, supervised fine-tuning, and reinforcement learning. Experiments demonstrate state-of-the-art performance on UI drafting, UI polishing, and UI editing benchmarks, even outperforming larger models, with performance consistently improving through iterative visual optimization. Our code and models are available at https://github.com/zai-org/UI2Code_N.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-11T13:00:09Z</published>
+    <arxiv:comment>27 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Zhen Yang</name>
+    </author>
+    <author>
+      <name>Wenyi Hong</name>
+    </author>
+    <author>
+      <name>Mingde Xu</name>
+    </author>
+    <author>
+      <name>Xinyue Fan</name>
+    </author>
+    <author>
+      <name>Weihan Wang</name>
+    </author>
+    <author>
+      <name>Jiale Cheng</name>
+    </author>
+    <author>
+      <name>Xiaotao Gu</name>
+    </author>
+    <author>
+      <name>Jie Tang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.19276v1</id>
+    <title>ComUICoder: Component-based Reusable UI Code Generation for Complex Websites via Semantic Segmentation and Element-wise Feedback</title>
+    <updated>2026-02-22T17:17:16Z</updated>
+    <link href="https://arxiv.org/abs/2602.19276v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.19276v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multimodal Large Language Models (MLLMs) have demonstrated strong performance on the UI-to-code task, which aims to generate UI code from design mock-ups. However, when applied to long and complex websites, they often struggle with fragmented segmentation, redundant code generation for repetitive components, and frequent UI inconsistencies. To systematically investigate and address these challenges, we introduce ComUIBench, a new multi-page complex webpage benchmark with component annotations, designed to evaluate MLLMs' ability to generate reusable UI code in realistic website scenarios. Building upon this benchmark, we propose ComUICoder, a component-based UI code generation framework that emphasizes semantic-aware segmentation, code reuse, and fine-grained refinement. Specifically, ComUICoder incorporates (1) Hybrid Semantic-aware Block Segmentation for accurate UI semantic coherent block detection, (2) Visual-aware Graph-based Block Merge to consolidate structurally similar components within and across webpages for reusable implementation, and (3) Priority-based Element-wise Feedback to refine generated code and reduce element-level inconsistencies. Extensive experiments demonstrate that ComUICoder significantly improves overall generation quality and code reusability on complex multipage websites. Our datasets and code are publicly available at https://github.com/WebPAI/ComUICoder.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-22T17:17:16Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Jingyu Xiao</name>
+    </author>
+    <author>
+      <name>Jiantong Qin</name>
+    </author>
+    <author>
+      <name>Shuoqi Li</name>
+    </author>
+    <author>
+      <name>Man Ho Lam</name>
+    </author>
+    <author>
+      <name>Yuxuan Wan</name>
+    </author>
+    <author>
+      <name>Jen-tse Huang</name>
+    </author>
+    <author>
+      <name>Yintong Huo</name>
+    </author>
+    <author>
+      <name>Michael R. Lyu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.13663v1</id>
+    <title>DesignCoder: Hierarchy-Aware and Self-Correcting UI Code Generation with Large Language Models</title>
+    <updated>2025-06-16T16:20:43Z</updated>
+    <link href="https://arxiv.org/abs/2506.13663v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.13663v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multimodal large language models (MLLMs) have streamlined front-end interface development by automating code generation. However, these models also introduce challenges in ensuring code quality. Existing approaches struggle to maintain both visual consistency and functional completeness in the generated components. Moreover, they lack mechanisms to assess the fidelity and correctness of the rendered pages. To address these issues, we propose DesignCoder, a novel hierarchical-aware and self-correcting automated code generation framework. Specifically, we introduce UI Grouping Chains, which enhance MLLMs' capability to understand and predict complex nested UI hierarchies. Subsequently, DesignCoder employs a hierarchical divide-and-conquer approach to generate front-end code. Finally, we incorporate a self-correction mechanism to improve the model's ability to identify and rectify errors in the generated code. Extensive evaluations on a dataset of UI mockups collected from both open-source communities and industry projects demonstrate that DesignCoder outperforms state-of-the-art baselines in React Native, a widely adopted UI framework. Our method achieves a 37.63%, 9.52%, 12.82% performance increase in visual similarity metrics (MSE, CLIP, SSIM) and significantly improves code structure similarity in terms of TreeBLEU, Container Match, and Tree Edit Distance by 30.19%, 29.31%, 24.67%. Furthermore, we conducted a user study with professional developers to assess the quality and practicality of the generated code. Results indicate that DesignCoder aligns with industry best practices, demonstrating high usability, readability, and maintainability. Our approach provides an efficient and practical solution for agile front-end development, enabling development teams to focus more on core functionality and product innovation.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-16T16:20:43Z</published>
+    <arxiv:comment>11 pages,6 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Yunnong Chen</name>
+    </author>
+    <author>
+      <name>Shixian Ding</name>
+    </author>
+    <author>
+      <name>YingYing Zhang</name>
+    </author>
+    <author>
+      <name>Wenkai Chen</name>
+    </author>
+    <author>
+      <name>Jinzhou Du</name>
+    </author>
+    <author>
+      <name>Lingyun Sun</name>
+    </author>
+    <author>
+      <name>Liuqing Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.09904v2</id>
+    <title>UICopilot: Automating UI Synthesis via Hierarchical Code Generation from Webpage Designs</title>
+    <updated>2025-05-23T08:34:36Z</updated>
+    <link href="https://arxiv.org/abs/2505.09904v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.09904v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Automating the synthesis of User Interfaces (UIs) plays a crucial role in enhancing productivity and accelerating the development lifecycle, reducing both development time and manual effort. Recently, the rapid development of Multimodal Large Language Models (MLLMs) has made it possible to generate front-end Hypertext Markup Language (HTML) code directly from webpage designs. However, real-world webpages encompass not only a diverse array of HTML tags but also complex stylesheets, resulting in significantly lengthy code. The lengthy code poses challenges for the performance and efficiency of MLLMs, especially in capturing the structural information of UI designs. To address these challenges, this paper proposes UICopilot, a novel approach to automating UI synthesis via hierarchical code generation from webpage designs. The core idea of UICopilot is to decompose the generation process into two stages: first, generating the coarse-grained HTML hierarchical structure, followed by the generation of fine-grained code. To validate the effectiveness of UICopilot, we conduct experiments on a real-world dataset, i.e., WebCode2M. Experimental results demonstrate that UICopilot significantly outperforms existing baselines in both automatic evaluation metrics and human evaluations. Specifically, statistical analysis reveals that the majority of human annotators prefer the webpages generated by UICopilot over those produced by GPT-4V.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-15T02:09:54Z</published>
+    <arxiv:comment>WWW' 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Yi Gui</name>
+    </author>
+    <author>
+      <name>Zhen Li</name>
+    </author>
+    <author>
+      <name>Zhongyi Zhang</name>
+    </author>
+    <author>
+      <name>Yao Wan</name>
+    </author>
+    <author>
+      <name>Dongping Chen</name>
+    </author>
+    <author>
+      <name>Hongyu Zhang</name>
+    </author>
+    <author>
+      <name>Yi Su</name>
+    </author>
+    <author>
+      <name>Bohua Chen</name>
+    </author>
+    <author>
+      <name>Xing Zhou</name>
+    </author>
+    <author>
+      <name>Wenbin Jiang</name>
+    </author>
+    <author>
+      <name>Xiangliang Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.02617v1</id>
+    <title>WebUIProof: Benchmarking WebUI Code Generators with UI-Agent Execution Harness</title>
+    <updated>2026-10-02T00:17:11Z</updated>
+    <link href="https://arxiv.org/abs/2610.02617v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.02617v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Evaluating WebUI code generation at scale is difficult: outputs may compile and look plausible yet fail under user interaction, and prior benchmarks largely rely on free-form prompts with static checks (build success, screenshots) that miss functional correctness. We introduce WebUIProof, an execution-oriented benchmark that provides structured specifications and dense, executable interaction tests for WebUI generation across two task families: general WebUIs (e.g., dashboards, game, interactive tools) and 3D interactive simulation (e.g., particle/galaxy systems, physics dynamics). WebUIProof includes a UI-agent harness that runs executable interaction tests in a headless browser using an iterative plan--act--observe loop: it locates DOM elements, performs actions, observes resulting UI/DOM changes, and checks the specified assertions. We evaluate across eight commercial LLMs and observe frequent failures on interaction-based requirements even when pages render successfully, especially on 3D simulation interfaces. Finally, we show the UI-agent harness can provide outcome-level training signals. Training compact models (e.g., Qwen2.5 14B and MIMO 7B) with RL rewards derived from executable interaction tests improves functional completion while reducing build failures.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-02T00:17:11Z</published>
+    <arxiv:comment>43 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Yun-Yun Tsai</name>
+    </author>
+    <author>
+      <name>Yuning Mao</name>
+    </author>
+    <author>
+      <name>Shiqi Wang</name>
+    </author>
+    <author>
+      <name>Junfeng Yang</name>
+    </author>
+    <author>
+      <name>Sinong Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2403.04984v1</id>
+    <title>UI Semantic Group Detection: Grouping UI Elements with Similar Semantics in Mobile Graphical User Interface</title>
+    <updated>2024-03-08T01:52:44Z</updated>
+    <link href="https://arxiv.org/abs/2403.04984v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2403.04984v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Texts, widgets, and images on a UI page do not work separately. Instead, they are partitioned into groups to achieve certain interaction functions or visual information. Existing studies on UI elements grouping mainly focus on a specific single UI-related software engineering task, and their groups vary in appearance and function. In this case, we propose our semantic component groups that pack adjacent text and non-text elements with similar semantics. In contrast to those task-oriented grouping methods, our semantic component group can be adopted for multiple UI-related software tasks, such as retrieving UI perceptual groups, improving code structure for automatic UI-to-code generation, and generating accessibility data for screen readers. To recognize semantic component groups on a UI page, we propose a robust, deep learning-based vision detector, UISCGD, which extends the SOTA deformable-DETR by incorporating UI element color representation and a learned prior on group distribution. The model is trained on our UI screenshots dataset of 1988 mobile GUIs from more than 200 apps in both iOS and Android platforms. The evaluation shows that our UISCGD achieves 6.1\% better than the best baseline algorithm and 5.4 \% better than deformable-DETR in which it is based.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-03-08T01:52:44Z</published>
+    <arxiv:comment>Accepted at Displays</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Shuhong Xiao</name>
+    </author>
+    <author>
+      <name>Yunnong Chen</name>
+    </author>
+    <author>
+      <name>Yaxuan Song</name>
+    </author>
+    <author>
+      <name>Liuqing Chen</name>
+    </author>
+    <author>
+      <name>Lingyun Sun</name>
+    </author>
+    <author>
+      <name>Yankun Zhen</name>
+    </author>
+    <author>
+      <name>Yanfang Chang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2409.11667v1</id>
+    <title>Bridging Design and Development with Automated Declarative UI Code Generation</title>
+    <updated>2024-09-18T03:04:12Z</updated>
+    <link href="https://arxiv.org/abs/2409.11667v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2409.11667v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Declarative UI frameworks have gained widespread adoption in mobile app development, offering benefits such as improved code readability and easier maintenance. Despite these advantages, the process of translating UI designs into functional code remains challenging and time-consuming. Recent advancements in multimodal large language models (MLLMs) have shown promise in directly generating mobile app code from user interface (UI) designs. However, the direct application of MLLMs to this task is limited by challenges in accurately recognizing UI components and comprehensively capturing interaction logic.
+  To address these challenges, we propose DeclarUI, an automated approach that synergizes computer vision (CV), MLLMs, and iterative compiler-driven optimization to generate and refine declarative UI code from designs. DeclarUI enhances visual fidelity, functional completeness, and code quality through precise component segmentation, Page Transition Graphs (PTGs) for modeling complex inter-page relationships, and iterative optimization. In our evaluation, DeclarUI outperforms baselines on React Native, a widely adopted declarative UI framework, achieving a 96.8% PTG coverage rate and a 98% compilation success rate. Notably, DeclarUI demonstrates significant improvements over state-of-the-art MLLMs, with a 123% increase in PTG coverage rate, up to 55% enhancement in visual similarity scores, and a 29% boost in compilation success rate. We further demonstrate DeclarUI's generalizability through successful applications to Flutter and ArkUI frameworks.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-18T03:04:12Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Ting Zhou</name>
+    </author>
+    <author>
+      <name>Yanjie Zhao</name>
+    </author>
+    <author>
+      <name>Xinyi Hou</name>
+    </author>
+    <author>
+      <name>Xiaoyu Sun</name>
+    </author>
+    <author>
+      <name>Kai Chen</name>
+    </author>
+    <author>
+      <name>Haoyu Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2109.08763v1</id>
+    <title>Screen Parsing: Towards Reverse Engineering of UI Models from Screenshots</title>
+    <updated>2021-09-17T21:22:17Z</updated>
+    <link href="https://arxiv.org/abs/2109.08763v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2109.08763v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Automated understanding of user interfaces (UIs) from their pixels can improve accessibility, enable task automation, and facilitate interface design without relying on developers to comprehensively provide metadata. A first step is to infer what UI elements exist on a screen, but current approaches are limited in how they infer how those elements are semantically grouped into structured interface definitions. In this paper, we motivate the problem of screen parsing, the task of predicting UI elements and their relationships from a screenshot. We describe our implementation of screen parsing and provide an effective training procedure that optimizes its performance. In an evaluation comparing the accuracy of the generated output, we find that our implementation significantly outperforms current systems (up to 23%). Finally, we show three example applications that are facilitated by screen parsing: (i) UI similarity search, (ii) accessibility enhancement, and (iii) code generation from UI screenshots.</summary>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-09-17T21:22:17Z</published>
+    <arxiv:primary_category term="cs.HC"/>
+    <author>
+      <name>Jason Wu</name>
+    </author>
+    <author>
+      <name>Xiaoyi Zhang</name>
+    </author>
+    <author>
+      <name>Jeff Nichols</name>
+    </author>
+    <author>
+      <name>Jeffrey P. Bigham</name>
+    </author>
+    <arxiv:doi>10.1145/3472749.3474763</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3472749.3474763" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.10376v1</id>
+    <title>MLLM-Based UI2Code Automation Guided by UI Layout Information</title>
+    <updated>2025-06-12T06:04:16Z</updated>
+    <link href="https://arxiv.org/abs/2506.10376v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.10376v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Converting user interfaces into code (UI2Code) is a crucial step in website development, which is time-consuming and labor-intensive. The automation of UI2Code is essential to streamline this task, beneficial for improving the development efficiency. There exist deep learning-based methods for the task; however, they heavily rely on a large amount of labeled training data and struggle with generalizing to real-world, unseen web page designs. The advent of Multimodal Large Language Models (MLLMs) presents potential for alleviating the issue, but they are difficult to comprehend the complex layouts in UIs and generate the accurate code with layout preserved. To address these issues, we propose LayoutCoder, a novel MLLM-based framework generating UI code from real-world webpage images, which includes three key modules: (1) Element Relation Construction, which aims at capturing UI layout by identifying and grouping components with similar structures; (2) UI Layout Parsing, which aims at generating UI layout trees for guiding the subsequent code generation process; and (3) Layout-Guided Code Fusion, which aims at producing the accurate code with layout preserved. For evaluation, we build a new benchmark dataset which involves 350 real-world websites named Snap2Code, divided into seen and unseen parts for mitigating the data leakage issue, besides the popular dataset Design2Code. Extensive evaluation shows the superior performance of LayoutCoder over the state-of-the-art approaches. Compared with the best-performing baseline, LayoutCoder improves 10.14% in the BLEU score and 3.95% in the CLIP score on average across all datasets.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-12T06:04:16Z</published>
+    <arxiv:comment>Accepted by the 34th International Symposium on Software Testing and Analysis (ISSTA 2025)</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Fan Wu</name>
+    </author>
+    <author>
+      <name>Cuiyun Gao</name>
+    </author>
+    <author>
+      <name>Shuqing Li</name>
+    </author>
+    <author>
+      <name>Xin-Cheng Wen</name>
+    </author>
+    <author>
+      <name>Qing Liao</name>
+    </author>
+    <arxiv:doi>10.1145/3728925</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3728925" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.24138v1</id>
+    <title>Rubrics as Visual-Repair Context for Self-Evolving UI-to-Code Generation</title>
+    <updated>2026-08-25T07:03:46Z</updated>
+    <link href="https://arxiv.org/abs/2608.24138v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.24138v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large vision-language models have shown strong progress in UI-to-code generation, yet their test-time self-evolution remains unstable. We first identify a fundamental obstacle, termed visual repair coupling: a local code edit may propagate through layout, style, and component dependencies, correcting one visual mismatch while degrading regions that were previously faithful. To address this issue, we present RubSE, a Rubric-guided Self-Evolution framework that uses rubrics to represent visual feedback as a structured visual-repair context. At each refinement round, RubSE generates typed candidate rubrics, selects one prioritized repair target, and stores previously selected rubrics as history, thereby steering each revision toward a well-scoped visual repair while discouraging repeated or over-broad changes. Evaluations across six VLMs and three UI-to-code benchmarks demonstrate that RubSE substantially outperforms naïve self-evolution in final-round and best-round settings, achieving more stable refinement trajectories and a higher trajectory-level performance ceiling. Further analysis shows that RubSE mitigates trajectory collapse by improving recovery from severe visual regressions, and that stronger rubric generators can transfer effective visual-repair guidance to weaker code improvers.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-25T07:03:46Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Tianyi Xiong</name>
+    </author>
+    <author>
+      <name>Zhengyuan Yang</name>
+    </author>
+    <author>
+      <name>Xiaofei Wang</name>
+    </author>
+    <author>
+      <name>Chung-Ching Lin</name>
+    </author>
+    <author>
+      <name>Ruichun Ma</name>
+    </author>
+    <author>
+      <name>Kevin Lin</name>
+    </author>
+    <author>
+      <name>Zhendong Wang</name>
+    </author>
+    <author>
+      <name>Linjie Li</name>
+    </author>
+    <author>
+      <name>Chenxi Liu</name>
+    </author>
+    <author>
+      <name>Ruibo Chen</name>
+    </author>
+    <author>
+      <name>Ramani Duraiswami</name>
+    </author>
+    <author>
+      <name>Heng Huang</name>
+    </author>
+    <author>
+      <name>Lijuan Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.06251v3</id>
+    <title>DesignBench: A Comprehensive Benchmark for MLLM-based Front-end Code Generation</title>
+    <updated>2026-03-15T14:12:51Z</updated>
+    <link href="https://arxiv.org/abs/2506.06251v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.06251v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multimodal Large Language Models (MLLMs) have demonstrated remarkable capabilities in automated front-end engineering, e.g., generating UI code from visual designs. However, existing front-end UI code generation benchmarks have the following limitations: (1) While framework-based development becomes predominant in modern front-end programming, current benchmarks fail to incorporate mainstream development frameworks. (2) Existing evaluations focus solely on the UI code generation task, whereas practical UI development involves several iterations, including refining editing, and repairing issues. (3) Current benchmarks employ unidimensional evaluation, lacking investigation into influencing factors like task difficulty, input context variations, and in-depth code-level analysis. To bridge these gaps, we introduce DesignBench, a multi-framework, multi-task evaluation benchmark for assessing MLLMs' capabilities in automated front-end engineering. DesignBench encompasses three widely-used UI frameworks (React, Vue, and Angular) alongside vanilla HTML/CSS, and evaluates on three essential front-end tasks (generation, edit, and repair) in real-world development workflows. DesignBench contains 900 webpage samples spanning over 11 topics, 9 edit types, and 6 issue categories, enabling detailed analysis of MLLM performance across multiple dimensions. Our systematic evaluation reveals critical insights into MLLMs' framework-specific limitations, task-related bottlenecks, and performance variations under different conditions, providing guidance for future research in automated front-end development. Our code and data are available at https://github.com/WebPAI/DesignBench.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-06T17:21:21Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Jingyu Xiao</name>
+    </author>
+    <author>
+      <name>Ming Wang</name>
+    </author>
+    <author>
+      <name>Man Ho Lam</name>
+    </author>
+    <author>
+      <name>Yuxuan Wan</name>
+    </author>
+    <author>
+      <name>Junliang Liu</name>
+    </author>
+    <author>
+      <name>Yintong Huo</name>
+    </author>
+    <author>
+      <name>Michael R. Lyu</name>
+    </author>
+  </entry>
+</feed>
