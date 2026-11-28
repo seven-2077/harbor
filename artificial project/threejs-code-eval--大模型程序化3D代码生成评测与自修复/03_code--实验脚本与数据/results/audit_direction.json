@@ -1,0 +1,52 @@
+{
+  "hypotheses": {
+    "H2_B_minus_A": {
+      "mean_diff": -1.2344444444444445,
+      "cohens_d": -0.10540925533894598,
+      "p_wilcoxon": 1.0
+    },
+    "H2_B_minus_A_L3": {
+      "mean_diff": 0.0,
+      "n": 3
+    },
+    "H3_C_minus_A": {
+      "mean_diff": 4.937777777777778,
+      "cohens_d": 0.611775290321498,
+      "p_wilcoxon": 0.25
+    },
+    "H3_C_minus_B": {
+      "mean_diff": 6.172222222222222,
+      "cohens_d": 1.0540925533894596,
+      "p_wilcoxon": 0.0625
+    },
+    "H1_syntax_pass_A": "9/9",
+    "H1_syntax_pass_B": "9/9",
+    "H1_syntax_pass_C": "9/9",
+    "H1_fisher_A_vs_B": 1.0,
+    "H4_fail_freq": {
+      "C7_mesh_count": 6,
+      "C11_ground_support": 3
+    },
+    "H4_C9_failures": 0
+  },
+  "visual": {
+    "thresholds": {
+      "nonbg": 0.15,
+      "brightness": 20.0,
+      "bbox": 0.1
+    },
+    "n": 27,
+    "usable": 18,
+    "usable_rate": 0.6667,
+    "static_perfect": 19,
+    "static_perfect_but_unusable": 6,
+    "by_group_usable": {
+      "A": 6,
+      "B": 6,
+      "C": 6
+    },
+    "nonbg_min": 0.0322,
+    "nonbg_median": 0.566,
+    "brightness_min": 3.6
+  }
+}
