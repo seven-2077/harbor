@@ -1,0 +1,33 @@
+{
+  "run_id": "L2-1_B",
+  "task_id": "L2-1",
+  "level": "L2",
+  "group": "B",
+  "title": "现代椅（真实比例）",
+  "min_mesh": 7,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "blueprint_chars": 2455,
+  "rounds": [],
+  "trace": [
+    {
+      "stage": "B_blueprint",
+      "prompt_tokens": 1144,
+      "completion_tokens": 7386,
+      "total_tokens": 8530,
+      "seconds": 85.0,
+      "chars": 2455,
+      "truncated": false
+    },
+    {
+      "stage": "B_code",
+      "prompt_tokens": 2330,
+      "completion_tokens": 11960,
+      "total_tokens": 14290,
+      "seconds": 117.9,
+      "chars": 7128,
+      "truncated": false
+    }
+  ],
+  "tokens_total": 22820
+}

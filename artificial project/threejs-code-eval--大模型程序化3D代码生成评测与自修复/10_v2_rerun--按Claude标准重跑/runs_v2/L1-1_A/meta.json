@@ -1,0 +1,24 @@
+{
+  "run_id": "L1-1_A",
+  "task_id": "L1-1",
+  "level": "L1",
+  "group": "A",
+  "title": "几何体博物馆",
+  "min_mesh": 6,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "blueprint_chars": 0,
+  "rounds": [],
+  "trace": [
+    {
+      "stage": "A_direct",
+      "prompt_tokens": 993,
+      "completion_tokens": 32000,
+      "total_tokens": 32993,
+      "seconds": 347.1,
+      "chars": 4528,
+      "truncated": false
+    }
+  ],
+  "tokens_total": 32993
+}

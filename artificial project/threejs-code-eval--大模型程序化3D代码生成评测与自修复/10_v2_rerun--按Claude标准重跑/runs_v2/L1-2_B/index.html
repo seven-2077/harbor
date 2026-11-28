@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #6f8ead; }
+    canvas { display: block; }
+  </style>
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x6f8ead);
+scene.fog = new THREE.FogExp2(0x7895ad, 0.018);
+
+function makeSkyTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+  const grad = ctx.createLinearGradient(0, 0, 0, 512);
+  grad.addColorStop(0.00, '#1d3557');
+  grad.addColorStop(0.38, '#3f678f');
+  grad.addColorStop(0.72, '#9bb7d4');
+  grad.addColorStop(1.00, '#506a86');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1024, 512);
+  for (let i = 0; i < 460; i++) {
+    const x = Math.random() * 1024;
+    const y = Math.random() * 430;
+    const r = Math.random() * 1.7 + 0.3;
+    ctx.fillStyle = `rgba(190,225,255,${Math.random() * 0.55 + 0.12})`;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  return texture;
+}
+
+const sky = new THREE.Mesh(
+  new THREE.CylinderGeometry(19, 19, 20, 64, 1, true),
+  new THREE.MeshBasicMaterial({ map: makeSkyTexture(), side: THREE.BackSide, fog: false })
+);
+sky.position.set(0, 10, 0);
+scene.add(sky);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.body.appendChild(renderer.domElement);
+
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 120);
+camera.position.set(0, 8, 17.5);
+camera.lookAt(0, 2, 0);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.68, 0.48, 0.34);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+scene.add(new THREE.AmbientLight(0x8fb2dd, 1.7));
+scene.add(new THREE.HemisphereLight(0xb7ddff, 0x26354a, 1.5));
+
+const sunLight = new THREE.PointLight(0xffbe66, 90, 42, 2);
+sunLight.position.set(0, 2, 0);
+scene.add(sunLight);
+
+const dirLight = new THREE.DirectionalLight(0xfff0c8, 2.5);
+dirLight.position.set(-8, 16, 10);
+scene.add(dirLight);
+
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(36, 36),
+  new THREE.MeshStandardMaterial({ color: 0x3a5573, roughness: 0.82, metalness: 0.18 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = 0;
+scene.add(ground);
+
+const sun = new THREE.Mesh(
+  new THREE.SphereGeometry(2.0, 64, 64),
+  new THREE.MeshStandardMaterial({
+    color: 0xffd85c,
+    emissive: 0xffaa22,
+    emissiveIntensity: 2.5,
+    roughness: 0.42,
+    metalness: 0.05
+  })
+);
+sun.position.set(0, 2, 0);
+scene.add(sun);
+
+const halo = new THREE.Mesh(
+  new THREE.SphereGeometry(2.35, 48, 48),
+  new THREE.MeshBasicMaterial({
+    color: 0xffd066,
+    transparent: true,
+    opacity: 0.16,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  })
+);
+halo.position.set(0, 2, 0);
+scene.add(halo);
+
+const planets = [
+  { orbitRadius: 5.0, speed: 1.85, rotSpeed: 1.15, size: 0.4, color: 0x4fc3f7 },
+  { orbitRadius: 8.0, speed: 1.15, rotSpeed: 0.85, size: 0.6, color: 0xff7a59 },
+  { orbitRadius: 11.0, speed: 0.72, rotSpeed: 0.62, size: 0.8, color: 0x8de36f }
+];
+
+const planetMeshes = planets.map((p) => {
+  const mesh = new THREE.Mesh(
+    new THREE.SphereGeometry(p.size, 32, 32),
+    new THREE.MeshStandardMaterial({
+      color: p.color,
+      emissive: p.color,
+      emissiveIntensity: 0.14,
+      roughness: 0.62,
+      metalness: 0.25
+    })
+  );
+  mesh.position.set(p.orbitRadius, 2, 0);
+  scene.add(mesh);
+  return mesh;
+});
+
+planets.forEach((p) => {
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(p.orbitRadius, 0.025, 8, 160),
+    new THREE.MeshBasicMaterial({ color: 0x9cc9ee, transparent: true, opacity: 0.56 })
+  );
+  ring.rotation.x = Math.PI / 2;
+  ring.position.y = 2;
+  scene.add(ring);
+});
+
+const dustCount = 220;
+const dust = new THREE.InstancedMesh(
+  new THREE.SphereGeometry(0.045, 7, 7),
+  new THREE.MeshStandardMaterial({
+    color: 0xc1e9ff,
+    emissive: 0x4488cc,
+    emissiveIntensity: 0.7,
+    roughness: 0.35,
+    metalness: 0.1
+  }),
+  dustCount
+);
+const dummy = new THREE.Object3D();
+for (let i = 0; i < dustCount; i++) {
+  const angle = Math.random() * Math.PI * 2;
+  const radius = 1.8 + Math.random() * 16.2;
+  dummy.position.set(Math.cos(angle) * radius, 0.25 + Math.random() * 15.2, Math.sin(angle) * radius);
+  dummy.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+  dummy.scale.setScalar(0.3 + Math.random() * 1.8);
+  dummy.updateMatrix();
+  dust.setMatrixAt(i, dummy.matrix);
+}
+dust.instanceMatrix.needsUpdate = true;
+scene.add(dust);
+
+const clock = new THREE.Clock();
+let elapsed = 0;
+
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  elapsed += dt;
+
+  sun.rotation.y += dt * 0.2;
+  halo.rotation.y -= dt * 0.06;
+  const pulse = 1 + Math.sin(elapsed * 2.1) * 0.015;
+  halo.scale.setScalar(pulse);
+
+  for (let i = 0; i < planets.length; i++) {
+    const p = planets[i];
+    const mesh = planetMeshes[i];
+    const angle = elapsed * p.speed + i * 2.1;
+    mesh.position.set(Math.cos(angle) * p.orbitRadius, 2, Math.sin(angle) * p.orbitRadius);
+    mesh.rotation.y += dt * p.rotSpeed;
+    mesh.rotation.x += dt * p.rotSpeed * 0.35;
+  }
+
+  renderer.render(scene, camera);
+  composer.render();
+}
+
+animate();
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>

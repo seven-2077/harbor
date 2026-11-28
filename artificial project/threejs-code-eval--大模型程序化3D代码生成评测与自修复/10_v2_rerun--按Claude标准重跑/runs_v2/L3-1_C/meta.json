@@ -1,0 +1,48 @@
+{
+  "run_id": "L3-1_C",
+  "task_id": "L3-1",
+  "level": "L3",
+  "group": "C",
+  "title": "黄昏街景（多光源）",
+  "min_mesh": 9,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "blueprint_chars": 0,
+  "rounds": [
+    {
+      "round": 0,
+      "score": 88.89,
+      "n_pass": 10,
+      "fails": [
+        "C7_mesh_count"
+      ]
+    },
+    {
+      "round": 1,
+      "score": 100.0,
+      "n_pass": 11,
+      "fails": []
+    }
+  ],
+  "trace": [
+    {
+      "stage": "A_direct",
+      "prompt_tokens": 1066,
+      "completion_tokens": 16520,
+      "total_tokens": 17586,
+      "seconds": 166.9,
+      "chars": 6086,
+      "truncated": false
+    },
+    {
+      "stage": "C_r1_repair",
+      "prompt_tokens": 3509,
+      "completion_tokens": 13175,
+      "total_tokens": 16684,
+      "seconds": 131.3,
+      "chars": 7534,
+      "truncated": false
+    }
+  ],
+  "tokens_total": 34270
+}

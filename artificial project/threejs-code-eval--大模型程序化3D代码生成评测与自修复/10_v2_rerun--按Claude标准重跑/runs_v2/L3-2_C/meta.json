@@ -1,0 +1,48 @@
+{
+  "run_id": "L3-2_C",
+  "task_id": "L3-2",
+  "level": "L3",
+  "group": "C",
+  "title": "呼吸灯光秀",
+  "min_mesh": 12,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "blueprint_chars": 0,
+  "rounds": [
+    {
+      "round": 0,
+      "score": 88.89,
+      "n_pass": 10,
+      "fails": [
+        "C7_mesh_count"
+      ]
+    },
+    {
+      "round": 1,
+      "score": 100.0,
+      "n_pass": 11,
+      "fails": []
+    }
+  ],
+  "trace": [
+    {
+      "stage": "A_direct",
+      "prompt_tokens": 1044,
+      "completion_tokens": 26213,
+      "total_tokens": 27257,
+      "seconds": 271.6,
+      "chars": 6710,
+      "truncated": false
+    },
+    {
+      "stage": "C_r1_repair",
+      "prompt_tokens": 3431,
+      "completion_tokens": 8714,
+      "total_tokens": 12145,
+      "seconds": 94.5,
+      "chars": 8173,
+      "truncated": false
+    }
+  ],
+  "tokens_total": 39402
+}

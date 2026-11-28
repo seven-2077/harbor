@@ -1,0 +1,24 @@
+{
+  "run_id": "L2-3_A",
+  "task_id": "L2-3",
+  "level": "L2",
+  "group": "A",
+  "title": "室内房间一角",
+  "min_mesh": 12,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "blueprint_chars": 0,
+  "rounds": [],
+  "trace": [
+    {
+      "stage": "A_direct",
+      "prompt_tokens": 1076,
+      "completion_tokens": 29299,
+      "total_tokens": 30375,
+      "seconds": 309.5,
+      "chars": 7580,
+      "truncated": false
+    }
+  ],
+  "tokens_total": 30375
+}

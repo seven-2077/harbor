@@ -19,7 +19,7 @@ def gif_to_png(gif, png):
 
 def board_fable():
     idx = json.load(open(os.path.join(PUB, "_index.json"), encoding="utf-8"))
-    cols, w, h = 4, 320, 220
+    cols, w, h = 5, 258, 176
     rows = (len(idx) + cols - 1) // cols
     pad, lab = 10, 26
     canvas = Image.new("RGB", (cols * (w + pad) + pad, rows * (h + lab + pad) + pad + 42), "white")

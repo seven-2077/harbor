@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>呼吸灯光秀 · Breathing Light Show</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#1a2540}
+  canvas{display:block}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+/* ---------------- 基础三件套 ---------------- */
+const scene = new THREE.Scene();
+const bgCanvas = document.createElement('canvas');
+bgCanvas.width = 16; bgCanvas.height = 256;
+const bgCtx = bgCanvas.getContext('2d');
+const bgGrad = bgCtx.createLinearGradient(0, 0, 0, 256);
+bgGrad.addColorStop(0, '#2a3a6a');
+bgGrad.addColorStop(0.55, '#3a4a7a');
+bgGrad.addColorStop(1, '#1a2540');
+bgCtx.fillStyle = bgGrad; bgCtx.fillRect(0, 0, 16, 256);
+const bgTex = new THREE.CanvasTexture(bgCanvas);
+bgTex.colorSpace = THREE.SRGBColorSpace;
+scene.background = bgTex;
+scene.fog = new THREE.FogExp2(0x2a3a6a, 0.028);
+
+const camera = new THREE.PerspectiveCamera(52, innerWidth / innerHeight, 0.1, 140);
+camera.position.set(0, 6, 10.5);
+camera.lookAt(0, 3, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.8;
+document.body.appendChild(renderer.domElement);
+
+/* ---------------- 灯光 ---------------- */
+scene.add(new THREE.AmbientLight(0x8899cc, 1.8));
+scene.add(new THREE.HemisphereLight(0x7799dd, 0x223355, 1.0));
+
+const LIGHT_COLORS = [0xff2a4d, 0x2bff88, 0x2a6bff, 0xff2af0, 0x2affe6];
+const lights = [];
+for (let i = 0; i < 5; i++) {
+  const p = new THREE.PointLight(LIGHT_COLORS[i], 90, 45, 2);
+  p.position.set(0, 3, 0);
+  scene.add(p);
+  lights.push(p);
+}
+
+/* ---------------- 地面 ---------------- */
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(30, 30),
+  new THREE.MeshStandardMaterial({ color: 0x445a88, roughness: 0.5, metalness: 0.15 })
+);
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = 0;
+scene.add(floor);
+
+/* ---------------- 整体旋转组 ---------------- */
+const group = new THREE.Group();
+scene.add(group);
+
+/* ---------------- 螺旋小球 InstancedMesh ×20 ---------------- */
+const N = 20;
+const sphereMat = new THREE.MeshStandardMaterial({
+  color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1.3,
+  roughness: 0.25, metalness: 0.05
+});
+sphereMat.onBeforeCompile = sh => {
+  sh.vertexShader = 'varying vec3 vEmi;\n' + sh.vertexShader.replace(
+    '#include <begin_vertex>',
+    '#include <begin_vertex>\n#ifdef USE_INSTANCING_COLOR\n  vEmi = instanceColor;\n#else\n  vEmi = vec3(1.0);\n#endif'
+  );
+  sh.fragmentShader = 'varying vec3 vEmi;\n' + sh.fragmentShader.replace(
+    '#include <emissivemap_fragment>',
+    '#include <emissivemap_fragment>\n  totalEmissiveRadiance *= vEmi;'
+  );
+};
+
+const spheres = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 24, 16), sphereMat, N);
+const dummy = new THREE.Object3D();
+const col = new THREE.Color();
+for (let i = 0; i < N; i++) {
+  const angle = i * 0.5;
+  const y = 0.5 + i * 0.25;
+  dummy.position.set(Math.cos(angle) * 4.0, y, Math.sin(angle) * 4.0);
+  dummy.updateMatrix();
+  spheres.setMatrixAt(i, dummy.matrix);
+  col.setHSL((i / N) * 0.95, 0.9, 0.62);
+  spheres.setColorAt(i, col);
+}
+if (spheres.instanceColor) spheres.instanceColor.needsUpdate = true;
+group.add(spheres);
+
+/* ---------------- 外圈灯柱 InstancedMesh ×24 ---------------- */
+const pillarMat = new THREE.MeshStandardMaterial({
+  color: 0x1b2a4a, emissive: 0x2f7fff, emissiveIntensity: 0.9,
+  roughness: 0.35, metalness: 0.6
+});
+const pillars = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.1, 1.7, 8), pillarMat, 24);
+for (let i = 0; i < 24; i++) {
+  const a = i / 24 * Math.PI * 2;
+  dummy.position.set(Math.cos(a) * 8.6, 0.85, Math.sin(a) * 8.6);
+  dummy.rotation.set(0, -a, 0);
+  dummy.updateMatrix();
+  pillars.setMatrixAt(i, dummy.matrix);
+}
+group.add(pillars);
+
+/* ---------------- 装饰光环 ---------------- */
+const ringMat = new THREE.MeshStandardMaterial({
+  color: 0x1d3b6b, emissive: 0x2fa8ff, emissiveIntensity: 1.7,
+  roughness: 0.3, metalness: 0.9
+});
+const ringGeo = new THREE.TorusGeometry(4.6, 0.05, 8, 96);
+for (let i = 0; i < 5; i++) {
+  const ring = new THREE.Mesh(ringGeo, ringMat);
+  ring.position.y = 1.1 + i * 1.15;
+  ring.rotation.x = Math.PI / 2 + (i - 2) * 0.16;
+  group.add(ring);
+}
+
+/* ---------------- 中心核心光球 ---------------- */
+const core = new THREE.Mesh(
+  new THREE.SphereGeometry(0.75, 32, 24),
+  new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x66ccff, emissiveIntensity: 2.4, roughness: 0.2, metalness: 0.0 })
+);
+core.position.y = 2.9;
+group.add(core);
+
+/* ---------------- 核心周围小卫星球（6 个普通 Mesh） ---------------- */
+const satMatBase = new THREE.MeshStandardMaterial({
+  color: 0xffffff, emissive: 0x88ccff, emissiveIntensity: 2.0,
+  roughness: 0.2, metalness: 0.1
+});
+const satGeo = new THREE.SphereGeometry(0.15, 16, 12);
+const satellites = [];
+for (let i = 0; i < 6; i++) {
+  const a = i / 6 * Math.PI * 2;
+  const satMat = satMatBase.clone();
+  satMat.emissive.setHSL(i / 6, 0.9, 0.6);
+  const sat = new THREE.Mesh(satGeo, satMat);
+  sat.position.set(Math.cos(a) * 0.9, 2.9 + Math.sin(a * 2) * 0.4, Math.sin(a) * 0.9);
+  group.add(sat);
+  satellites.push(sat);
+}
+
+/* ---------------- 地面四角小锥体（4 个普通 Mesh） ---------------- */
+const coneMat = new THREE.MeshStandardMaterial({
+  color: 0x1a2b55, emissive: 0x2f7fff, emissiveIntensity: 1.2,
+  roughness: 0.4, metalness: 0.5
+});
+const coneGeo = new THREE.ConeGeometry(0.4, 1.8, 8);
+[[5.3, 5.3], [-5.3, 5.3], [5.3, -5.3], [-5.3, -5.3]].forEach(([x, z]) => {
+  const cone = new THREE.Mesh(coneGeo, coneMat);
+  cone.position.set(x, 0.9, z);
+  group.add(cone);
+});
+
+/* ---------------- 地面发光环 ---------------- */
+const glowMat = new THREE.MeshStandardMaterial({
+  color: 0x0a1428, emissive: 0x2f7fff, emissiveIntensity: 1.3,
+  roughness: 0.5, metalness: 0.2
+});
+[3.0, 3.7, 4.4].forEach((r, i) => {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.02, 64), glowMat);
+  m.position.y = 0.02 + i * 0.006;
+  group.add(m);
+});
+
+/* ---------------- 后期：泛光 ---------------- */
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.8, 0.55, 0.35);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+const USE_POST = true;
+
+/* ---------------- 动画循环 ---------------- */
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  group.rotation.y = t * 0.12;
+  sphereMat.emissiveIntensity = 1.05 + 0.75 * Math.sin(t * 1.7);
+  core.material.emissiveIntensity = 1.8 + 1.1 * Math.sin(t * 1.3 + 1.0);
+  core.scale.setScalar(1 + 0.08 * Math.sin(t * 1.3));
+
+  satellites.forEach((sat, i) => {
+    sat.material.emissiveIntensity = 1.5 + 0.7 * Math.sin(t * 2.0 + i);
+    sat.rotation.y = t * 0.8 + i;
+  });
+
+  lights.forEach((p, i) => {
+    const off = i * Math.PI * 2 / 5;
+    p.position.set(
+      Math.cos(t * 0.75 + off) * 6.5,
+      2.4 + Math.sin(t * 1.05 + off) * 1.8,
+      Math.sin(t * 0.75 + off) * 6.5
+    );
+    p.intensity = 62 + 46 * Math.sin(t * 1.6 + off);
+  });
+
+  if (USE_POST) composer.render();
+  else renderer.render(scene, camera);
+}
+animate();
+
+/* ---------------- 自适应 ---------------- */
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+  bloom.resolution.set(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>

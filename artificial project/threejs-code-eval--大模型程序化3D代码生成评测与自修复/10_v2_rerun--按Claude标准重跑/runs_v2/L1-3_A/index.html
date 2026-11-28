@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abstract Constructivist Sculpture</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#cfcabe}
+canvas{display:block}
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xcfcabe);
+scene.fog = new THREE.FogExp2(0xd2ccbd, 0.024);
+
+const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(5.0, 4.4, 6.8);
+camera.lookAt(0, 3.6, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.18;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.55, 0.5, 0.35);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+const amb = new THREE.AmbientLight(0xffffff, 0.78);
+scene.add(amb);
+
+const dir = new THREE.DirectionalLight(0xffecd2, 2.35);
+dir.position.set(6, 12, 8);
+dir.castShadow = true;
+dir.shadow.mapSize.set(1024, 1024);
+dir.shadow.camera.left = -9;
+dir.shadow.camera.right = 9;
+dir.shadow.camera.top = 9;
+dir.shadow.camera.bottom = -9;
+dir.shadow.camera.near = 0.5;
+dir.shadow.camera.far = 35;
+scene.add(dir);
+
+const fill = new THREE.DirectionalLight(0xa9c1db, 0.62);
+fill.position.set(-8, 6, -6);
+scene.add(fill);
+
+const matRed = new THREE.MeshStandardMaterial({ color: 0xb62f24, metalness: 0.65, roughness: 0.38 });
+const matBlack = new THREE.MeshStandardMaterial({ color: 0x131313, metalness: 0.82, roughness: 0.30 });
+const matWhite = new THREE.MeshStandardMaterial({ color: 0xf0eadb, metalness: 0.34, roughness: 0.45 });
+const matBeige = new THREE.MeshStandardMaterial({ color: 0xcab488, metalness: 0.55, roughness: 0.52 });
+
+function addBox(sx, sy, sz, x, y, z, rx = 0, ry = 0, rz = 0, mat = matWhite) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat);
+  m.position.set(x, y, z);
+  m.rotation.set(rx, ry, rz);
+  m.castShadow = m.receiveShadow = true;
+  scene.add(m);
+  return m;
+}
+
+function addCyl(rt, rb, h, seg, x, y, z, rx = 0, ry = 0, rz = 0, mat = matRed) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat);
+  m.position.set(x, y, z);
+  m.rotation.set(rx, ry, rz);
+  m.castShadow = m.receiveShadow = true;
+  scene.add(m);
+  return m;
+}
+
+// 6×6 thin pedestal: bottom y=0, top y=0.3
+const pedestal = new THREE.Mesh(new THREE.BoxGeometry(6, 0.3, 6), matBeige);
+pedestal.position.set(0, 0.15, 0);
+pedestal.castShadow = pedestal.receiveShadow = true;
+scene.add(pedestal);
+
+// ground plane
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(20, 20),
+  new THREE.MeshStandardMaterial({ color: 0x7e7a6d, metalness: 0.2, roughness: 0.85 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -0.01;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// asymmetric constructivist sculpture, lowest points at y=0.3
+addBox(3.4, 0.8, 2.4, 0.6, 0.7, -0.2, 0, 0.35, 0, matRed);
+addBox(4.5, 9.0, 0.5, -1.2, 4.8, -2.6, 0, 0.15, 0, matRed);
+addBox(0.5, 6.5, 1.8, 2.2, 3.55, -1.9, 0, 0, -0.08, matBlack);
+addBox(1.2, 3.2, 1.2, 3.0, 1.9, -0.6, 0, -0.4, 0, matBeige);
+addCyl(0.45, 0.5, 6.0, 16, 0.3, 3.3, 1.0, 0.18, 0, 0.65, matRed);
+addBox(4.8, 0.55, 1.0, 0.4, 7.2, 0.3, 0, -0.45, 0.12, matWhite);
+addBox(5.0, 0.35, 0.6, -3.8, 5.6, 0.8, 0, 0.3, -0.12, matBlack);
+addBox(4.0, 0.5, 0.8, 4.2, 2.2, -0.8, 0, 0.5, 0, matWhite);
+addBox(1.1, 2.8, 1.1, -2.4, 2.7, 0.7, 0, 0.5, -0.2, matBeige);
+addCyl(0.18, 0.18, 5.0, 12, -0.9, 5.5, 1.2, 0.4, 0, 1.32, matBlack);
+addBox(2.5, 0.35, 0.6, -2.0, 1.4, 1.5, 0.2, 0.55, 0, matWhite);
+
+// 16 instanced columns, bottom at y=0.3
+const instGeo = new THREE.CylinderGeometry(0.09, 0.13, 1, 8);
+const instMat = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.5, roughness: 0.42 });
+const inst = new THREE.InstancedMesh(instGeo, instMat, 16);
+const dummy = new THREE.Object3D();
+const palette = [matRed.color, matBlack.color, matWhite.color, matBeige.color];
+for (let i = 0; i < 16; i++) {
+  const front = i < 8;
+  const x = -2.8 + (i % 8) * 0.8;
+  const z = front ? 2.8 : -2.8;
+  const h = front ? (2.2 + (i % 3) * 0.25) : (3.6 + (i % 3) * 0.5);
+  dummy.position.set(x, 0.3 + h / 2, z);
+  dummy.rotation.set(0, 0, front ? 0.025 : -0.025);
+  dummy.scale.set(1, h, 1);
+  dummy.updateMatrix();
+  inst.setMatrixAt(i, dummy.matrix);
+  inst.setColorAt(i, palette[(i + (front ? 0 : 1)) % 4]);
+}
+inst.instanceMatrix.needsUpdate = true;
+if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
+inst.castShadow = inst.receiveShadow = true;
+scene.add(inst);
+
+// gradient sky sphere environment
+const sky = new THREE.Mesh(
+  new THREE.SphereGeometry(18, 32, 16),
+  new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    uniforms: {
+      top: { value: new THREE.Color(0x93aec9) },
+      bottom: { value: new THREE.Color(0xf2e6d3) }
+    },
+    vertexShader: `varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `varying vec3 vP; uniform vec3 top; uniform vec3 bottom; void main(){ float h = normalize(vP).y * 0.5 + 0.5; gl_FragColor = vec4(mix(bottom, top, clamp(h, 0.0, 1.0)), 1.0); }`
+  })
+);
+scene.add(sky);
+
+let t = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  t += 0.005;
+  dir.position.x = 6 + Math.sin(t) * 1.5;
+  dir.position.z = 8 + Math.cos(t * 0.8) * 1.2;
+  renderer.render(scene, camera);
+  composer.render();
+}
+animate();
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+  bloom.resolution.set(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>

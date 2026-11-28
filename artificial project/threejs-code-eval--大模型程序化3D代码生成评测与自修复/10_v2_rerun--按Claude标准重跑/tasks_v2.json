@@ -1,0 +1,71 @@
+{
+  "version": "2.0",
+  "note": "v1 的 9 个任务 + Claude 作品标准的 5 条硬约束（取景/环境/实例化/泛光/亮度）",
+  "based_on": "03_code--实验脚本与数据/tasks.json",
+  "shared_constraints": "硬性约束（必须全部满足）：\n1) 只输出一个完整的 index.html 文件；Three.js 用 importmap 加载：<script type=\"importmap\">{\"imports\":{\"three\":\"https://unpkg.com/three@0.160.0/build/three.module.js\",\"three/addons/\":\"https://unpkg.com/three@0.160.0/examples/jsm/\"}}</script>，业务代码写在 <script type=\"module\"> 里，并用 import * as THREE from 'three';\n2) 只能使用现代几何类：BoxGeometry / SphereGeometry / CylinderGeometry / ConeGeometry / TorusGeometry / PlaneGeometry 等，严禁使用已废弃的 THREE.Geometry、THREE.Face3、material.vertexColors 旧写法；\n3) 严禁使用已废弃的渲染属性：不要写 renderer.outputEncoding、sRGBEncoding、renderer.physicallyCorrectLights；颜色空间一律用 renderer.toneMapping = THREE.ACESFilmicToneMapping（可选）与 THREE.SRGBColorSpace（如需设置 texture.colorSpace）；\n4) 必须包含 new THREE.WebGLRenderer(...)（开启 antialias）、new THREE.PerspectiveCamera(...)、至少一个光源、以及 requestAnimationFrame 渲染循环（循环内调用 renderer.render(scene, camera)）；\n5) 相机初始位置距原点 3~25 单位，且 camera.lookAt(...) 指向原点附近（坐标绝对值 ≤ 5）；\n6) 场景所有物体坐标绝对值 ≤ 20，且地面（或最低物体）位于 y≈0；\n7) 不加载任何外部模型或贴图文件（禁止 .glb/.gltf/.obj/.hdr/图片 URL），只用程序化几何与材质；\n8) 代码需自适应窗口 resize；结束时不要输出任何解释文字，只输出 HTML 代码块。\n\n【画面标准（本轮新增，参照 Claude Fable 5.2 / Opus 5.5 作品，必须全部满足）】\n9) 取景：相机必须让**主体包围盒占画面 50% 以上**（主体不能被缩成画面中的一个小点；宁可靠近拍，也不要空旷留白）。\n10) 环境层次：必须有一层**雾**（THREE.Fog 或 FogExp2）或**天空**（渐变天空球 / 天空色 + 地平线），\n    禁止出现大面积纯黑或纯色空背景（背景不能被用作\"底色\"来糊弄亮度）。\n11) 密度：同一几何体重复放置 ≥8 个时，**必须使用 THREE.InstancedMesh**（批量实例化），\n    并把实例数量写进场景（例如成排的柱子、成片的树、成群的粒子）。\n12) 后期：必须引入 `EffectComposer + UnrealBloomPass + OutputPass`（importmap 增加 `\"three/addons/\"` 映射），\n    用一层轻泛光提亮暗部（bloom strength 0.35~0.9、radius 0.3~0.7、threshold 0.2~0.6）。\n13) 亮度与内容：截一张 900×620 的图，**非背景像素占比应 ≥ 0.70、平均亮度 ≥ 60**；\n    达标手段必须是\"真的把场景铺满 + 合理的环境光/泛光\"，不允许把背景刷成白色来凑亮度。\n\n【输出纪律】只输出一个完整的 index.html（含 importmap 与 <script type=\"module\">），不要解释文字。\n",
+  "tasks": [
+    {
+      "id": "L1-1",
+      "level": "L1",
+      "min_mesh": 6,
+      "title": "几何体博物馆",
+      "prompt": "生成一个 Three.js 单文件 HTML 场景「几何体博物馆」：一个 24×24 的深灰地面平台（PlaneGeometry 或薄 BoxGeometry，y=0），平台上方沿一条直线等距排列 5 个不同基本几何体，分别使用 BoxGeometry、SphereGeometry、CylinderGeometry、ConeGeometry、TorusGeometry，每个几何体半径/边长 1.0~1.5，底部都落在地面 y=0 上（使用循环遍历数组来摆放，不要手写 5 段重复代码），每个物体使用不同的 MeshStandardMaterial 颜色，并让第 1 个方块随时间绕 y 轴缓慢旋转。"
+    },
+    {
+      "id": "L1-2",
+      "level": "L1",
+      "min_mesh": 5,
+      "title": "太阳系简化模型",
+      "prompt": "生成一个 Three.js 单文件 HTML 场景「太阳系简化模型」：中心是半径 2.0 的黄色自发光太阳球（SphereGeometry + MeshStandardMaterial 带 emissive），周围用一组半径分别为 5.0 / 8.0 / 11.0 的圆形轨道放置 3 颗行星（半径 0.4 / 0.6 / 0.8，颜色各异），每颗行星都要绕自己的轨道中心公转（用 Math.cos/Math.sin 极坐标更新 position）且同时自转；建议用一个数组统一管理行星参数（orbitRadius, speed, size, color）。另加一条细的 TorusGeometry 或 Line 表示轨道（可选）。相机放在 (0, 10, 25) 附近看向原点。"
+    },
+    {
+      "id": "L1-3",
+      "level": "L1",
+      "min_mesh": 6,
+      "title": "抽象构成主义雕塑",
+      "prompt": "生成一个 Three.js 单文件 HTML 场景「抽象构成主义雕塑」：用 6 个以上 BoxGeometry 与 CylinderGeometry（总数 ≥6 个 Mesh）以不同的 position 和 rotation（rotation 使用弧度，至少 3 个物体带非零旋转）堆叠成一个不对称、有张力的构成，使用 MeshStandardMaterial（metalness 0.3~0.9, roughness 0.2~0.6，颜色取 3~4 种构成主义配色如红/黑/白/米黄），底部加一个 6×6 的薄台座（y=0），整组物体最低点落在台座顶面。加 DirectionalLight + AmbientLight。"
+    },
+    {
+      "id": "L2-1",
+      "level": "L2",
+      "min_mesh": 7,
+      "title": "现代椅（真实比例）",
+      "prompt": "生成一个 Three.js 单文件 HTML 场景「一把现代椅」，单位按米计、真实比例：座面高约 0.45，整体高约 0.9，宽约 0.45，深约 0.45。结构必须包含：座面（薄 BoxGeometry）、靠背（薄 BoxGeometry，带 5~10 度后仰 rotation.x）、4 条腿（CylinderGeometry 或 BoxGeometry，底面 y=0 接地）、2 个扶手（BoxGeometry）。材质用 MeshStandardMaterial，木头与布面两种色调。地面用 PlaneGeometry 位于 y=0，另加一盏 DirectionalLight 与一盏 AmbientLight，相机放在约 (1.6, 1.2, 1.8) 看向 (0, 0.45, 0)。建议用参数变量（如 seatH = 0.45）定义尺寸。"
+    },
+    {
+      "id": "L2-2",
+      "level": "L2",
+      "min_mesh": 8,
+      "title": "小房子（双坡屋顶 + 门窗）",
+      "prompt": "生成一个 Three.js 单文件 HTML 场景「一栋小房子」：地面草地（PlaneGeometry 40×40，绿色，y=0），墙体为一个 6×4×5 的长方体（BoxGeometry，底面 y=0，中心 y=2），双坡屋顶用两个倾斜的 BoxGeometry（rotation.z 约 ±30 度）在人字形处相接，门是一个贴在正面墙上的薄 BoxGeometry（尺寸 1×2），正面墙上还有 2 扇窗户（薄 BoxGeometry 或 BoxGeometry 略微凸出墙面，各 1×1），屋顶与墙体颜色不同。加 HemisphereLight + DirectionalLight，相机位于 (8, 6, 8) 看向 (0, 2, 0)。注意门窗不要陷入墙体内部（位置要有微小偏移）。"
+    },
+    {
+      "id": "L2-3",
+      "level": "L2",
+      "min_mesh": 12,
+      "title": "室内房间一角",
+      "prompt": "生成一个 Three.js 单文件 HTML 场景「室内房间一角」：木地板 PlaneGeometry（8×8，y=0）+ 两面墙（BoxGeometry，高 2.8，分别贴 x=-4 与 z=-4 平面，厚度 0.1），一张桌子（1.4×0.75×0.7：桌面薄 BoxGeometry + 4 条桌腿，桌腿底面 y=0），两把椅子（各含座面+靠背+4 腿），一张地毯（薄 BoxGeometry 2.5×0.02×2.5 位于 y=0.01），一盏吊灯（ConeGeometry 灯罩从天花板高度 y=2.6 垂下 + 一个 PointLight 位于灯罩下方）。椅子不得与桌子穿模（可用 AABB 粗略检查：椅子中心与桌子中心至少相距 1.0）。加 AmbientLight + PointLight，相机位于 (3.5, 2.2, 3.5) 看向 (0, 1.2, 0)。"
+    },
+    {
+      "id": "L3-1",
+      "level": "L3",
+      "min_mesh": 9,
+      "title": "黄昏街景（多光源）",
+      "prompt": "生成一个 Three.js 单文件 HTML 场景「黄昏街景」：地面为低粗糙度（roughness 0.15, metalness 0.6）的深色 PlaneGeometry 40×40（y=0）；沿 x 轴两侧摆出至少 5 个 BoxGeometry 建筑体块（高度 2~8 不等，颜色偏暗蓝灰），3 盏路灯（每盏 = CylinderGeometry 灯杆 + SphereGeometry 灯头，灯头处各放一盏暖色 PointLight，intensity 2~5，带 distance 15）；另有一盏冷蓝 DirectionalLight 从高处斜射模拟夕阳/暮光；让其中 2 个建筑体块随时间缓慢绕 y 轴旋转（或整体建筑群轻微上下浮动），并让 3 盏路灯的 PointLight 强度用正弦波轻微呼吸（0.8~1.2 倍）。相机放在 (12, 6, 16) 看向 (0, 2, 0)。"
+    },
+    {
+      "id": "L3-2",
+      "level": "L3",
+      "min_mesh": 12,
+      "title": "呼吸灯光秀",
+      "prompt": "生成一个 Three.js 单文件 HTML 场景「呼吸灯光秀」：用循环生成 20 个小球（SphereGeometry 半径 0.3），沿一条螺旋线排布（y = 0.5 + i*0.25，角度 = i*0.5 弧度，半径 4.0）；每个小球使用 MeshStandardMaterial 且带 emissive（颜色按 HSL 渐变）；场景内布置 5 盏彩色 PointLight（颜色红/绿/蓝/品红/青），每盏 PointLight 的位置随时间沿圆周循环移动（用 Math.cos/Math.sin(t + offset)），同时 intensity 用 Math.sin 做呼吸变化；另加一个 AmbientLight 弱光与一个慢速旋转的整体 group。加地面 PlaneGeometry（y=0，30×30，深色）。相机位于 (0, 8, 14) 看向 (0, 3, 0)。"
+    },
+    {
+      "id": "L3-3",
+      "level": "L3",
+      "min_mesh": 8,
+      "title": "昼夜循环小岛",
+      "prompt": "生成一个 Three.js 单文件 HTML 场景「昼夜循环小岛」：一个圆形小岛（CylinderGeometry 半径 5、高 0.4，顶面 y=0.4），水面 PlaneGeometry 60×60（y=0，半透明蓝色）；岛上种 4 棵树（每棵 = CylinderGeometry 树干 + ConeGeometry 树冠）；一盏 DirectionalLight 作为太阳，随动画沿一段圆弧移动（x、z 用 Math.cos/Math.sin，y 用 sin 保证在地平线上下），其 intensity 随风循环在 0.05~1.5 之间变化；同时用 THREE.Color.lerp 在黄昏橙与深夜蓝之间插值 scene.background 与雾的颜色（scene.fog = new THREE.Fog(...)）；另加一盏 AmbientLight 并在夜间提高其强度。相机位于 (14, 9, 14) 看向 (0, 1, 0)。"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "run_id": "L1-2_B",
+  "task_id": "L1-2",
+  "level": "L1",
+  "group": "B",
+  "title": "太阳系简化模型",
+  "min_mesh": 5,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "blueprint_chars": 0,
+  "rounds": [],
+  "trace": [
+    {
+      "stage": "B_blueprint",
+      "prompt_tokens": 1118,
+      "completion_tokens": 8000,
+      "total_tokens": 9118,
+      "seconds": 95.6,
+      "chars": 0,
+      "truncated": false
+    },
+    {
+      "stage": "B_code",
+      "prompt_tokens": 1031,
+      "completion_tokens": 16771,
+      "total_tokens": 17802,
+      "seconds": 185.4,
+      "chars": 6638,
+      "truncated": false
+    }
+  ],
+  "tokens_total": 26920
+}

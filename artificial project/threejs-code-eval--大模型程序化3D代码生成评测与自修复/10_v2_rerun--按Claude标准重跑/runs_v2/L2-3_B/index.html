@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>室内房间一角</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#56616f}
+  canvas{display:block}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x56616f);
+scene.fog = new THREE.Fog(0x56616f, 8, 22);
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(3.5, 2.2, 3.5);
+camera.lookAt(0, 1.2, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.25;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.6, 0.5, 0.35);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+const M = {
+  floor: new THREE.MeshStandardMaterial({ color: 0x9b6a3e, roughness: 0.8, metalness: 0.02 }),
+  wall: new THREE.MeshStandardMaterial({ color: 0xe2d6c1, roughness: 0.95 }),
+  ceil: new THREE.MeshStandardMaterial({ color: 0xf3eadb, roughness: 1 }),
+  rug: new THREE.MeshStandardMaterial({ color: 0xa84f46, roughness: 0.9 }),
+  wood: new THREE.MeshStandardMaterial({ color: 0x754829, roughness: 0.62 }),
+  chair: new THREE.MeshStandardMaterial({ color: 0x5b3925, roughness: 0.72 }),
+  dark: new THREE.MeshStandardMaterial({ color: 0x201d1a, roughness: 0.55 }),
+  shade: new THREE.MeshStandardMaterial({ color: 0xe3b76d, roughness: 0.45, metalness: 0.15, side: THREE.DoubleSide, emissive: 0x5c2a00, emissiveIntensity: 0.6 }),
+  bulb: new THREE.MeshStandardMaterial({ color: 0xffe0a0, emissive: 0xffb347, emissiveIntensity: 4 }),
+  book: new THREE.MeshStandardMaterial({ color: 0x3f6d68, roughness: 0.65 })
+};
+
+function box(w, h, d, mat, x, y, z) {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  mesh.position.set(x, y, z);
+  scene.add(mesh);
+  return mesh;
+}
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), M.floor);
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = 0;
+scene.add(floor);
+
+box(0.1, 2.8, 8, M.wall, -4, 1.4, 0);
+box(8, 2.8, 0.1, M.wall, 0, 1.4, -4);
+
+const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), M.ceil);
+ceiling.rotation.x = Math.PI / 2;
+ceiling.position.y = 2.8;
+scene.add(ceiling);
+
+box(2.5, 0.02, 2.5, M.rug, -1, 0.01, -1);
+
+const tx = -1, tz = -1;
+box(1.4, 0.08, 0.7, M.wood, tx, 0.71, tz);
+
+const legGeo = new THREE.BoxGeometry(1, 1, 1);
+const legs = new THREE.InstancedMesh(legGeo, M.dark, 12);
+const dummy = new THREE.Object3D();
+let legIndex = 0;
+
+function leg(x, y, z, sx, sy, sz) {
+  dummy.position.set(x, y, z);
+  dummy.rotation.set(0, 0, 0);
+  dummy.scale.set(sx, sy, sz);
+  dummy.updateMatrix();
+  legs.setMatrixAt(legIndex++, dummy.matrix);
+}
+
+for (const a of [-0.58, 0.58]) for (const b of [-0.25, 0.25]) leg(tx + a, 0.335, tz + b, 0.09, 0.67, 0.09);
+
+const c1x = 0.25, c1z = -1;
+box(0.45, 0.06, 0.45, M.chair, c1x, 0.45, c1z);
+box(0.06, 0.55, 0.45, M.chair, c1x + 0.255, 0.75, c1z);
+for (const a of [-0.18, 0.18]) for (const b of [-0.18, 0.18]) leg(c1x + a, 0.21, c1z + b, 0.055, 0.42, 0.055);
+
+const c2x = -1, c2z = 0.25;
+box(0.45, 0.06, 0.45, M.chair, c2x, 0.45, c2z);
+box(0.45, 0.55, 0.06, M.chair, c2x, 0.75, c2z + 0.255);
+for (const a of [-0.18, 0.18]) for (const b of [-0.18, 0.18]) leg(c2x + a, 0.21, c2z + b, 0.055, 0.42, 0.055);
+
+legs.instanceMatrix.needsUpdate = true;
+scene.add(legs);
+
+const bookGeo = new THREE.BoxGeometry(1, 1, 1);
+const books = new THREE.InstancedMesh(bookGeo, M.book, 8);
+for (let i = 0; i < 8; i++) {
+  dummy.position.set(-1.55 + i * 0.14, 0.78, -1.0);
+  dummy.rotation.set(0, (i % 2) * 0.06, 0);
+  dummy.scale.set(0.12, 0.06, 0.24);
+  dummy.updateMatrix();
+  books.setMatrixAt(i, dummy.matrix);
+}
+books.instanceMatrix.needsUpdate = true;
+scene.add(books);
+
+box(0.04, 0.9, 0.65, M.wood, -3.93, 1.8, -1.25);
+box(0.015, 0.7, 0.45, M.rug, -3.9, 1.8, -1.25);
+box(0.65, 0.9, 0.04, M.wood, -1.25, 1.8, -3.93);
+box(0.45, 0.7, 0.015, M.rug, -1.25, 1.8, -3.9);
+
+const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.2, 8), M.dark);
+cord.position.set(-1, 2.7, -1);
+scene.add(cord);
+
+const shade = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.5, 16, 1, true), M.shade);
+shade.position.set(-1, 2.35, -1);
+scene.add(shade);
+
+const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 16), M.bulb);
+bulb.position.set(-1, 2.0, -1);
+scene.add(bulb);
+
+const lamp = new THREE.PointLight(0xffc36f, 45, 14, 2);
+lamp.position.set(-1, 1.95, -1);
+scene.add(lamp);
+
+scene.add(new THREE.AmbientLight(0xfff0d5, 1.8));
+
+const fill = new THREE.PointLight(0xbdd7ff, 30, 18, 2);
+fill.position.set(2.4, 2.5, 2.4);
+scene.add(fill);
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+});
+
+function animate() {
+  requestAnimationFrame(animate);
+  renderer.render(scene, camera);
+  composer.render();
+}
+animate();
+</script>
+</body>
+</html>

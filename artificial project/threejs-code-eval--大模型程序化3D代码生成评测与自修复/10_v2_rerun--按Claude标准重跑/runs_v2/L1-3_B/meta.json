@@ -1,0 +1,33 @@
+{
+  "run_id": "L1-3_B",
+  "task_id": "L1-3",
+  "level": "L1",
+  "group": "B",
+  "title": "抽象构成主义雕塑",
+  "min_mesh": 6,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "blueprint_chars": 1827,
+  "rounds": [],
+  "trace": [
+    {
+      "stage": "B_blueprint",
+      "prompt_tokens": 1102,
+      "completion_tokens": 8000,
+      "total_tokens": 9102,
+      "seconds": 83.8,
+      "chars": 1827,
+      "truncated": false
+    },
+    {
+      "stage": "B_code",
+      "prompt_tokens": 1995,
+      "completion_tokens": 22640,
+      "total_tokens": 24635,
+      "seconds": 231.7,
+      "chars": 7733,
+      "truncated": false
+    }
+  ],
+  "tokens_total": 33737
+}

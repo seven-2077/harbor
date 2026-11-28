@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>一把现代椅</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#dde7ef}canvas{display:block}</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+/* ---------- 尺寸参数（米） ---------- */
+const seatH = 0.45, W = 0.46, D = 0.44, backH = 0.44, tilt = THREE.MathUtils.degToRad(7);
+
+/* ---------- 渲染器 ---------- */
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+/* ---------- 场景 / 雾 / 相机 ---------- */
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0xdfe9f2, 12, 55);
+
+const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(1.85, 1.25, 2.05);
+camera.lookAt(0, 0.45, 0);
+
+/* ---------- 渐变天空球 ---------- */
+const sky = new THREE.Mesh(
+  new THREE.SphereGeometry(42, 32, 20),
+  new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false,
+    uniforms: {
+      top: { value: new THREE.Color(0x6f9fc8) },
+      bot: { value: new THREE.Color(0xf2e7d6) },
+      sunDir: { value: new THREE.Vector3(-0.62, -0.02, -0.70).normalize() }
+    },
+    vertexShader: `varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+    fragmentShader: `uniform vec3 top; uniform vec3 bot; uniform vec3 sunDir; varying vec3 vP;
+      void main(){
+        vec3 d = normalize(vP);
+        float t = smoothstep(-0.25, 0.8, d.y);
+        vec3 c = mix(bot, top, t);
+        float s = pow(max(dot(d, sunDir), 0.0), 24.0);
+        c += vec3(1.0, 0.82, 0.58) * s * 0.9;
+        gl_FragColor = vec4(c, 1.0);
+      }`
+  })
+);
+sky.renderOrder = -1;
+sky.frustumCulled = false;
+scene.add(sky);
+
+/* ---------- 灯光 ---------- */
+scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+scene.add(new THREE.HemisphereLight(0xdceaf6, 0x8c7f6d, 0.65));
+
+const sun = new THREE.DirectionalLight(0xfff1dc, 2.4);
+sun.position.set(3.5, 5.5, 3);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -4; sun.shadow.camera.right = 4;
+sun.shadow.camera.top = 4; sun.shadow.camera.bottom = -4;
+sun.shadow.camera.near = 0.5; sun.shadow.camera.far = 22;
+sun.shadow.bias = -0.0004;
+scene.add(sun);
+
+const rim = new THREE.DirectionalLight(0xa8c8e8, 0.9);
+rim.position.set(-4, 3, -4);
+scene.add(rim);
+
+/* ---------- 地面与地毯 ---------- */
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(40, 40),
+  new THREE.MeshStandardMaterial({ color: 0xd9d3c7, roughness: 0.92, metalness: 0.02 })
+);
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const rug = new THREE.Mesh(
+  new THREE.CircleGeometry(0.9, 48),
+  new THREE.MeshStandardMaterial({ color: 0xbfb6a6, roughness: 1.0 })
+);
+rug.rotation.x = -Math.PI / 2;
+rug.position.y = 0.004;
+rug.receiveShadow = true;
+scene.add(rug);
+
+/* ---------- 材质：木头 / 布面 ---------- */
+const wood = new THREE.MeshStandardMaterial({ color: 0x8a5c39, roughness: 0.62, metalness: 0.04 });
+const fabric = new THREE.MeshStandardMaterial({ color: 0x5e8690, roughness: 0.88, metalness: 0.0 });
+
+/* ---------- 椅子 ---------- */
+const chair = new THREE.Group();
+
+// 座面（薄板）
+const seat = new THREE.Mesh(new THREE.BoxGeometry(W, 0.06, D), fabric);
+seat.position.y = seatH - 0.03;
+seat.castShadow = seat.receiveShadow = true;
+chair.add(seat);
+
+// 座框
+const frame = new THREE.Mesh(new THREE.BoxGeometry(W - 0.04, 0.035, D - 0.04), wood);
+frame.position.y = seatH - 0.078;
+frame.castShadow = true;
+chair.add(frame);
+
+// 4 条腿（底面 y = 0）
+const legGeo = new THREE.CylinderGeometry(0.024, 0.032, seatH - 0.06, 16);
+const lx = W / 2 - 0.05, lz = D / 2 - 0.05;
+[[-lx, -lz], [lx, -lz], [-lx, lz], [lx, lz]].forEach(([x, z]) => {
+  const leg = new THREE.Mesh(legGeo, wood);
+  leg.position.set(x, (seatH - 0.06) / 2, z);
+  leg.castShadow = leg.receiveShadow = true;
+  chair.add(leg);
+});
+
+// 靠背（薄板，7° 后仰）
+const backPanel = new THREE.Mesh(new THREE.BoxGeometry(W, backH, 0.05), fabric);
+backPanel.position.set(0, seatH + backH / 2 - 0.01, -D / 2 + 0.01);
+backPanel.rotation.x = -tilt;
+backPanel.castShadow = backPanel.receiveShadow = true;
+chair.add(backPanel);
+
+// 2 个扶手 + 支柱
+[-W / 2 + 0.03, W / 2 - 0.03].forEach((x) => {
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.04, 0.34), wood);
+  arm.position.set(x, 0.635, 0.015);
+  arm.castShadow = true;
+  chair.add(arm);
+
+  const sup = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.17, 0.045), wood);
+  sup.position.set(x, 0.53, 0.12);
+  sup.castShadow = true;
+  chair.add(sup);
+});
+
+scene.add(chair);
+
+/* ---------- InstancedMesh：背景立柱（16 根） ---------- */
+const pN = 16;
+const pillarGeo = new THREE.CylinderGeometry(0.09, 0.13, 1.0, 12);
+const pillarMat = new THREE.MeshStandardMaterial({ color: 0xd8d0c2, roughness: 0.88 });
+const pillars = new THREE.InstancedMesh(pillarGeo, pillarMat, pN);
+pillars.castShadow = pillars.receiveShadow = true;
+
+const dummy = new THREE.Object3D();
+for (let i = 0; i < pN; i++) {
+  const a = -1.25 + (i / (pN - 1)) * 2.5;
+  const r = 4.5 + (i % 4) * 1.6;
+  const h = 1.1 + ((i * 0.4) % 1) * 0.5;
+
+  dummy.position.set(Math.sin(a) * r, h / 2, -Math.cos(a) * r);
+  dummy.scale.set(1, h, 1);
+  dummy.rotation.set(0, a * 0.6, 0);
+  dummy.updateMatrix();
+  pillars.setMatrixAt(i, dummy.matrix);
+}
+pillars.instanceMatrix.needsUpdate = true;
+scene.add(pillars);
+
+/* ---------- InstancedMesh：远处灯点（48 个） ---------- */
+let seed = 12345;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+const oN = 48;
+const orbGeo = new THREE.SphereGeometry(0.055, 12, 10);
+const orbMat = new THREE.MeshStandardMaterial({
+  color: 0xffe9c6,
+  emissive: 0xffc07a,
+  emissiveIntensity: 2.4,
+  roughness: 0.35
+});
+const orbs = new THREE.InstancedMesh(orbGeo, orbMat, oN);
+
+for (let i = 0; i < oN; i++) {
+  const rr = 4 + rnd() * 10;
+  const aa = (rnd() - 0.5) * 2.2;
+  const y = 0.45 + rnd() * 0.75;
+
+  dummy.position.set(Math.sin(aa) * rr, y, -Math.cos(aa) * rr);
+  dummy.scale.setScalar(0.6 + rnd() * 0.9);
+  dummy.rotation.set(0, 0, 0);
+  dummy.updateMatrix();
+  orbs.setMatrixAt(i, dummy.matrix);
+}
+orbs.instanceMatrix.needsUpdate = true;
+scene.add(orbs);
+
+/* ---------- 后期：泛光 ---------- */
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+
+const bloom = new UnrealBloomPass(
+  new THREE.Vector2(innerWidth, innerHeight),
+  0.62,   // strength
+  0.5,    // radius
+  0.32    // threshold
+);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+/* ---------- 自适应窗口 ---------- */
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+});
+
+/* ---------- 渲染循环 ---------- */
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  orbs.rotation.y = Math.sin(t * 0.15) * 0.04;
+
+  if (composer) composer.render();
+  else renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>一把现代椅 · Modern Chair</title>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #dfe7f0; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+/* ---------------- 参数（单位：米） ---------------- */
+const seatH = 0.45, seatW = 0.45, seatD = 0.45;
+const legH = 0.40, backTilt = -0.12;
+const USE_POST = true;
+
+/* ---------------- 渲染器 ---------------- */
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+/* ---------------- 场景 / 雾 / 相机 ---------------- */
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0xDFE7F0, 4.5, 14);
+
+const camera = new THREE.PerspectiveCamera(24, window.innerWidth / window.innerHeight, 0.05, 60);
+camera.position.set(1.7, 1.25, 2.45);
+camera.lookAt(0, 0.45, 0);
+
+/* ---------------- 程序化渐变天空球 ---------------- */
+function makeSkyTexture() {
+  const c = document.createElement('canvas');
+  c.width = 8; c.height = 256;
+  const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, 256);
+  g.addColorStop(0.00, '#9FC4E8');
+  g.addColorStop(0.55, '#CBDCEB');
+  g.addColorStop(1.00, '#F3E6D0');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 8, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+const skyDome = new THREE.Mesh(
+  new THREE.SphereGeometry(30, 32, 16),
+  new THREE.MeshBasicMaterial({ map: makeSkyTexture(), side: THREE.BackSide, fog: false })
+);
+scene.add(skyDome);
+
+/* ---------------- 材质 ---------------- */
+const fabricSeat = new THREE.MeshStandardMaterial({ color: 0x46566B, roughness: 0.85, metalness: 0.05 });
+const fabricBack = new THREE.MeshStandardMaterial({ color: 0x46566B, roughness: 0.90, metalness: 0.00 });
+const woodLeg    = new THREE.MeshStandardMaterial({ color: 0xB07940, roughness: 0.55, metalness: 0.00 });
+const woodDark   = new THREE.MeshStandardMaterial({ color: 0x8C5E2E, roughness: 0.60, metalness: 0.00 });
+const matGround  = new THREE.MeshStandardMaterial({ color: 0x9AA0A8, roughness: 1.00, metalness: 0.00 });
+const matTile    = new THREE.MeshStandardMaterial({ color: 0xC8CBD2, roughness: 0.90, metalness: 0.00 });
+
+/* ---------------- 地面 ---------------- */
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), matGround);
+ground.rotation.x = -Math.PI / 2;
+ground.position.set(0, 0, 0);
+ground.receiveShadow = true;
+scene.add(ground);
+
+/* ---------------- 地砖 InstancedMesh × 49 ---------------- */
+const tileGeo = new THREE.BoxGeometry(0.60, 0.02, 0.60);
+const tiles = new THREE.InstancedMesh(tileGeo, matTile, 49);
+tiles.receiveShadow = true;
+const dummy = new THREE.Object3D();
+let idx = 0;
+for (let ix = -3; ix <= 3; ix++) {
+  for (let iz = -3; iz <= 3; iz++) {
+    dummy.position.set(ix * 0.62, 0.01, iz * 0.62);
+    dummy.rotation.set(0, 0, 0);
+    dummy.scale.set(1, 1, 1);
+    dummy.updateMatrix();
+    tiles.setMatrixAt(idx++, dummy.matrix);
+  }
+}
+tiles.instanceMatrix.needsUpdate = true;
+scene.add(tiles);
+
+/* ---------------- 椅子本体 ---------------- */
+const chairParts = [];
+
+// 座面
+const seat = new THREE.Mesh(new THREE.BoxGeometry(seatW, 0.05, seatD), fabricSeat);
+seat.position.set(0, 0.425, 0);
+scene.add(seat); chairParts.push(seat);
+
+// 靠背（约 6.9° 后仰）
+const backrest = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.42, 0.05), fabricBack);
+backrest.position.set(0, 0.68, -0.20);
+backrest.rotation.x = backTilt;
+scene.add(backrest); chairParts.push(backrest);
+
+// 4 条腿（底面 y = 0 接地）
+const legGeo = new THREE.CylinderGeometry(0.025, 0.020, legH, 16);
+[[0.18, 0.18], [-0.18, 0.18], [0.18, -0.18], [-0.18, -0.18]].forEach(([x, z]) => {
+  const leg = new THREE.Mesh(legGeo, woodLeg);
+  leg.position.set(x, legH / 2, z);
+  scene.add(leg); chairParts.push(leg);
+});
+
+// 2 个扶手
+[-0.235, 0.235].forEach((x) => {
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.04, 0.40), woodLeg);
+  arm.position.set(x, 0.58, -0.02);
+  scene.add(arm); chairParts.push(arm);
+
+  const post = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.14, 0.04), woodDark);
+  post.position.set(x, 0.50, -0.14);
+  scene.add(post); chairParts.push(post);
+});
+
+chairParts.forEach((m) => { m.castShadow = true; m.receiveShadow = true; });
+
+/* ---------------- 光照 ---------------- */
+const dirLight = new THREE.DirectionalLight(0xFFF3E0, 2.2);
+dirLight.position.set(2.5, 4.0, 2.8);
+dirLight.castShadow = true;
+dirLight.shadow.mapSize.set(2048, 2048);
+dirLight.shadow.camera.left = -3;
+dirLight.shadow.camera.right = 3;
+dirLight.shadow.camera.top = 3;
+dirLight.shadow.camera.bottom = -3;
+dirLight.shadow.camera.near = 0.5;
+dirLight.shadow.camera.far = 12;
+dirLight.shadow.bias = -0.0005;
+scene.add(dirLight);
+scene.add(dirLight.target);
+
+const ambient = new THREE.AmbientLight(0xBCD4F0, 0.65);
+scene.add(ambient);
+
+const hemi = new THREE.HemisphereLight(0xFFFFFF, 0x555A66, 0.55);
+hemi.position.set(0, 1, 0);
+scene.add(hemi);
+
+/* ---------------- 后期：Composer + Bloom + Output ---------------- */
+const composer = new EffectComposer(renderer);
+composer.setSize(window.innerWidth, window.innerHeight);
+composer.addPass(new RenderPass(scene, camera));
+
+const bloom = new UnrealBloomPass(
+  new THREE.Vector2(window.innerWidth, window.innerHeight),
+  0.48,  // strength
+  0.52,  // radius
+  0.34   // threshold
+);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+/* ---------------- 自适应窗口 ---------------- */
+function onResize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+  composer.setSize(w, h);
+}
+window.addEventListener('resize', onResize);
+
+/* ---------------- 渲染循环 ---------------- */
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  // 光影缓慢流动
+  dirLight.position.x = 2.5 + Math.sin(t * 0.6) * 0.35;
+  dirLight.position.z = 2.8 + Math.cos(t * 0.45) * 0.25;
+
+  if (USE_POST) {
+    composer.render();               // 内部会调用 renderer.render(scene, camera)
+  } else {
+    renderer.render(scene, camera);  // 直出兜底
+  }
+}
+animate();
+</script>
+</body>
+</html>

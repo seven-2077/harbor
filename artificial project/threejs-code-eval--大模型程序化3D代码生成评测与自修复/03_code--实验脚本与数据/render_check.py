@@ -68,6 +68,9 @@ def analyze_png(png_bytes):
     nonbg = [p for p in px if not near(p, bg)]
     gray = [0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2] for p in px]
     mean = sum(gray) / n
+    # 内容区亮度：只统计非背景像素，避免"把背景刷亮"抬高整体亮度
+    nonbg_idx = [i for i, p in enumerate(px) if not near(p, bg)]
+    nonbg_mean = (sum(gray[i] for i in nonbg_idx) / len(nonbg_idx)) if nonbg_idx else 0.0
     std = (sum((g - mean) ** 2 for g in gray) / n) ** 0.5
 
     q = img.quantize(colors=64, method=Image.MEDIANCUT)
@@ -93,6 +96,7 @@ def analyze_png(png_bytes):
         bw = bh = cx = 0.0
     return {
         "nonbg_ratio": round(len(nonbg) / n, 4),
+        "nonbg_brightness_mean": round(nonbg_mean, 1),
         "bg_color": list(bg),
         "brightness_mean": round(mean, 1),
         "brightness_std": round(std, 1),

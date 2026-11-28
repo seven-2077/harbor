@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>几何体博物馆</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1119; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+/* ===================== 渲染器 ===================== */
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+/* ===================== 场景 / 天空 / 雾 ===================== */
+const scene = new THREE.Scene();
+
+const skyCanvas = document.createElement('canvas');
+skyCanvas.width = 8;
+skyCanvas.height = 256;
+const sctx = skyCanvas.getContext('2d');
+const skyGrad = sctx.createLinearGradient(0, 0, 0, 256);
+skyGrad.addColorStop(0.00, '#16263a');
+skyGrad.addColorStop(0.50, '#42688f');
+skyGrad.addColorStop(0.82, '#93b3c8');
+skyGrad.addColorStop(1.00, '#cddce6');
+sctx.fillStyle = skyGrad;
+sctx.fillRect(0, 0, 8, 256);
+const skyTex = new THREE.CanvasTexture(skyCanvas);
+skyTex.colorSpace = THREE.SRGBColorSpace;
+scene.background = skyTex;
+scene.fog = new THREE.Fog(0xbcd0e0, 15, 46);
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+/* ===================== 相机 ===================== */
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 300);
+camera.position.set(0, 4.5, 9);
+camera.lookAt(0, 0.9, 0);
+
+/* ===================== 灯光 ===================== */
+scene.add(new THREE.HemisphereLight(0xcddff2, 0x3a3f45, 1.4));
+
+const keyLight = new THREE.DirectionalLight(0xfff1dd, 2.2);
+keyLight.position.set(8, 14, 8);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(1024, 1024);
+keyLight.shadow.camera.left = -13;
+keyLight.shadow.camera.right = 13;
+keyLight.shadow.camera.top = 13;
+keyLight.shadow.camera.bottom = -13;
+keyLight.shadow.camera.near = 0.5;
+keyLight.shadow.camera.far = 45;
+keyLight.shadow.camera.updateProjectionMatrix();
+scene.add(keyLight);
+
+const fillLight = new THREE.DirectionalLight(0x8fb6ff, 0.9);
+fillLight.position.set(-10, 6, -9);
+scene.add(fillLight);
+
+/* ===================== 24×24 深灰地面平台（顶面 y=0） ===================== */
+const floor = new THREE.Mesh(
+  new THREE.BoxGeometry(24, 0.4, 24),
+  new THREE.MeshStandardMaterial({ color: 0x3c4149, roughness: 0.8, metalness: 0.15 })
+);
+floor.position.y = -0.2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+/* ===================== 5 个几何体：循环摆放，底部落在 y=0 ===================== */
+const SPECS = [
+  { geo: new THREE.BoxGeometry(1.5, 1.5, 1.5),                color: 0xff6b5b, y: 0.75 },
+  { geo: new THREE.SphereGeometry(1.4, 48, 32),               color: 0x21c7b4, y: 1.40 },
+  { geo: new THREE.CylinderGeometry(1.05, 1.05, 2.4, 48),     color: 0xffc23c, y: 1.20 },
+  { geo: new THREE.ConeGeometry(1.2, 2.6, 48),                color: 0x9a6cff, y: 1.30 },
+  { geo: new THREE.TorusGeometry(1.1, 0.35, 32, 64),          color: 0xff4f8b, y: 1.45, rx: Math.PI / 2 }
+];
+
+const SPACING = 2.4;
+const START_X = -SPACING * 2;
+const artifacts = [];
+
+SPECS.forEach((spec, i) => {
+  const mat = new THREE.MeshStandardMaterial({
+    color: spec.color,
+    roughness: 0.32,
+    metalness: 0.35,
+    emissive: spec.color,
+    emissiveIntensity: 0.15
+  });
+  const mesh = new THREE.Mesh(spec.geo, mat);
+  mesh.position.set(START_X + i * SPACING, spec.y, 0);
+  if (spec.rx) mesh.rotation.x = spec.rx;
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  scene.add(mesh);
+  artifacts.push(mesh);
+});
+
+/* ===================== InstancedMesh：后方 12 根柱廊 =================

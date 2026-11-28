@@ -1,0 +1,48 @@
+{
+  "run_id": "L1-3_C",
+  "task_id": "L1-3",
+  "level": "L1",
+  "group": "C",
+  "title": "抽象构成主义雕塑",
+  "min_mesh": 6,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "blueprint_chars": 0,
+  "rounds": [
+    {
+      "round": 0,
+      "score": 88.89,
+      "n_pass": 10,
+      "fails": [
+        "C6_animate_loop"
+      ]
+    },
+    {
+      "round": 1,
+      "score": 100.0,
+      "n_pass": 11,
+      "fails": []
+    }
+  ],
+  "trace": [
+    {
+      "stage": "A_direct",
+      "prompt_tokens": 999,
+      "completion_tokens": 19992,
+      "total_tokens": 20991,
+      "seconds": 200.8,
+      "chars": 5863,
+      "truncated": false
+    },
+    {
+      "stage": "C_r1_repair",
+      "prompt_tokens": 3311,
+      "completion_tokens": 4155,
+      "total_tokens": 7466,
+      "seconds": 40.3,
+      "chars": 5857,
+      "truncated": false
+    }
+  ],
+  "tokens_total": 28457
+}

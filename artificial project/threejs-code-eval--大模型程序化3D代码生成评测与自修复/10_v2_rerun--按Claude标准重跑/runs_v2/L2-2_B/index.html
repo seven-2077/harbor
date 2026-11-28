@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一栋小房子</title>
+<style>html,body{margin:0;padding:0;overflow:hidden;background:#bcd6e6}canvas{display:block}</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xbcd6e6);
+scene.fog = new THREE.Fog(0xbcd6e6, 20, 62);
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(8, 6, 8);
+camera.lookAt(0, 2, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+document.body.appendChild(renderer.domElement);
+
+const clock = new THREE.Clock();
+
+/* ---------- 渐变天空球 ---------- */
+const cvs = document.createElement('canvas');
+cvs.width = 8; cvs.height = 256;
+const ctx = cvs.getContext('2d');
+const grad = ctx.createLinearGradient(0, 0, 0, 256);
+grad.addColorStop(0.00, '#6ea8d8');
+grad.addColorStop(0.55, '#a9c9e4');
+grad.addColorStop(1.00, '#dbe9f2');
+ctx.fillStyle = grad; ctx.fillRect(0, 0, 8, 256);
+const skyTex = new THREE.CanvasTexture(cvs);
+skyTex.colorSpace = THREE.SRGBColorSpace;
+const skyDome = new THREE.Mesh(
+  new THREE.SphereGeometry(60, 32, 16),
+  new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false })
+);
+scene.add(skyDome);
+
+/* ---------- 地面 ---------- */
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(40, 40, 1, 1),
+  new THREE.MeshStandardMaterial({ color: 0x4c7f35, roughness: 1, metalness: 0 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+/* ---------- 墙体 ---------- */
+const walls = new THREE.Mesh(
+  new THREE.BoxGeometry(6, 4, 5),
+  new THREE.MeshStandardMaterial({ color: 0xe9dcc0, roughness: 0.9 })
+);
+walls.position.set(0, 2, 0);
+walls.castShadow = true; walls.receiveShadow = true;
+scene.add(walls);
+
+/* ---------- 双坡屋顶 ---------- */
+const roofMat = new THREE.MeshStandardMaterial({ color: 0x8e3b2c, roughness: 0.75 });
+const roofL = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.28, 5.6), roofMat);
+roofL.position.set(-1.5, 4.87, 0); roofL.rotation.z = Math.PI / 6;
+roofL.castShadow = true; roofL.receiveShadow = true; scene.add(roofL);
+
+const roofR = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.28, 5.6), roofMat);
+roofR.position.set(1.5, 4.87, 0); roofR.rotation.z = -Math.PI / 6;
+roofR.castShadow = true; roofR.receiveShadow = true; scene.add(roofR);
+
+const ridge = new THREE.Mesh(
+  new THREE.BoxGeometry(0.34, 0.34, 5.6),
+  new THREE.MeshStandardMaterial({ color: 0x6f2c20, roughness: 0.8 })
+);
+ridge.position.set(0, 5.5, 0);
+ridge.castShadow = true; ridge.receiveShadow = true;
+scene.add(ridge);
+
+/* ---------- 门 / 窗 / 台阶 / 小路 ---------- */
+const door = new THREE.Mesh(
+  new THREE.BoxGeometry(1, 2, 0.12),
+  new THREE.MeshStandardMaterial({ color: 0x5c3a24, roughness: 0.85 })
+);
+door.position.set(0, 1, 2.56);
+door.castShadow = true; door.receiveShadow = true;
+scene.add(door);
+
+const winMat = new THREE.MeshStandardMaterial({
+  color: 0x8fc4de, roughness: 0.35, metalness: 0.1,
+  emissive: 0x2b5f7a, emissiveIntensity: 0.35
+});
+const winGeo = new THREE.BoxGeometry(1, 1, 0.12);
+const winL = new THREE.Mesh(winGeo, winMat);
+winL.position.set(-1.8, 2.6, 2.57); winL.castShadow = true; scene.add(winL);
+const winR = new THREE.Mesh(winGeo, winMat);
+winR.position.set(1.8, 2.6, 2.57); winR.castShadow = true; scene.add(winR);
+
+const step = new THREE.Mesh(
+  new THREE.BoxGeometry(1.6, 0.15, 0.7),
+  new THREE.MeshStandardMaterial({ color: 0xb9b2a4, roughness: 1 })
+);
+step.position.set(0, 0.075, 2.9);
+step.castShadow = true; step.receiveShadow = true;
+scene.add(step);
+
+const path = new THREE.Mesh(
+  new THREE.BoxGeometry(1.1, 0.06, 2.6),
+  new THREE.MeshStandardMaterial({ color: 0xc9b68c, roughness: 1 })
+);
+path.position.set(0, 0.03, 4.2);
+path.receiveShadow = true;
+scene.add(path);
+
+/* ---------- 灯光 ---------- */
+scene.add(new THREE.HemisphereLight(0xbfd9ff, 0x4a6b2f, 1.25).translateY(20));
+scene.add(new THREE.AmbientLight(0x94aecb, 0.35));
+
+const dir = new THREE.DirectionalLight(0xfff3d8, 2.1);
+dir.position.set(8, 14, 6);
+dir.target.position.set(0, 2, 0);
+dir.castShadow = true;
+dir.shadow.mapSize.set(1024, 1024);
+dir.shadow.camera.left = -12; dir.shadow.camera.right = 12;
+dir.shadow.camera.top = 12; dir.shadow.camera.bottom = -12;
+dir.shadow.camera.near = 0.5; dir.shadow.camera.far = 60;
+dir.shadow.bias = -0.0006;
+scene.add(dir, dir.target);
+
+/* ---------- 实例化植被 ---------- */
+const dummy = new THREE.Object3D();
+function makeInst(geo, mat, count, fn) {
+  const m = new THREE.InstancedMesh(geo, mat, count);
+  m.castShadow = true; m.receiveShadow = true;
+  for (let k = 0; k < count; k++) {
+    dummy.position.set(0, 0, 0); dummy.rotation.set(0, 0, 0); dummy.scale.set(1, 1, 1);
+    fn(dummy, k);
+    dummy.updateMatrix();
+    m.setMatrixAt(k, dummy.matrix);
+  }
+  m.instanceMatrix.needsUpdate = true;
+  scene.add(m);
+  return m;
+}
+
+// 树干 14
+makeInst(new THREE.CylinderGeometry(0.14, 0.2, 1.7, 6),
+  new THREE.MeshStandardMaterial({ color: 0x6a4a2f, roughness: 1 }), 14, (d, k) => {
+    const th = 2 * Math.PI * k / 14 + 0.18 * k;
+    const r = 8.5 + 0.5 * (k % 4);
+    d.position.set(r * Math.cos(th), 0.85, r * Math.sin(th));
+  });
+
+// 树冠 14
+makeInst(new THREE.ConeGeometry(0.95, 2.2, 7),
+  new THREE.MeshStandardMaterial({ color: 0x3d7837, roughness: 0.9, flatShading: true }), 14, (d, k) => {
+    const th = 2 * Math.PI * k / 14 + 0.18 * k;
+    const r = 8.5 + 0.5 * (k % 4);
+    d.position.set(r * Math.cos(th), 2.6, r * Math.sin(th));
+  });
+
+// 灌木 16
+makeInst(new THREE.SphereGeometry(0.36, 8, 6),
+  new THREE.MeshStandardMaterial({ color: 0x4f8a44, roughness: 1 }), 16, (d, k) => {
+    const th = 2 * Math.PI * k / 16 + 0.3;
+    const r = 4.5 + (k % 4) * 1.0;
+    d.position.set(r * Math.cos(th), 0.3, r * Math.sin(th));
+    d.scale.set(1.1, 0.9, 1.1);
+  });
+
+// 草簇 48（确定性抖动，避开门前 1.2 半径）
+let _s = 1;
+const rnd = () => (_s = (_s * 16807) % 2147483647) / 2147483647;
+makeInst(new THREE.ConeGeometry(0.09, 0.55, 4),
+  new THREE.MeshStandardMaterial({ color: 0x5c9440, roughness: 1 }), 48, (d) => {
+    let x, z;
+    do { x = -9 + 18 * rnd(); z = -2 + 11 * rnd(); } while (Math.hypot(x, z - 2.9) < 1.2);
+    d.position.set(x, 0.27, z);
+    d.rotation.y = rnd() * Math.PI;
+  });
+
+/* ---------- 后期 ---------- */
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.55, 0.5, 0.35));
+composer.addPass(new OutputPass());
+
+/* ---------- 渲染循环 ---------- */
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  camera.position.set(8 + 0.35 * Math.sin(t * 0.35), 6, 8 + 0.35 * Math.cos(t * 0.35));
+  camera.lookAt(0, 2, 0);
+  skyDome.rotation.y += 0.0004;
+  composer.render();
+}
+animate();
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>

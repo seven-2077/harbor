@@ -1,0 +1,24 @@
+{
+  "run_id": "L3-2_A",
+  "task_id": "L3-2",
+  "level": "L3",
+  "group": "A",
+  "title": "呼吸灯光秀",
+  "min_mesh": 12,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "blueprint_chars": 0,
+  "rounds": [],
+  "trace": [
+    {
+      "stage": "A_direct",
+      "prompt_tokens": 1044,
+      "completion_tokens": 22939,
+      "total_tokens": 23983,
+      "seconds": 229.0,
+      "chars": 8073,
+      "truncated": false
+    }
+  ],
+  "tokens_total": 23983
+}

@@ -1,0 +1,48 @@
+{
+  "run_id": "L1-1_C",
+  "task_id": "L1-1",
+  "level": "L1",
+  "group": "C",
+  "title": "几何体博物馆",
+  "min_mesh": 6,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "blueprint_chars": 0,
+  "rounds": [
+    {
+      "round": 0,
+      "score": 88.89,
+      "n_pass": 10,
+      "fails": [
+        "C11_ground_support"
+      ]
+    },
+    {
+      "round": 1,
+      "score": 100.0,
+      "n_pass": 11,
+      "fails": []
+    }
+  ],
+  "trace": [
+    {
+      "stage": "A_direct",
+      "prompt_tokens": 993,
+      "completion_tokens": 29521,
+      "total_tokens": 30514,
+      "seconds": 336.2,
+      "chars": 5407,
+      "truncated": false
+    },
+    {
+      "stage": "C_r1_repair",
+      "prompt_tokens": 2972,
+      "completion_tokens": 13732,
+      "total_tokens": 16704,
+      "seconds": 152.1,
+      "chars": 4936,
+      "truncated": false
+    }
+  ],
+  "tokens_total": 47218
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "rid": "L1-3_C",
+    "status": "ok",
+    "chars": 5857,
+    "rounds": 2,
+    "tokens": 28457
+  },
+  {
+    "rid": "L1-2_C",
+    "status": "ok",
+    "chars": 6865,
+    "rounds": 2,
+    "tokens": 36860
+  },
+  {
+    "rid": "L1-1_C",
+    "status": "ok",
+    "chars": 4924,
+    "rounds": 2,
+    "tokens": 47218
+  },
+  {
+    "rid": "L2-1_C",
+    "status": "ok",
+    "chars": 5609,
+    "rounds": 1,
+    "tokens": 30950
+  },
+  {
+    "rid": "L2-2_C",
+    "status": "ok",
+    "chars": 7959,
+    "rounds": 3,
+    "tokens": 39041
+  },
+  {
+    "rid": "L3-1_C",
+    "status": "ok",
+    "chars": 7522,
+    "rounds": 2,
+    "tokens": 34270
+  },
+  {
+    "rid": "L2-3_C",
+    "status": "ok",
+    "chars": 8977,
+    "rounds": 2,
+    "tokens": 53337
+  },
+  {
+    "rid": "L3-2_C",
+    "status": "ok",
+    "chars": 8161,
+    "rounds": 2,
+    "tokens": 39402
+  },
+  {
+    "rid": "L3-3_C",
+    "status": "ok",
+    "chars": 5940,
+    "rounds": 2,
+    "tokens": 47331
+  }
+]

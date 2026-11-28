@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黄昏街景</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0b0f1a}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x6b4f63, 16, 58);
+
+function skyTexture(){
+  const c=document.createElement('canvas'); c.width=64; c.height=256;
+  const g=c.getContext('2d');
+  const grd=g.createLinearGradient(0,0,0,256);
+  grd.addColorStop(0,'#0a1029'); grd.addColorStop(0.35,'#2b3060');
+  grd.addColorStop(0.50,'#6b4a72'); grd.addColorStop(0.58,'#c07a56');
+  grd.addColorStop(0.66,'#8a5560'); grd.addColorStop(1,'#130f1c');
+  g.fillStyle=grd; g.fillRect(0,0,64,256);
+  const t=new THREE.CanvasTexture(c);
+  t.mapping=THREE.EquirectangularReflectionMapping;
+  t.colorSpace=THREE.SRGBColorSpace;
+  return t;
+}
+const sky=skyTexture();
+scene.background=sky;
+scene.environment=sky;
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.28;
+document.body.appendChild(renderer.domElement);
+
+const camera=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,0.1,200);
+camera.position.set(12,6,16);
+camera.lookAt(0,2,0);
+
+scene.add(new THREE.HemisphereLight(0x9db8ff,0x4a2b3a,1.6));
+scene.add(new THREE.AmbientLight(0x556080,0.62));
+const sun=new THREE.DirectionalLight(0x8fb2ff,2.6);
+sun.position.set(10,16,-8);
+sun.target.position.set(0,2,0);
+scene.add(sun,sun.target);
+
+/* 地面 40×40，低粗糙高金属 */
+const ground=new THREE.Mesh(
+  new THREE.PlaneGeometry(40,40),
+  new THREE.MeshStandardMaterial({color:0x16181f,roughness:0.15,metalness:0.6})
+);
+ground.rotation.x=-Math.PI/2;
+scene.add(ground);
+
+/* 沥青路面与两侧人行道 */
+const road=new THREE.Mesh(
+  new THREE.PlaneGeometry(38,7),
+  new THREE.MeshStandardMaterial({color:0x0d1018,roughness:0.2,metalness:0.5})
+);
+road.rotation.x=-Math.PI/2; road.position.y=0.02; scene.add(road);
+const walkMat=new THREE.MeshStandardMaterial({color:0x2a2e3a,roughness:0.7,metalness:0.2});
+const walkL=new THREE.Mesh(new THREE.BoxGeometry(40,0.22,2.2),walkMat);
+walkL.position.set(0,0.11,4.6); scene.add(walkL);
+const walkR=new THREE.Mesh(new THREE.BoxGeometry(40,0.22,2.2),walkMat);
+walkR.position.set(0,0.11,-4.6); scene.add(walkR);
+
+/* 建筑体块：沿 x 轴两侧共 10 栋，暗蓝灰色，高度 3.4~8 */
+const blds=[
+  [-10.0,-6.6,3.6,5.2,4.0,0x2b3446,0],
+  [ -5.5,-6.8,4.2,7.0,4.0,0x333d52,0],
+  [ -1.0,-6.4,3.6,4.2,4.0,0x28324a,1],
+  [  3.6,-6.7,4.0,8.0,4.0,0x39455c,0],
+  [  8.6,-6.2,3.8,3.4,4.0,0x2f3849,0],
+  [ -8.0, 6.6,4.0,4.4,4.0,0x323c52,0],
+  [ -3.2, 6.9,3.6,7.2,4.0,0x2a3245,1],
+  [  1.6, 6.5,4.0,5.6,4.0,0x36405a,0],
+  [  6.4, 6.8,3.8,6.0,4.0,0x2e374c,0],
+  [ 10.8, 6.2,3.6,4.0,4.0,0x303a50,0]
+];
+const spinners=[];
+const winPts=[];
+for(const b of blds){
+  const [x,z,w,h,d,c,spin]=b;
+  const m=new THREE.Mesh(
+    new THREE.BoxGeometry(w,h,d),
+    new THREE.MeshStandardMaterial({color:c,roughness:0.62,metalness:0.35})
+  );
+  m.position.set(x,h/2,z);
+  scene.add(m);
+  if(spin){ spinners.push(m); continue; }
+  const cols=Math.max(2,Math.round(w/1.0));
+  const rows=Math.max(1,Math.round((h-1.2)/1.4));
+  for(let a=0;a<cols;a++) for(let r=0;r<rows;r++){
+    winPts.push([
+      x-w/2+(a+0.5)*(w/cols),
+      1.0+r*1.35,
+      z+d/2+0.06
+    ]);
+  }
+}
+
+/* 实例化发光窗户（数量 > 8） */
+const winGeo=new THREE.BoxGeometry(0.46,0.62,0.08);
+const winMat=new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:true});
+const wins=new THREE.InstancedMesh(winGeo,winMat,winPts.length);
+const dummy=new THREE.Object3D();
+const col=new THREE.Color();
+for(let i=0;i<winPts.length;i++){
+  dummy.position.set(winPts[i][0],winPts[i][1],winPts[i][2]);
+  dummy.updateMatrix();
+  wins.setMatrixAt(i,dummy.matrix);
+  col.setHSL(0.085,0.9,0.55+0.25*Math.random());
+  wins.setColorAt(i,col);
+}
+wins.instanceMatrix.needsUpdate=true;
+if(wins.instanceColor) wins.instanceColor.needsUpdate=true;
+scene.add(wins);
+
+/* 三盏路灯：灯杆 + 灯头 + 暖色点光 */
+const lamps=[];
+const poleMat=new THREE.MeshStandardMaterial({color:0x2b3040,roughness:0.35,metalness:0.85});
+const headMat=new THREE.MeshStandardMaterial({color:0xffd9a0,emissive:0xffb45c,emissiveIntensity:2.6,roughness:0.3,metalness:0});
+[-7,0,7].forEach((lx,i)=>{
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.10,0.14,4.2,10),poleMat);
+  pole.position.set(lx,2.1,0.0);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(0.32,16,12),headMat.clone());
+  head.position.set(lx,4.35,0.0);
+  const pl=new THREE.PointLight(0xffb45c,4.0,15,2);
+  pl.position.set(lx,4.35,0.0);
+  scene.add(pole,head,pl);
+  lamps.push({light:pl,head,phase:i*2.0});
+});
+
+/* 前景长椅 */
+const benchMat=new THREE.MeshStandardMaterial({color:0x4a3628,roughness:0.8,metalness:0.1});
+const benchSeat=new THREE.Mesh(new THREE.BoxGeometry(2.6,0.14,0.8),benchMat);
+benchSeat.position.set(2.5,0.55,9.4); scene.add(benchSeat);
+const benchBack=new THREE.Mesh(new THREE.BoxGeometry(2.6,0.7,0.12),benchMat);
+benchBack.position.set(2.5,0.95,9.75); scene.add(benchBack);
+const benchLegL=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.5,0.7),benchMat);
+benchLegL.position.set(1.45,0.25,9.4); scene.add(benchLegL);
+const benchLegR=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.5,0.7),benchMat);
+benchLegR.position.set(3.55,0.25,9.4); scene.add(benchLegR);
+
+/* 花盆与树 */
+const potMat=new THREE.MeshStandardMaterial({color:0x3b3f4c,roughness:0.6,metalness:0.4});
+const pot1=new THREE.Mesh(new THREE.BoxGeometry(1.1,0.7,1.1),potMat);
+pot1.position.set(-6.5,0.35,8.8); scene.add(pot1);
+const pot2=new THREE.Mesh(new THREE.BoxGeometry(1.1,0.7,1.1),potMat);
+pot2.position.set(8.8,0.35,9.2); scene.add(pot2);
+const leafMat=new THREE.MeshStandardMaterial({color:0x2f4a3a,roughness:0.9,metalness:0.0});
+const tree1=new THREE.Mesh(new THREE.ConeGeometry(0.8,2.0,8),leafMat);
+tree1.position.set(-6.5,1.75,8.8); scene.add(tree1);
+const tree2=new THREE.Mesh(new THREE.ConeGeometry(0.75,1.8,8),leafMat);
+tree2.position.set(8.8,1.65,9.2); scene.add(tree2);
+
+/* 后期轻泛光 */
+const composer=new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene,camera));
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.72,0.5,0.32);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+const clock=new THREE.Clock();
+function animate(){
+  requestAnimationFrame(animate);
+  const t=clock.getElapsedTime();
+  for(let i=0;i<spinners.length;i++){
+    spinners[i].rotation.y=t*0.18*(i?-1:1);
+  }
+  for(const l of lamps){
+    const k=1+0.2*Math.sin(t*1.6+l.phase);
+    l.light.intensity=4.0*k;
+    l.head.material.emissiveIntensity=2.6*k;
+  }
+  renderer.render(scene,camera);
+  composer.render();
+}
+animate();
+
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+  composer.setSize(innerWidth,innerHeight);
+});
+</script>
+</body>
+</html>

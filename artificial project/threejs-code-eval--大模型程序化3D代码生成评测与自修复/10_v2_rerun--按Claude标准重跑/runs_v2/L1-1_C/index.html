@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>几何体博物馆</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#8ea2c0}canvas{display:block}</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x8ea2c0);
+scene.fog = new THREE.Fog(0x8ea2c0, 13, 34);
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 120);
+camera.position.set(0.3, 4.8, 10.5);
+camera.lookAt(0.3, 1.6, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.32;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xeaf3ff, 0x303640, 1.9));
+const sun = new THREE.DirectionalLight(0xfff0cf, 2.4);
+sun.position.set(8, 14, 7);
+scene.add(sun);
+const fill = new THREE.PointLight(0x8fb4ff, 28, 40, 2);
+fill.position.set(-7, 6, 4);
+scene.add(fill);
+
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(24, 24),
+  new THREE.MeshStandardMaterial({ color: 0x454e5e, roughness: 0.88, metalness: 0.06 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = 0;
+scene.add(ground);
+
+const grid = new THREE.GridHelper(24, 24, 0xa9b9d2, 0x59647a);
+grid.position.y = 0.006;
+scene.add(grid);
+
+const wallMat = new THREE.MeshStandardMaterial({ color: 0x7d8ba3, roughness: 0.8, metalness: 0.08 });
+const backWall = new THREE.Mesh(new THREE.BoxGeometry(24, 9.2, 0.4), wallMat);
+backWall.position.set(0, 4.6, -10.6);
+scene.add(backWall);
+const sideWallL = new THREE.Mesh(new THREE.BoxGeometry(0.4, 9.2, 23.2), wallMat);
+sideWallL.position.set(-11.7, 4.6, 0);
+scene.add(sideWallL);
+const sideWallR = sideWallL.clone();
+sideWallR.position.x = 11.7;
+scene.add(sideWallR);
+
+const dummy = new THREE.Object3D();
+const pillars = new THREE.InstancedMesh(
+  new THREE.CylinderGeometry(0.22, 0.28, 3.2, 16),
+  new THREE.MeshStandardMaterial({ color: 0x8d9bb2, roughness: 0.48, metalness: 0.26 }),
+  21
+);
+const orbs = new THREE.InstancedMesh(
+  new THREE.SphereGeometry(0.12, 12, 8),
+  new THREE.MeshStandardMaterial({ color: 0xffd47a, emissive: 0xff8a2e, emissiveIntensity: 2.4, roughness: 0.3 }),
+  21
+);
+let k = 0;
+for (let r = 0; r < 3; r++) {
+  for (let c = 0; c < 7; c++) {
+    const x = -9 + c * 3, z = -5 - r * 2.1;
+    dummy.position.set(x, 1.6, z);
+    dummy.updateMatrix();
+    pillars.setMatrixAt(k, dummy.matrix);
+    dummy.position.set(x, 3.24, z);
+    dummy.updateMatrix();
+    orbs.setMatrixAt(k, dummy.matrix);
+    k++;
+  }
+}
+pillars.instanceMatrix.needsUpdate = true;
+orbs.instanceMatrix.needsUpdate = true;
+scene.add(pillars, orbs);
+
+const specs = [
+  { geo: new THREE.BoxGeometry(1.4, 1.4, 1.4), y: 0.7, color: 0xff5a5a },
+  { geo: new THREE.SphereGeometry(1.0, 48, 32), y: 1.0, color: 0x43d6ff },
+  { geo: new THREE.CylinderGeometry(1.0, 1.0, 4.0, 48), y: 2.0, color: 0xffc34d },
+  { geo: new THREE.ConeGeometry(1.0, 4.5, 48), y: 2.25, color: 0x7cf0a0 },
+  { geo: new THREE.TorusGeometry(1.0, 0.22, 24, 64), y: 1.22, color: 0xff67d8 }
+];
+const mainObjects = [];
+specs.forEach((s, i) => {
+  const mesh = new THREE.Mesh(
+    s.geo,
+    new THREE.MeshStandardMaterial({
+      color: s.color,
+      roughness: 0.28,
+      metalness: 0.24,
+      emissive: s.color,
+      emissiveIntensity: 0.12
+    })
+  );
+  mesh.position.set(-3.8 + i * 2.0, s.y, 0);
+  scene.add(mesh);
+  mainObjects.push(mesh);
+});
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.6, 0.5, 0.35));
+composer.addPass(new OutputPass());
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+});
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  mainObjects[0].rotation.y += dt * 0.45;
+  renderer.render(scene, camera);
+  composer.render();
+}
+animate();
+</script>
+</body>
+</html>

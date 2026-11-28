@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>呼吸灯光秀</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#20305a}
+  canvas{display:block}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x25355f);
+scene.fog = new THREE.Fog(0x2d4170, 13, 46);          // 雾：环境层次
+
+const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(0, 8, 14);
+camera.lookAt(0, 3, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.45;
+document.body.appendChild(renderer.domElement);
+
+// ---------- 程序化渐变天空穹顶（无外部贴图） ----------
+scene.add(new THREE.Mesh(
+  new THREE.SphereGeometry(18, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2),
+  new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: { cH: { value: new THREE.Color(0x3d5a95) }, cT: { value: new THREE.Color(0x14204a) } },
+    vertexShader: 'varying float vY; void main(){ vY = normalize(position).y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: 'uniform vec3 cH; uniform vec3 cT; varying float vY; void main(){ float k = clamp(vY*1.6,0.0,1.0); gl_FragColor = vec4(mix(cH,cT,k),1.0); }'
+  })
+));
+
+// ---------- 地面 ----------
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(30, 30),
+  new THREE.MeshStandardMaterial({ color: 0x6a7899, roughness: 0.5, metalness: 0.25, emissive: 0x141d33, emissiveIntensity: 0.8 })
+);
+ground.rotation.x = -Math.PI / 2;
+scene.add(ground);
+
+scene.add(new THREE.AmbientLight(0x9fb4e8, 2.0));      // 弱环境光（提亮暗部）
+
+// ---------- 慢速旋转的整体 group ----------
+const show = new THREE.Group();
+scene.add(show);
+
+const tintEmissive = (m) => {
+  m.onBeforeCompile = (s) => {
+    s.fragmentShader = s.fragmentShader.replace(
+      'vec3 totalEmissiveRadiance = emissive;',
+      'vec3 totalEmissiveRadiance = emissive * vColor;'
+    );
+  };
+  return m;
+};
+
+const dummy = new THREE.Object3D();
+const col = new THREE.Color();
+
+// ---------- 20 个螺旋小球（InstancedMesh + HSL 渐变自发光） ----------
+const N = 20;
+const ballMat = tintEmissive(new THREE.MeshStandardMaterial({
+  color: 0x141420, emissive: 0xffffff, emissiveIntensity: 1.4, roughness: 0.3, metalness: 0.2
+}));
+const balls = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 24, 16), ballMat, N);
+for (let i = 0; i < N; i++) {
+  const a = i * 0.5;
+  dummy.position.set(Math.cos(a) * 4.0, 0.5 + i * 0.25, Math.sin(a) * 4.0);
+  dummy.rotation.set(0, 0, 0);
+  dummy.scale.set(1, 1, 1);
+  dummy.updateMatrix();
+  balls.setMatrixAt(i, dummy.matrix);
+  col.setHSL(0.5 + (i / N) * 0.45, 1.0, 0.58);
+  balls.setColorAt(i, col);
+}
+balls.instanceMatrix.needsUpdate = true;
+balls.instanceColor.needsUpdate = true;
+show.add(balls);
+
+// ---------- 中央核心与底座 ----------
+const coreMat = new THREE.MeshStandardMaterial({ color: 0x1a1030, emissive: 0xff4fd0, emissiveIntensity: 1.6, roughness: 0.3 });
+const core = new THREE.Mesh(new THREE.SphereGeometry(0.55, 24, 16), coreMat);
+core.position.set(0, 1.6, 0);
+show.add(core);
+
+const base = new THREE.Mesh(
+  new THREE.CylinderGeometry(1.1, 1.4, 0.35, 24),
+  new THREE.MeshStandardMaterial({ color: 0x2b3559, roughness: 0.4, metalness: 0.6, emissive: 0x2a3f7a, emissiveIntensity: 0.7 })
+);
+base.position.y = 0.18;
+show.add(base);
+
+// ---------- 两圈发光环 ----------
+const ringMat = new THREE.MeshStandardMaterial({ color: 0x101828, emissive: 0x54e0ff, emissiveIntensity: 1.3, roughness: 0.3, metalness: 0.3 });
+const ringA = new THREE.Mesh(new THREE.TorusGeometry(4.2, 0.06, 8, 96), ringMat);
+ringA.rotation.x = -Math.PI / 2; ringA.position.y = 0.05;
+show.add(ringA);
+const ringB = new THREE.Mesh(new THREE.TorusGeometry(9.4, 0.07, 8, 96), ringMat);
+ringB.rotation.x = -Math.PI / 2; ringB.position.y = 0.05;
+show.add(ringB);
+
+// ---------- 24 根光柱（InstancedMesh） ----------
+const pillarMat = new THREE.MeshStandardMaterial({ color: 0x263157, roughness: 0.4, metalness: 0.5, emissive: 0x3f7bff, emissiveIntensity: 0.9 });
+const pillars = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.11, 0.11, 2.4, 8), pillarMat, 24);
+for (let i = 0; i < 24; i++) {
+  const a = (i / 24) * Math.PI * 2;
+  dummy.position.set(Math.cos(a) * 9.2, 1.2, Math.sin(a) * 9.2);
+  dummy.rotation.set(0, 0, 0); dummy.scale.set(1, 1, 1); dummy.updateMatrix();
+  pillars.setMatrixAt(i, dummy.matrix);
+}
+pillars.instanceMatrix.needsUpdate = true;
+show.add(pillars);
+
+// ---------- 170 颗地面光粒（InstancedMesh） ----------
+const pebbleMat = tintEmissive(new THREE.MeshStandardMaterial({ color: 0x0e1424, emissive: 0xffffff, emissiveIntensity: 2.0, roughness: 0.25, metalness: 0.1 }));
+const pebbles = new THREE.InstancedMesh(new THREE.SphereGeometry(0.11, 8, 6), pebbleMat, 170);
+for (let i = 0; i < 170; i++) {
+  const r = 2.6 + Math.random() * 11.2, a = Math.random() * Math.PI * 2;
+  dummy.position.set(Math.cos(a) * r, 0.13 + Math.random() * 0.12, Math.sin(a) * r);
+  dummy.rotation.set(0, 0, 0);
+  dummy.scale.setScalar(0.7 + Math.random() * 1.1);
+  dummy.updateMatrix();
+  pebbles.setMatrixAt(i, dummy.matrix);
+  col.setHSL(Math.random(), 1.0, 0.6);
+  pebbles.setColorAt(i, col);
+}
+pebbles.instanceMatrix.needsUpdate = true;
+pebbles.instanceColor.needsUpdate = true;
+show.add(pebbles);
+
+// ---------- 5 盏彩色 PointLight（沿圆周移动 + 呼吸强度） ----------
+const lightCols = [0xff2f55, 0x2bff7a, 0x2f6bff, 0xff3fd0, 0x22ffe4];
+const lights = [], orbs = [];
+const orbGeo = new THREE.SphereGeometry(0.24, 16, 12);
+for (let j = 0; j < 5; j++) {
+  const L = new THREE.PointLight(lightCols[j], 22, 26, 2);
+  L.position.set(0, 3, 0);
+  scene.add(L); lights.push(L);
+  const orb = new THREE.Mesh(orbGeo, new THREE.MeshStandardMaterial({
+    color: lightCols[j], emissive: lightCols[j], emissiveIntensity: 2.4, roughness: 0.4, metalness: 0.1
+  }));
+  scene.add(orb); orbs.push(orb);
+}
+
+// ---------- 后期：泛光 ----------
+const clock = new THREE.Clock();
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.72, 0.55, 0.35);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+});
+
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  show.rotation.y = t * 0.1;
+  ballMat.emissiveIntensity = 1.1 + 0.45 * Math.sin(t * 1.6);
+  pillarMat.emissiveIntensity = 0.7 + 0.35 * Math.sin(t * 1.1 + 1.0);
+  ringMat.emissiveIntensity = 1.0 + 0.4 * Math.sin(t * 0.9 + 2.0);
+  coreMat.emissiveIntensity = 1.2 + 0.6 * Math.sin(t * 1.3 + 0.6);
+  core.scale.setScalar(1 + 0.06 * Math.sin(t * 2.0));
+
+  for (let j = 0; j < 5; j++) {
+    const a = t * 0.45 + j * Math.PI * 0.4;
+    const L = lights[j];
+    L.position.set(Math.cos(a) * 7.2, 3.2 + Math.sin(t * 0.9 + j * 1.2) * 1.1, Math.sin(a) * 7.2);
+    L.intensity = 20 + 14 * Math.sin(t * 1.3 + j * 1.1);
+    orbs[j].position.copy(L.position);
+    orbs[j].scale.setScalar(1 + 0.3 * Math.sin(t * 2 + j));
+  }
+
+  // 渲染循环：RenderPass 内部调用 renderer.render(scene, camera)，最终输出泛光合成画面
+  composer.render();
+}
+animate();
+</script>
+</body>
+</html>

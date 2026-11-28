@@ -1,0 +1,24 @@
+{
+  "run_id": "L2-2_A",
+  "task_id": "L2-2",
+  "level": "L2",
+  "group": "A",
+  "title": "小房子（双坡屋顶 + 门窗）",
+  "min_mesh": 8,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "blueprint_chars": 0,
+  "rounds": [],
+  "trace": [
+    {
+      "stage": "A_direct",
+      "prompt_tokens": 1021,
+      "completion_tokens": 20109,
+      "total_tokens": 21130,
+      "seconds": 201.5,
+      "chars": 5680,
+      "truncated": false
+    }
+  ],
+  "tokens_total": 21130
+}

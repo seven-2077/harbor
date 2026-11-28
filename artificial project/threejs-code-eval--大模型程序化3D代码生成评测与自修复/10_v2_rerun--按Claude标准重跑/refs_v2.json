@@ -1,0 +1,258 @@
+{
+ "07|webgl_geometry_minecraft": {
+  "nonbg_ratio": 0.9982,
+  "nonbg_brightness_mean": 174.1,
+  "bg_color": [
+   19,
+   25,
+   57
+  ],
+  "brightness_mean": 173.9,
+  "brightness_std": 39.2,
+  "n_colors": 64,
+  "distinct_hue_bins": 6,
+  "bbox_w": 1.0,
+  "bbox_h": 1.0,
+  "bbox_cx": 0.498
+ },
+ "07|webgl_shadowmap_viewer": {
+  "nonbg_ratio": 0.4302,
+  "nonbg_brightness_mean": 132.5,
+  "bg_color": [
+   0,
+   0,
+   0
+  ],
+  "brightness_mean": 57.2,
+  "brightness_std": 78.7,
+  "n_colors": 64,
+  "distinct_hue_bins": 6,
+  "bbox_w": 1.0,
+  "bbox_h": 1.0,
+  "bbox_cx": 0.498
+ },
+ "07|webgl_loader_gltf": {
+  "nonbg_ratio": 0.9692,
+  "nonbg_brightness_mean": 118.6,
+  "bg_color": [
+   45,
+   37,
+   30
+  ],
+  "brightness_mean": 116.1,
+  "brightness_std": 57.3,
+  "n_colors": 64,
+  "distinct_hue_bins": 12,
+  "bbox_w": 1.0,
+  "bbox_h": 1.0,
+  "bbox_cx": 0.498
+ },
+ "07|webgl_lights_physical": {
+  "nonbg_ratio": 0.8286,
+  "nonbg_brightness_mean": 35.2,
+  "bg_color": [
+   33,
+   22,
+   4
+  ],
+  "brightness_mean": 33.6,
+  "brightness_std": 28.6,
+  "n_colors": 64,
+  "distinct_hue_bins": 4,
+  "bbox_w": 1.0,
+  "bbox_h": 1.0,
+  "bbox_cx": 0.498
+ },
+ "07|webgl_shadowmap_pointlight": {
+  "nonbg_ratio": 0.2957,
+  "nonbg_brightness_mean": 37.8,
+  "bg_color": [
+   5,
+   6,
+   15
+  ],
+  "brightness_mean": 17.0,
+  "brightness_std": 23.8,
+  "n_colors": 64,
+  "distinct_hue_bins": 7,
+  "bbox_w": 0.917,
+  "bbox_h": 1.0,
+  "bbox_cx": 0.456
+ },
+ "07|webgl_points_sprites": {
+  "nonbg_ratio": 0.4701,
+  "nonbg_brightness_mean": 30.3,
+  "bg_color": [
+   0,
+   0,
+   0
+  ],
+  "brightness_mean": 15.7,
+  "brightness_std": 21.2,
+  "n_colors": 64,
+  "distinct_hue_bins": 3,
+  "bbox_w": 1.0,
+  "bbox_h": 1.0,
+  "bbox_cx": 0.498
+ },
+ "07|webgl_geometry_shapes": {
+  "nonbg_ratio": 0.3437,
+  "nonbg_brightness_mean": 132.4,
+  "bg_color": [
+   240,
+   240,
+   240
+  ],
+  "brightness_mean": 203.1,
+  "brightness_std": 61.8,
+  "n_colors": 63,
+  "distinct_hue_bins": 12,
+  "bbox_w": 0.992,
+  "bbox_h": 1.0,
+  "bbox_cx": 0.494
+ },
+ "07|webgl_lights_sunlight": {
+  "nonbg_ratio": 0.5649,
+  "nonbg_brightness_mean": 125.4,
+  "bg_color": [
+   86,
+   83,
+   83
+  ],
+  "brightness_mean": 107.8,
+  "brightness_std": 39.7,
+  "n_colors": 64,
+  "distinct_hue_bins": 9,
+  "bbox_w": 1.0,
+  "bbox_h": 0.739,
+  "bbox_cx": 0.498
+ },
+ "07|webgl_lights_pointlights": {
+  "nonbg_ratio": 0.0,
+  "nonbg_brightness_mean": 0.0,
+  "bg_color": [
+   255,
+   255,
+   255
+  ],
+  "brightness_mean": 255.0,
+  "brightness_std": 0.0,
+  "n_colors": 1,
+  "distinct_hue_bins": 0,
+  "bbox_w": 0.0,
+  "bbox_h": 0.0,
+  "bbox_cx": 0.0
+ },
+ "07|webgl_geometry_terrain": {
+  "nonbg_ratio": 0.9487,
+  "nonbg_brightness_mean": 179.8,
+  "bg_color": [
+   178,
+   108,
+   76
+  ],
+  "brightness_mean": 177.0,
+  "brightness_std": 39.4,
+  "n_colors": 64,
+  "distinct_hue_bins": 5,
+  "bbox_w": 1.0,
+  "bbox_h": 1.0,
+  "bbox_cx": 0.498
+ },
+ "07|webgl_shaders_sky": {
+  "nonbg_ratio": 0.4687,
+  "nonbg_brightness_mean": 113.0,
+  "bg_color": [
+   150,
+   159,
+   166
+  ],
+  "brightness_mean": 137.7,
+  "brightness_std": 40.2,
+  "n_colors": 64,
+  "distinct_hue_bins": 4,
+  "bbox_w": 1.0,
+  "bbox_h": 0.576,
+  "bbox_cx": 0.498
+ },
+ "08|sonnet45_house_interior": {
+  "nonbg_ratio": 0.4441,
+  "nonbg_brightness_mean": 33.8,
+  "bg_color": [
+   25,
+   28,
+   33
+  ],
+  "brightness_mean": 30.0,
+  "brightness_std": 20.3,
+  "n_colors": 64,
+  "distinct_hue_bins": 3,
+  "bbox_w": 0.854,
+  "bbox_h": 1.0,
+  "bbox_cx": 0.571
+ },
+ "08|fable_terrain_island": {
+  "nonbg_ratio": 0.9873,
+  "nonbg_brightness_mean": 150.1,
+  "bg_color": [
+   66,
+   127,
+   161
+  ],
+  "brightness_mean": 149.7,
+  "brightness_std": 35.0,
+  "n_colors": 64,
+  "distinct_hue_bins": 7,
+  "bbox_w": 1.0,
+  "bbox_h": 1.0,
+  "bbox_cx": 0.498
+ },
+ "08|opus55_halo_bluehour": {
+  "nonbg_ratio": 0.0069,
+  "nonbg_brightness_mean": 48.3,
+  "bg_color": [
+   5,
+   7,
+   13
+  ],
+  "brightness_mean": 7.4,
+  "brightness_std": 3.9,
+  "n_colors": 64,
+  "distinct_hue_bins": 2,
+  "bbox_w": 0.438,
+  "bbox_h": 0.03,
+  "bbox_cx": 0.762
+ },
+ "08|claude_sidi_village": {
+  "nonbg_ratio": 0.6586,
+  "nonbg_brightness_mean": 238.0,
+  "bg_color": [
+   231,
+   224,
+   207
+  ],
+  "brightness_mean": 234.8,
+  "brightness_std": 9.8,
+  "n_colors": 64,
+  "distinct_hue_bins": 1,
+  "bbox_w": 1.0,
+  "bbox_h": 0.818,
+  "bbox_cx": 0.498
+ },
+ "08|sonnet45_galaxy": {
+  "nonbg_ratio": 0.1144,
+  "nonbg_brightness_mean": 40.7,
+  "bg_color": [
+   0,
+   0,
+   0
+  ],
+  "brightness_mean": 5.2,
+  "brightness_std": 21.5,
+  "n_colors": 64,
+  "distinct_hue_bins": 8,
+  "bbox_w": 0.833,
+  "bbox_h": 0.927,
+  "bbox_cx": 0.456
+ }
+}

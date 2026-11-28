@@ -1,0 +1,33 @@
+{
+  "run_id": "L3-3_B",
+  "task_id": "L3-3",
+  "level": "L3",
+  "group": "B",
+  "title": "昼夜循环小岛",
+  "min_mesh": 8,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "blueprint_chars": 2878,
+  "rounds": [],
+  "trace": [
+    {
+      "stage": "B_blueprint",
+      "prompt_tokens": 1156,
+      "completion_tokens": 5496,
+      "total_tokens": 6652,
+      "seconds": 65.0,
+      "chars": 2878,
+      "truncated": false
+    },
+    {
+      "stage": "B_code",
+      "prompt_tokens": 2568,
+      "completion_tokens": 16665,
+      "total_tokens": 19233,
+      "seconds": 176.3,
+      "chars": 5827,
+      "truncated": false
+    }
+  ],
+  "tokens_total": 25885
+}

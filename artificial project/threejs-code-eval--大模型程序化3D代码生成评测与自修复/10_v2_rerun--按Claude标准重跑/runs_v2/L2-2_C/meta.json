@@ -1,0 +1,65 @@
+{
+  "run_id": "L2-2_C",
+  "task_id": "L2-2",
+  "level": "L2",
+  "group": "C",
+  "title": "小房子（双坡屋顶 + 门窗）",
+  "min_mesh": 8,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "blueprint_chars": 0,
+  "rounds": [
+    {
+      "round": 0,
+      "score": 88.89,
+      "n_pass": 10,
+      "fails": [
+        "C11_ground_support"
+      ]
+    },
+    {
+      "round": 1,
+      "score": 88.89,
+      "n_pass": 10,
+      "fails": [
+        "C11_ground_support"
+      ]
+    },
+    {
+      "round": 2,
+      "score": 100.0,
+      "n_pass": 11,
+      "fails": []
+    }
+  ],
+  "trace": [
+    {
+      "stage": "A_direct",
+      "prompt_tokens": 1021,
+      "completion_tokens": 23468,
+      "total_tokens": 24489,
+      "seconds": 253.8,
+      "chars": 7031,
+      "truncated": false
+    },
+    {
+      "stage": "C_r1_repair",
+      "prompt_tokens": 3560,
+      "completion_tokens": 3402,
+      "total_tokens": 6962,
+      "seconds": 30.4,
+      "chars": 7872,
+      "truncated": false
+    },
+    {
+      "stage": "C_r2_repair",
+      "prompt_tokens": 3895,
+      "completion_tokens": 3695,
+      "total_tokens": 7590,
+      "seconds": 33.2,
+      "chars": 7959,
+      "truncated": false
+    }
+  ],
+  "tokens_total": 39041
+}
