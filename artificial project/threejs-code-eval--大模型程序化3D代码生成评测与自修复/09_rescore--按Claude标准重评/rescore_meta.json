@@ -1,0 +1,87 @@
+{
+  "anchors": {
+    "L1-1": {
+      "nonbg": 0.3437,
+      "lum": 203.1,
+      "n_refs": 1,
+      "used": [
+        "webgl_geometry_shapes"
+      ]
+    },
+    "L1-2": {
+      "nonbg": 0.20505,
+      "lum": 11.1,
+      "n_refs": 2,
+      "used": [
+        "webgl_shadowmap_pointlight",
+        "sonnet45_galaxy"
+      ]
+    },
+    "L1-3": {
+      "nonbg": 0.8286,
+      "lum": 33.6,
+      "n_refs": 1,
+      "used": [
+        "webgl_lights_physical"
+      ]
+    },
+    "L2-1": {
+      "nonbg": 0.9692,
+      "lum": 116.1,
+      "n_refs": 1,
+      "used": [
+        "webgl_loader_gltf"
+      ]
+    },
+    "L2-2": {
+      "nonbg": 0.72115,
+      "lum": 101.95,
+      "n_refs": 2,
+      "used": [
+        "webgl_geometry_minecraft",
+        "sonnet45_house_interior"
+      ]
+    },
+    "L2-3": {
+      "nonbg": 0.43715000000000004,
+      "lum": 43.6,
+      "n_refs": 2,
+      "used": [
+        "webgl_shadowmap_viewer",
+        "sonnet45_house_interior"
+      ]
+    },
+    "L3-1": {
+      "nonbg": 0.61175,
+      "lum": 171.3,
+      "n_refs": 2,
+      "used": [
+        "webgl_lights_sunlight",
+        "claude_sidi_village"
+      ]
+    },
+    "L3-2": {
+      "nonbg": 0.29225,
+      "lum": 10.45,
+      "n_refs": 2,
+      "used": [
+        "webgl_points_sprites",
+        "sonnet45_galaxy"
+      ]
+    },
+    "L3-3": {
+      "nonbg": 0.968,
+      "lum": 163.35,
+      "n_refs": 2,
+      "used": [
+        "webgl_geometry_terrain",
+        "fable_terrain_island"
+      ]
+    }
+  },
+  "grades": {
+    "不合格": 17,
+    "合格": 5,
+    "参考级": 5
+  }
+}

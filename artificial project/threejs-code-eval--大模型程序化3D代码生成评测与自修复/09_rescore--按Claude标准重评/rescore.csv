@@ -1,0 +1,28 @@
+﻿run_id,task_id,level,group,title,静态得分,非背景占比,平均亮度,锚点_非背景,锚点_亮度,画面档位,技法_色调映射(ACES),技法_雾/天空,技法_阴影,技法_实例化,技法_后期泛光,技法_自发光,技法_曝光调节
+L1-1_A,L1-1,L1,A,几何体博物馆,88.89,0.6098,37.7,0.3437,203.1,不合格,True,True,True,False,False,False,True
+L1-1_B,L1-1,L1,B,几何体博物馆,88.89,0.477,26.3,0.3437,203.1,不合格,True,True,True,False,False,False,True
+L1-1_C,L1-1,L1,C,几何体博物馆,100.0,0.1874,29.9,0.3437,203.1,不合格,True,True,True,False,False,False,True
+L1-2_A,L1-2,L1,A,太阳系简化模型,77.78,0.0506,10.4,0.20505,11.1,不合格,True,False,False,False,False,True,True
+L1-2_B,L1-2,L1,B,太阳系简化模型,100.0,0.0632,8.6,0.20505,11.1,不合格,True,False,True,False,False,True,True
+L1-2_C,L1-2,L1,C,太阳系简化模型,100.0,0.1187,10.5,0.20505,11.1,不合格,True,False,False,False,False,True,True
+L1-3_A,L1-3,L1,A,抽象构成主义雕塑,100.0,0.3228,22.3,0.8286,33.6,不合格,True,True,True,False,False,False,True
+L1-3_B,L1-3,L1,B,抽象构成主义雕塑,100.0,0.5095,184.4,0.8286,33.6,合格,True,True,True,False,False,False,True
+L1-3_C,L1-3,L1,C,抽象构成主义雕塑,100.0,0.5723,201.3,0.8286,33.6,合格,True,True,True,False,False,False,True
+L2-1_A,L2-1,L2,A,现代椅（真实比例）,100.0,0.7563,52.8,0.9692,116.1,不合格,True,True,True,False,False,False,True
+L2-1_B,L2-1,L2,B,现代椅（真实比例）,88.89,0.7615,198.5,0.9692,116.1,合格,True,False,True,False,False,False,True
+L2-1_C,L2-1,L2,C,现代椅（真实比例）,100.0,0.3105,204.4,0.9692,116.1,不合格,True,True,True,False,False,False,True
+L2-2_A,L2-2,L2,A,小房子（双坡屋顶 + 门窗）,100.0,0.7371,134.7,0.72115,101.95,参考级,True,True,True,False,False,True,True
+L2-2_B,L2-2,L2,B,小房子（双坡屋顶 + 门窗）,88.89,0.566,118.8,0.72115,101.95,合格,True,False,True,False,False,True,True
+L2-2_C,L2-2,L2,C,小房子（双坡屋顶 + 门窗）,100.0,0.7406,121.8,0.72115,101.95,参考级,True,True,True,False,False,True,True
+L2-3_A,L2-3,L2,A,室内房间一角,100.0,0.8062,90.7,0.43715000000000004,43.6,参考级,True,False,True,False,False,True,True
+L2-3_B,L2-3,L2,B,室内房间一角,88.89,0.8669,94.2,0.43715000000000004,43.6,参考级,True,False,True,False,False,True,True
+L2-3_C,L2-3,L2,C,室内房间一角,100.0,0.9842,151.5,0.43715000000000004,43.6,参考级,True,False,True,False,False,True,True
+L3-1_A,L3-1,L3,A,黄昏街景（多光源）,100.0,0.8053,3.5,0.61175,171.3,不合格,True,True,True,False,False,True,True
+L3-1_B,L3-1,L3,B,黄昏街景（多光源）,88.89,0.6383,6.2,0.61175,171.3,不合格,True,False,True,False,False,True,True
+L3-1_C,L3-1,L3,C,黄昏街景（多光源）,100.0,0.6201,6.3,0.61175,171.3,不合格,True,True,True,False,False,True,True
+L3-2_A,L3-2,L3,A,呼吸灯光秀,88.89,0.2211,14.6,0.29225,10.45,合格,True,True,False,False,False,True,True
+L3-2_B,L3-2,L3,B,呼吸灯光秀,100.0,0.0305,6.4,0.29225,10.45,不合格,True,False,True,False,False,True,True
+L3-2_C,L3-2,L3,C,呼吸灯光秀,100.0,0.1179,10.1,0.29225,10.45,不合格,True,True,False,False,False,True,True
+L3-3_A,L3-3,L3,A,昼夜循环小岛,100.0,0.4968,81.4,0.968,163.35,不合格,True,True,True,False,False,False,True
+L3-3_B,L3-3,L3,B,昼夜循环小岛,100.0,0.6658,81.0,0.968,163.35,不合格,True,True,True,False,False,False,True
+L3-3_C,L3-3,L3,C,昼夜循环小岛,100.0,0.2226,22.0,0.968,163.35,不合格,True,True,True,False,False,False,True
