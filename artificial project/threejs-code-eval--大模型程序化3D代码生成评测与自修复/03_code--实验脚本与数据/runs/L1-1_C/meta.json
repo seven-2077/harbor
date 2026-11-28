@@ -1,0 +1,128 @@
+{
+  "run_id": "L1-1_C",
+  "task_id": "L1-1",
+  "level": "L1",
+  "group": "C",
+  "title": "几何体博物馆",
+  "min_mesh": 6,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "final_result": {
+    "checks": {
+      "C1_extract_js": true,
+      "C2_syntax_node_check": true,
+      "C3_renderer": true,
+      "C4_camera": true,
+      "C5_light": true,
+      "C6_animate_loop": true,
+      "C7_mesh_count": true,
+      "C8_material": true,
+      "C9_no_deprecated_api": true,
+      "C10_camera_lookat": true,
+      "C11_ground_support": true
+    },
+    "n_pass": 11,
+    "pass_ratio": 1.0,
+    "completeness_score": 100.0,
+    "syntax_rc": 0,
+    "syntax_error": "",
+    "extract_diag": "module",
+    "lex": {
+      "renderer_types": [
+        "WebGLRenderer"
+      ],
+      "camera_types": [
+        "PerspectiveCamera"
+      ],
+      "light_types": [
+        "HemisphereLight",
+        "DirectionalLight"
+      ],
+      "n_pointlight": 0,
+      "n_directional": 2,
+      "material_types": [
+        "MeshStandardMaterial"
+      ],
+      "n_geometry_ctor": 8,
+      "n_mesh_ctor": 4,
+      "mesh_estimate": 8,
+      "geometry_counts": {
+        "BoxGeometry": {
+          "est": 2,
+          "raw": 2,
+          "in_loops": 0
+        },
+        "SphereGeometry": {
+          "est": 1,
+          "raw": 1,
+          "in_loops": 0
+        },
+        "CylinderGeometry": {
+          "est": 2,
+          "raw": 2,
+          "in_loops": 0
+        },
+        "ConeGeometry": {
+          "est": 1,
+          "raw": 1,
+          "in_loops": 0
+        },
+        "TorusGeometry": {
+          "est": 1,
+          "raw": 1,
+          "in_loops": 0
+        },
+        "PlaneGeometry": {
+          "est": 1,
+          "raw": 1,
+          "in_loops": 0
+        }
+      },
+      "deprecated": [],
+      "n_requestanimationframe": 2,
+      "n_renderer_render": 1,
+      "camera_position": [
+        0,
+        8,
+        16
+      ],
+      "camera_lookat": [
+        0,
+        1,
+        0
+      ],
+      "code_lines_nonblank": 114,
+      "code_chars": 4487,
+      "has_ground_geometry": true,
+      "ground_y_hint": null,
+      "uses_srgb_color_space": false,
+      "n_loops": 3,
+      "loops_unknown_iters": 3,
+      "mesh_estimate_raw": 8,
+      "n_lights_total": 3,
+      "light_type_counts": {
+        "HemisphereLight": 1,
+        "DirectionalLight": 2
+      }
+    }
+  },
+  "rounds": [
+    {
+      "round": 0,
+      "score": 100.0,
+      "n_pass": 11,
+      "fails": []
+    }
+  ],
+  "tokens_total": 4824,
+  "latency_total": 37.54,
+  "wall_s": 37.9,
+  "trace": [
+    {
+      "stage": "C_r0_initial",
+      "tokens": 4824,
+      "latency_s": 37.54
+    }
+  ],
+  "blueprint_chars": 0
+}

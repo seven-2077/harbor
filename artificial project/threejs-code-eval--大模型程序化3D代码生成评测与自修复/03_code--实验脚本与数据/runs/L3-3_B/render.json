@@ -1,0 +1,32 @@
+{
+  "run_id": "L3-3_B",
+  "load_s": 11.15,
+  "fps": 38,
+  "canvas": {
+    "has_canvas": true,
+    "w": 900,
+    "h": 620,
+    "has_ctx": true,
+    "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "error_count": 0,
+  "errors": [],
+  "n_request_failed": 0,
+  "request_failed": [],
+  "n_warn": 0,
+  "warnings": [],
+  "screenshot": "screenshots/L3-3_B.png",
+  "nonbg_ratio": 0.6393,
+  "bg_color": [
+    76,
+    44,
+    58
+  ],
+  "brightness_mean": 79.0,
+  "brightness_std": 25.2,
+  "n_colors": 64,
+  "distinct_hue_bins": 6,
+  "bbox_w": 1.0,
+  "bbox_h": 0.679,
+  "bbox_cx": 0.498
+}

@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/GkaY/8XFi5RZF1tetGMSgvGRUec</id>
+  <title>arXiv Query: search_query=all:"procedural 3D" AND all:"large language model"&amp;id_list=&amp;start=0&amp;max_results=12</title>
+  <updated>2026-11-28T08:17:25Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22procedural+3D%22+AND+all:%22large+language+model%22&amp;start=0&amp;max_results=12&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>12</opensearch:itemsPerPage>
+  <opensearch:totalResults>4</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2601.12234v1</id>
+    <title>Proc3D: Procedural 3D Generation and Parametric Editing of 3D Shapes with Large Language Models</title>
+    <updated>2026-01-18T03:08:08Z</updated>
+    <link href="https://arxiv.org/abs/2601.12234v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.12234v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Generating 3D models has traditionally been a complex task requiring specialized expertise. While recent advances in generative AI have sought to automate this process, existing methods produce non-editable representation, such as meshes or point clouds, limiting their adaptability for iterative design. In this paper, we introduce Proc3D, a system designed to generate editable 3D models while enabling real-time modifications. At its core, Proc3D introduces procedural compact graph (PCG), a graph representation of 3D models, that encodes the algorithmic rules and structures necessary for generating the model. This representation exposes key parameters, allowing intuitive manual adjustments via sliders and checkboxes, as well as real-time, automated modifications through natural language prompts using Large Language Models (LLMs). We demonstrate Proc3D's capabilities using two generative approaches: GPT-4o with in-context learning (ICL) and a fine-tuned LLAMA-3 model. Experimental results show that Proc3D outperforms existing methods in editing efficiency, achieving more than 400x speedup over conventional approaches that require full regeneration for each modification. Additionally, Proc3D improves ULIP scores by 28%, a metric that evaluates the alignment between generated 3D models and text prompts. By enabling text-aligned 3D model generation along with precise, real-time parametric edits, Proc3D facilitates highly accurate text-based image editing applications.</summary>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-18T03:08:08Z</published>
+    <arxiv:primary_category term="cs.GR"/>
+    <author>
+      <name>Fadlullah Raji</name>
+    </author>
+    <author>
+      <name>Stefano Petrangeli</name>
+    </author>
+    <author>
+      <name>Matheus Gadelha</name>
+    </author>
+    <author>
+      <name>Yu Shen</name>
+    </author>
+    <author>
+      <name>Uttaran Bhattacharya</name>
+    </author>
+    <author>
+      <name>Gang Wu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.04536v1</id>
+    <title>3Dify: a Framework for Procedural 3D-CG Generation Assisted by LLMs Using MCP and RAG</title>
+    <updated>2025-10-06T07:00:06Z</updated>
+    <link href="https://arxiv.org/abs/2510.04536v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.04536v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper proposes "3Dify," a procedural 3D computer graphics (3D-CG) generation framework utilizing Large Language Models (LLMs). The framework enables users to generate 3D-CG content solely through natural language instructions. 3Dify is built upon Dify, an open-source platform for AI application development, and incorporates several state-of-the-art LLM-related technologies such as the Model Context Protocol (MCP) and Retrieval-Augmented Generation (RAG). For 3D-CG generation support, 3Dify automates the operation of various Digital Content Creation (DCC) tools via MCP. When DCC tools do not support MCP-based interaction, the framework employs the Computer-Using Agent (CUA) method to automate Graphical User Interface (GUI) operations. Moreover, to enhance image generation quality, 3Dify allows users to provide feedback by selecting preferred images from multiple candidates. The LLM then learns variable patterns from these selections and applies them to subsequent generations. Furthermore, 3Dify supports the integration of locally deployed LLMs, enabling users to utilize custom-developed models and to reduce both time and monetary costs associated with external API calls by leveraging their own computational resources.</summary>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-06T07:00:06Z</published>
+    <arxiv:primary_category term="cs.GR"/>
+    <author>
+      <name>Shun-ichiro Hayashi</name>
+    </author>
+    <author>
+      <name>Daichi Mukunoki</name>
+    </author>
+    <author>
+      <name>Tetsuya Hoshino</name>
+    </author>
+    <author>
+      <name>Satoshi Ohshima</name>
+    </author>
+    <author>
+      <name>Takahiro Katagiri</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.18644v1</id>
+    <title>Scene Co-pilot: Procedural Text to Video Generation with Human in the Loop</title>
+    <updated>2024-11-26T19:21:57Z</updated>
+    <link href="https://arxiv.org/abs/2411.18644v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.18644v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Video generation has achieved impressive quality, but it still suffers from artifacts such as temporal inconsistency and violation of physical laws. Leveraging 3D scenes can fundamentally resolve these issues by providing precise control over scene entities. To facilitate the easy generation of diverse photorealistic scenes, we propose Scene Copilot, a framework combining large language models (LLMs) with a procedural 3D scene generator. Specifically, Scene Copilot consists of Scene Codex, BlenderGPT, and Human in the loop. Scene Codex is designed to translate textual user input into commands understandable by the 3D scene generator. BlenderGPT provides users with an intuitive and direct way to precisely control the generated 3D scene and the final output video. Furthermore, users can utilize Blender UI to receive instant visual feedback. Additionally, we have curated a procedural dataset of objects in code format to further enhance our system's capabilities. Each component works seamlessly together to support users in generating desired 3D scenes. Extensive experiments demonstrate the capability of our framework in customizing 3D scenes and video generation.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-26T19:21:57Z</published>
+    <arxiv:comment>Videos are available at our project page: https://abolfazl-sh.github.io/Scene_co-pilot_site/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Zhaofang Qian</name>
+    </author>
+    <author>
+      <name>Abolfazl Sharifi</name>
+    </author>
+    <author>
+      <name>Tucker Carroll</name>
+    </author>
+    <author>
+      <name>Ser-Nam Lim</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2310.12945v2</id>
+    <title>3D-GPT: Procedural 3D Modeling with Large Language Models</title>
+    <updated>2024-05-29T01:35:15Z</updated>
+    <link href="https://arxiv.org/abs/2310.12945v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2310.12945v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In the pursuit of efficient automated content creation, procedural generation, leveraging modifiable parameters and rule-based systems, emerges as a promising approach. Nonetheless, it could be a demanding endeavor, given its intricate nature necessitating a deep understanding of rules, algorithms, and parameters. To reduce workload, we introduce 3D-GPT, a framework utilizing large language models~(LLMs) for instruction-driven 3D modeling. 3D-GPT positions LLMs as proficient problem solvers, dissecting the procedural 3D modeling tasks into accessible segments and appointing the apt agent for each task. 3D-GPT integrates three core agents: the task dispatch agent, the conceptualization agent, and the modeling agent. They collaboratively achieve two objectives. First, it enhances concise initial scene descriptions, evolving them into detailed forms while dynamically adapting the text based on subsequent instructions. Second, it integrates procedural generation, extracting parameter values from enriched text to effortlessly interface with 3D software for asset creation. Our empirical investigations confirm that 3D-GPT not only interprets and executes instructions, delivering reliable results but also collaborates effectively with human designers. Furthermore, it seamlessly integrates with Blender, unlocking expanded manipulation possibilities. Our work highlights the potential of LLMs in 3D modeling, offering a basic framework for future advancements in scene generation and animation.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-19T17:41:48Z</published>
+    <arxiv:comment>Project page: https://chuny1.github.io/3DGPT/3dgpt.html</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Chunyi Sun</name>
+    </author>
+    <author>
+      <name>Junlin Han</name>
+    </author>
+    <author>
+      <name>Weijian Deng</name>
+    </author>
+    <author>
+      <name>Xinlong Wang</name>
+    </author>
+    <author>
+      <name>Zishan Qin</name>
+    </author>
+    <author>
+      <name>Stephen Gould</name>
+    </author>
+  </entry>
+</feed>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一栋小房子</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; height: 100%; background: #9ec9e8; }
+  canvas { display: block; }
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+// ---------- 场景 ----------
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9ec9e8);
+
+// ---------- 相机 ----------
+const camera = new THREE.PerspectiveCamera(
+  50,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  200
+);
+camera.position.set(8, 6, 8);
+camera.lookAt(0, 2, 0);
+
+// ---------- 渲染器 ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+document.body.appendChild(renderer.domElement);
+
+// ---------- 光源 ----------
+const hemiLight = new THREE.HemisphereLight(0xbfd8ff, 0x3c6b35, 0.85);
+hemiLight.position.set(0, 12, 0);
+hemiLight.castShadow = false;
+scene.add(hemiLight);
+
+const dirLight = new THREE.DirectionalLight(0xfff2d6, 1.70);
+dirLight.position.set(8, 12, 6);
+dirLight.target.position.set(0, 2, 0);
+dirLight.castShadow = true;
+dirLight.shadow.mapSize.set(2048, 2048);
+dirLight.shadow.camera.left = -12;
+dirLight.shadow.camera.right = 12;
+dirLight.shadow.camera.top = 12;
+dirLight.shadow.camera.bottom = -12;
+dirLight.shadow.camera.near = 1;
+dirLight.shadow.camera.far = 40;
+dirLight.shadow.bias = -0.0005;
+dirLight.shadow.normalBias = 0.02;
+scene.add(dirLight);
+scene.add(dirLight.target);
+
+// ---------- 1. 草地 ----------
+const groundGeo = new THREE.PlaneGeometry(40, 40, 1, 1);
+const groundMat = new THREE.MeshStandardMaterial({
+  color: 0x4f7f3a,
+  metalness: 0.0,
+  roughness: 0.95
+});
+const ground = new THREE.Mesh(groundGeo, groundMat);
+ground.position.set(0, 0, 0);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// ---------- 2. 墙体 ----------
+const wallsGeo = new THREE.BoxGeometry(6, 4, 5);
+const wallsMat = new THREE.MeshStandardMaterial({
+  color: 0xe9dcc0,
+  metalness: 0.0,
+  roughness: 0.80
+});
+const walls = new THREE.Mesh(wallsGeo, wallsMat);
+walls.position.set(0, 2, 0);
+walls.castShadow = true;
+walls.receiveShadow = true;
+scene.add(walls);
+
+// ---------- 3. 屋顶左坡 ----------
+const roofMat = new THREE.MeshStandardMaterial({
+  color: 0x8c3b2e,
+  metalness: 0.05,
+  roughness: 0.65
+});
+
+const roofLeftGeo = new THREE.BoxGeometry(3.8, 0.2, 5.6);
+const roofLeft = new THREE.Mesh(roofLeftGeo, roofMat);
+roofLeft.position.set(-1.65, 4.90, 0);
+roofLeft.rotation.z = Math.PI / 6;
+roofLeft.castShadow = true;
+roofLeft.receiveShadow = true;
+scene.add(roofLeft);
+
+// ---------- 4. 屋顶右坡 ----------
+const roofRightGeo = new THREE.BoxGeometry(3.8, 0.2, 5.6);
+const roofRight = new THREE.Mesh(roofRightGeo, roofMat);
+roofRight.position.set(1.65, 4.90, 0);
+roofRight.rotation.z = -Math.PI / 6;
+roofRight.castShadow = true;
+roofRight.receiveShadow = true;
+scene.add(roofRight);
+
+// ---------- 5. 门 ----------
+const doorGeo = new THREE.BoxGeometry(1, 2, 0.08);
+const doorMat = new THREE.MeshStandardMaterial({
+  color: 0x5a3a24,
+  metalness: 0.15,
+  roughness: 0.45
+});
+const door = new THREE.Mesh(doorGeo, doorMat);
+door.position.set(-1.6, 1.0, 2.54);
+door.castShadow = true;
+scene.add(door);
+
+// ---------- 6. 左窗 ----------
+const windowMatA = new THREE.MeshStandardMaterial({
+  color: 0x9fd8ec,
+  metalness: 0.25,
+  roughness: 0.15,
+  emissive: 0x0d2733,
+  emissiveIntensity: 0.4
+});
+const windowAGeo = new THREE.BoxGeometry(1, 1, 0.1);
+const windowA = new THREE.Mesh(windowAGeo, windowMatA);
+windowA.position.set(0.7, 2.2, 2.55);
+windowA.castShadow = true;
+scene.add(windowA);
+
+// ---------- 7. 右窗 ----------
+const windowMatB = new THREE.MeshStandardMaterial({
+  color: 0x9fd8ec,
+  metalness: 0.25,
+  roughness: 0.15,
+  emissive: 0x0d2733,
+  emissiveIntensity: 0.4
+});
+const windowBGeo = new THREE.BoxGeometry(1, 1, 0.1);
+const windowB = new THREE.Mesh(windowBGeo, windowMatB);
+windowB.position.set(2.1, 2.2, 2.55);
+windowB.castShadow = true;
+scene.add(windowB);
+
+// ---------- 时钟与动画 ----------
+const clock = new THREE.Clock();
+const ENABLE_WINDOW_PULSE = false;
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const t = clock.getElapsedTime();
+
+  if (ENABLE_WINDOW_PULSE) {
+    windowA.material.emissiveIntensity = 0.3 + 0.15 * Math.sin(t * 1.2);
+    windowB.material.emissiveIntensity = 0.3 + 0.15 * Math.sin(t * 1.2 + Math.PI);
+  }
+
+  renderer.render(scene, camera);
+}
+animate();
+
+// ---------- resize ----------
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+});
+</script>
+</body>
+</html>

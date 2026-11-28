@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>太阳系简化模型</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #05060a; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05060a);
+
+const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 200);
+camera.position.set(0, 9, 21);
+camera.lookAt(0, 2, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
+renderer.shadowMap.enabled = false;
+document.body.appendChild(renderer.domElement);
+
+// ---- 光源 ----
+const ambient = new THREE.AmbientLight(0xffffff, 0.35);
+scene.add(ambient);
+
+const sunLight = new THREE.PointLight(0xffcc66, 3.0, 0, 2);
+sunLight.position.set(0, 2.0, 0);
+sunLight.castShadow = false;
+scene.add(sunLight);
+
+const fillLight = new THREE.DirectionalLight(0xaaccff, 0.45);
+fillLight.position.set(12, 14, 10);
+fillLight.castShadow = false;
+scene.add(fillLight);
+
+// ---- M1 太阳 ----
+const sunGeo = new THREE.SphereGeometry(2.0, 32, 24);
+const sunMat = new THREE.MeshStandardMaterial({
+  color: 0xffdd00,
+  emissive: 0xffaa00,
+  emissiveIntensity: 1.6,
+  metalness: 0.0,
+  roughness: 0.5
+});
+const sunMesh = new THREE.Mesh(sunGeo, sunMat);
+sunMesh.position.set(0, 2.0, 0);
+sunMesh.rotation.set(0, 0, 0);
+scene.add(sunMesh);
+
+// ---- M5 / M6 / M7 轨道环 ----
+const orbitMat = new THREE.MeshStandardMaterial({
+  color: 0x8899aa,
+  metalness: 0.2,
+  roughness: 0.8,
+  emissive: 0x223344,
+  emissiveIntensity: 0.4
+});
+const orbitRadii = [5.0, 8.0, 11.0];
+for (const r of orbitRadii) {
+  const geo = new THREE.TorusGeometry(r, 0.03, 8, 128);
+  const ring = new THREE.Mesh(geo, orbitMat);
+  ring.position.set(0, 2.0, 0);
+  ring.rotation.set(-Math.PI / 2, 0, 0);
+  scene.add(ring);
+}
+
+// ---- M8 地面 / 背景底盘 ----
+const groundGeo = new THREE.PlaneGeometry(40, 40);
+const groundMat = new THREE.MeshStandardMaterial({
+  color: 0x101018,
+  metalness: 0.0,
+  roughness: 0.9
+});
+const ground = new THREE.Mesh(groundGeo, groundMat);
+ground.position.set(0, 0, 0);
+ground.rotation.set(-Math.PI / 2, 0, 0);
+scene.add(ground);
+
+// ---- 行星统一数据 ----
+const PLANETS = [
+  { orbitRadius: 5.0,  speed: 0.80, size: 0.4, color: 0x4488ff, spin: 1.60, mesh: null },
+  { orbitRadius: 8.0,  speed: 0.50, size: 0.6, color: 0x33cc66, spin: 1.10, mesh: null },
+  { orbitRadius: 11.0, speed: 0.32, size: 0.8, color: 0xff6633, spin: 0.80, mesh: null }
+];
+
+for (const p of PLANETS) {
+  const geo = new THREE.SphereGeometry(p.size, 24, 16);
+  const mat = new THREE.MeshStandardMaterial({
+    color: p.color,
+    metalness: 0.1,
+    roughness: 0.6,
+    emissive: 0x000000
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.set(p.orbitRadius, 2.0, 0);
+  scene.add(mesh);
+  p.mesh = mesh;
+}
+
+// ---- 动画循环 ----
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const dt = clock.getDelta();
+  const t = clock.getElapsedTime();
+
+  for (const planet of PLANETS) {
+    const a = t * planet.speed;
+    planet.mesh.position.x = planet.orbitRadius * Math.cos(a);
+    planet.mesh.position.z = planet.orbitRadius * Math.sin(a);
+    planet.mesh.position.y = 2.0;
+    planet.mesh.rotation.y += planet.spin * dt;
+  }
+
+  sunMesh.rotation.y += 0.25 * dt;
+  sunMat.emissiveIntensity = 1.6 + 0.15 * Math.sin(t * 2.0);
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+// ---- resize ----
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>

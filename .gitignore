@@ -1,0 +1,8 @@
+# Python 缓存与临时产物
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# 本地虚拟环境
+venv/
+.env

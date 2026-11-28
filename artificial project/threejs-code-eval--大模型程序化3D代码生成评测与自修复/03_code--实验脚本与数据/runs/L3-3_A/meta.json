@@ -1,0 +1,111 @@
+{
+  "run_id": "L3-3_A",
+  "task_id": "L3-3",
+  "level": "L3",
+  "group": "A",
+  "title": "昼夜循环小岛",
+  "min_mesh": 8,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "final_result": {
+    "checks": {
+      "C1_extract_js": true,
+      "C2_syntax_node_check": true,
+      "C3_renderer": true,
+      "C4_camera": true,
+      "C5_light": true,
+      "C6_animate_loop": true,
+      "C7_mesh_count": true,
+      "C8_material": true,
+      "C9_no_deprecated_api": true,
+      "C10_camera_lookat": true,
+      "C11_ground_support": true
+    },
+    "n_pass": 11,
+    "pass_ratio": 1.0,
+    "completeness_score": 100.0,
+    "syntax_rc": 0,
+    "syntax_error": "",
+    "extract_diag": "module",
+    "lex": {
+      "renderer_types": [
+        "WebGLRenderer"
+      ],
+      "camera_types": [
+        "PerspectiveCamera"
+      ],
+      "light_types": [
+        "AmbientLight",
+        "DirectionalLight"
+      ],
+      "n_pointlight": 0,
+      "n_directional": 1,
+      "material_types": [
+        "MeshStandardMaterial"
+      ],
+      "n_geometry_ctor": 22,
+      "n_mesh_ctor": 22,
+      "mesh_estimate": 22,
+      "geometry_counts": {
+        "SphereGeometry": {
+          "est": 3,
+          "raw": 1,
+          "in_loops": 1
+        },
+        "CylinderGeometry": {
+          "est": 6,
+          "raw": 3,
+          "in_loops": 1
+        },
+        "ConeGeometry": {
+          "est": 12,
+          "raw": 3,
+          "in_loops": 3
+        },
+        "PlaneGeometry": {
+          "est": 1,
+          "raw": 1,
+          "in_loops": 0
+        }
+      },
+      "deprecated": [],
+      "n_requestanimationframe": 1,
+      "n_renderer_render": 1,
+      "camera_position": [
+        14,
+        9,
+        14
+      ],
+      "camera_lookat": [
+        0,
+        1,
+        0
+      ],
+      "code_lines_nonblank": 162,
+      "code_chars": 6064,
+      "has_ground_geometry": true,
+      "ground_y_hint": null,
+      "uses_srgb_color_space": false,
+      "n_loops": 2,
+      "loops_unknown_iters": 0,
+      "mesh_estimate_raw": 8,
+      "n_lights_total": 2,
+      "light_type_counts": {
+        "AmbientLight": 1,
+        "DirectionalLight": 1
+      }
+    }
+  },
+  "rounds": [],
+  "tokens_total": 8466,
+  "latency_total": 72.5,
+  "wall_s": 73.0,
+  "trace": [
+    {
+      "stage": "A_direct",
+      "tokens": 8466,
+      "latency_s": 72.5
+    }
+  ],
+  "blueprint_chars": 0
+}

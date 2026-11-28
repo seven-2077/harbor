@@ -1,0 +1,121 @@
+{
+  "run_id": "L2-3_B",
+  "task_id": "L2-3",
+  "level": "L2",
+  "group": "B",
+  "title": "室内房间一角",
+  "min_mesh": 12,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "final_result": {
+    "checks": {
+      "C1_extract_js": true,
+      "C2_syntax_node_check": true,
+      "C3_renderer": true,
+      "C4_camera": true,
+      "C5_light": true,
+      "C6_animate_loop": true,
+      "C7_mesh_count": false,
+      "C8_material": true,
+      "C9_no_deprecated_api": true,
+      "C10_camera_lookat": true,
+      "C11_ground_support": true
+    },
+    "n_pass": 10,
+    "pass_ratio": 0.9091,
+    "completeness_score": 88.89,
+    "syntax_rc": 0,
+    "syntax_error": "",
+    "extract_diag": "module",
+    "lex": {
+      "renderer_types": [
+        "WebGLRenderer"
+      ],
+      "camera_types": [
+        "PerspectiveCamera"
+      ],
+      "light_types": [
+        "AmbientLight",
+        "PointLight"
+      ],
+      "n_pointlight": 2,
+      "n_directional": 0,
+      "material_types": [
+        "MeshStandardMaterial"
+      ],
+      "n_geometry_ctor": 7,
+      "n_mesh_ctor": 7,
+      "mesh_estimate": 7,
+      "geometry_counts": {
+        "BoxGeometry": {
+          "est": 3,
+          "raw": 3,
+          "in_loops": 0
+        },
+        "SphereGeometry": {
+          "est": 1,
+          "raw": 1,
+          "in_loops": 0
+        },
+        "CylinderGeometry": {
+          "est": 1,
+          "raw": 1,
+          "in_loops": 0
+        },
+        "ConeGeometry": {
+          "est": 1,
+          "raw": 1,
+          "in_loops": 0
+        },
+        "PlaneGeometry": {
+          "est": 1,
+          "raw": 1,
+          "in_loops": 0
+        }
+      },
+      "deprecated": [],
+      "n_requestanimationframe": 1,
+      "n_renderer_render": 1,
+      "camera_position": [
+        3.5,
+        2.2,
+        3.5
+      ],
+      "camera_lookat": [
+        0,
+        1.2,
+        0
+      ],
+      "code_lines_nonblank": 180,
+      "code_chars": 6301,
+      "has_ground_geometry": true,
+      "ground_y_hint": null,
+      "uses_srgb_color_space": false,
+      "n_loops": 1,
+      "loops_unknown_iters": 0,
+      "mesh_estimate_raw": 7,
+      "n_lights_total": 3,
+      "light_type_counts": {
+        "AmbientLight": 1,
+        "PointLight": 2
+      }
+    }
+  },
+  "rounds": [],
+  "tokens_total": 23015,
+  "latency_total": 172.42000000000002,
+  "wall_s": 172.8,
+  "trace": [
+    {
+      "stage": "B_blueprint",
+      "tokens": 10093,
+      "latency_s": 87.68
+    },
+    {
+      "stage": "B_code",
+      "tokens": 12922,
+      "latency_s": 84.74
+    }
+  ],
+  "blueprint_chars": 6768
+}

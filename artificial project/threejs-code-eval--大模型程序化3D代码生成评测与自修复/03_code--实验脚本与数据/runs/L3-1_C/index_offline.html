@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>黄昏街景 · Three.js</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0a1120; }
+    canvas { display: block; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../vendor/three.module.js",
+      "three/addons/": "../../vendor/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+/* ---------------- 渲染器 ---------------- */
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+/* ---------------- 场景 ---------------- */
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0a1120);
+scene.fog = new THREE.Fog(0x0a1120, 26, 70);
+
+/* ---------------- 相机 ---------------- */
+const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 300);
+camera.position.set(12, 6, 16);
+camera.lookAt(0, 2, 0);
+
+/* ---------------- 地面 ---------------- */
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(40, 40),
+  new THREE.MeshStandardMaterial({ color: 0x121924, roughness: 0.15, metalness: 0.6 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = 0;
+ground.receiveShadow = true;
+scene.add(ground);
+
+/* 路面 */
+const roadMat = new THREE.MeshStandardMaterial({ color: 0x0b1017, roughness: 0.2, metalness: 0.55 });
+const road = new THREE.Mesh(new THREE.PlaneGeometry(40, 6.5), roadMat);
+road.rotation.x = -Math.PI / 2;
+road.position.set(0, 0.005, 0);
+road.receiveShadow = true;
+scene.add(road);
+
+/* 两侧路肩 */
+const curbMat = new THREE.MeshStandardMaterial({ color: 0x1a2331, roughness: 0.85, metalness: 0.15 });
+const curbNorth = new THREE.Mesh(new THREE.BoxGeometry(40, 0.14, 1.1), curbMat);
+curbNorth.position.set(0, 0.07, -3.85);
+curbNorth.castShadow = true;
+curbNorth.receiveShadow = true;
+scene.add(curbNorth);
+
+const curbSouth = new THREE.Mesh(new THREE.BoxGeometry(40, 0.14, 1.1), curbMat);
+curbSouth.position.set(0, 0.07, 3.85);
+curbSouth.castShadow = true;
+curbSouth.receiveShadow = true;
+scene.add(curbSouth);
+
+/* ---------------- 灯光 ---------------- */
+const hemi = new THREE.HemisphereLight(0x2b3f63, 0x0a0d14, 0.28);
+scene.add(hemi);
+
+const dir = new THREE.DirectionalLight(0x9fc0ff, 1.9);
+dir.position.set(9, 14, -11);
+dir.target.position.set(0, 0, 0);
+dir.castShadow = true;
+dir.shadow.mapSize.set(1024, 1024);
+dir.shadow.camera.near = 1;
+dir.shadow.camera.far = 70;
+dir.shadow.camera.left = -22;
+dir.shadow.camera.right = 22;
+dir.shadow.camera.top = 24;
+dir.shadow.camera.bottom = -24;
+dir.shadow.bias = -0.0008;
+scene.add(dir);
+scene.add(dir.target);
+
+/* ---------------- 建筑体块 ---------------- */
+const buildingsGroup = new THREE.Group();
+scene.add(buildingsGroup);
+
+const bMat1 = new THREE.MeshStandardMaterial({ color: 0x2b3648, roughness: 0.72, metalness: 0.25 });
+const bMat2 = new THREE.MeshStandardMaterial({ color: 0x232c3d, roughness: 0.72, metalness: 0.25 });
+const bMat3 = new THREE.MeshStandardMaterial({ color: 0x303d52, roughness: 0.72, metalness: 0.25 });
+
+const b1 = new THREE.Mesh(new THREE.BoxGeometry(2.9, 3.4, 3.2), bMat1);
+b1.position.set(-13.5, 1.7, -5.6);
+b1.castShadow = true; b1.receiveShadow = true;
+buildingsGroup.add(b1);
+
+const b2 = new THREE.Mesh(new THREE.BoxGeometry(3.2, 6.8, 2.9), bMat2);
+b2.position.set(-13.5, 3.4, 5.6);
+b2.castShadow = true; b2.receiveShadow = true;
+buildingsGroup.add(b2);
+
+const b3 = new THREE.Mesh(new THREE.BoxGeometry(2.6, 4.6, 3.2), bMat3);
+b3.position.set(-7.5, 2.3, -5.6);
+b3.castShadow = true; b3.receiveShadow = true;
+buildingsGroup.add(b3);
+
+const b4 = new THREE.Mesh(new THREE.BoxGeometry(3.5, 7.6, 3.0), bMat1);
+b4.position.set(-7.5, 3.8, 5.6);
+b4.castShadow = true; b4.receiveShadow = true;
+buildingsGroup.add(b4);
+
+const b5 = new THREE.Mesh(new THREE.BoxGeometry(2.8, 2.6, 3.3), bMat2);
+b5.position.set(-1.5, 1.3, -5.6);
+b5.castShadow = true; b5.receiveShadow = true;
+buildingsGroup.add(b5);
+
+const b6 = new THREE.Mesh(new THREE.BoxGeometry(2.6, 5.8, 3.0), bMat3);
+b6.position.set(-1.5, 2.9, 5.6);
+b6.castShadow = true; b6.receiveShadow = true;
+buildingsGroup.add(b6);
+
+const b7 = new THREE.Mesh(new THREE.BoxGeometry(3.1, 3.0, 3.4), bMat2);
+b7.position.set(5.0, 1.5, -5.6);
+b7.castShadow = true; b7.receiveShadow = true;
+buildingsGroup.add(b7);
+
+const b8 = new THREE.Mesh(new THREE.BoxGeometry(2.9, 7.0, 3.0), bMat1);
+b8.position.set(5.0, 3.5, 5.6);
+b8.castShadow = true; b8.receiveShadow = true;
+buildingsGroup.add(b8);
+
+const b9 = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.2, 3.2), bMat3);
+b9.position.set(11.5, 1.1, -5.6);
+b9.castShadow = true; b9.receiveShadow = true;
+buildingsGroup.add(b9);
+
+const b10 = new THREE.Mesh(new THREE.BoxGeometry(2.7, 6.2, 3.3), bMat2);
+b10.position.set(11.5, 3.1, 5.6);
+b10.castShadow = true; b10.receiveShadow = true;
+buildingsGroup.add(b10);
+
+/* 随时间缓慢自转的两个建筑体块 */
+const spinning = [
+  { mesh: b4, speed: 0.32, offset: 1.5 },
+  { mesh: b7, speed: -0.24, offset: 3.0 }
+];
+
+/* ---------------- 路灯 ---------------- */
+const lamps = [];
+
+const poleMat = new THREE.MeshStandardMaterial({ color: 0x1b2331, roughness: 0.6, metalness: 0.7 });
+const baseMat = new THREE.MeshStandardMaterial({ color: 0x141b26, roughness: 0.8, metalness: 0.4 });
+const bulbMat = new THREE.MeshStandardMaterial({
+  color: 0xffe0b0,
+  emissive: 0xffa858,
+  emissiveIntensity: 2.2,
+  roughness: 0.35,
+  metalness: 0.1
+});
+
+/* 路灯 1 */
+const pole1 = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.14, 3.0, 12), poleMat);
+pole1.position.set(-10, 1.5, 2.6);
+pole1.castShadow = true;
+scene.add(pole1);
+
+const base1 = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.36, 0.22, 14), baseMat);
+base1.position.set(-10, 0.11, 2.6);
+base1.castShadow = true;
+base1.receiveShadow = true;
+scene.add(base1);
+
+const bulb1 = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 14), bulbMat);
+bulb1.position.set(-10, 3.15, 2.6);
+scene.add(bulb1);
+
+const light1 = new THREE.PointLight(0xffb066, 3.0, 15, 2);
+light1.position.set(-10, 3.0, 2.6);
+scene.add(light1);
+lamps.push({ light: light1, base: 3.0, phase: 0 });
+
+/* 路灯 2 */
+const pole2 = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.14, 3.0, 12), poleMat);
+pole2.position.set(0, 1.5, 2.6);
+pole2.castShadow = true;
+scene.add(pole2);
+
+const base2 = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.36, 0.22, 14), baseMat);
+base2.position.set(0, 0.11, 2.6);
+base2.castShadow = true;
+base2.receiveShadow = true;
+scene.add(base2);
+
+const bulb2 = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 14), bulbMat);
+bulb2.position.set(0, 3.15, 2.6);
+scene.add(bulb2);
+
+const light2 = new THREE.PointLight(0xffb066, 4.0, 15, 2);
+light2.position.set(0, 3.0, 2.6);
+scene.add(light2);
+lamps.push({ light: light2, base: 4.0, phase: 2.1 });
+
+/* 路灯 3 */
+const pole3 = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.14, 3.0, 12), poleMat);
+pole3.position.set(10, 1.5, 2.6);
+pole3.castShadow = true;
+scene.add(pole3);
+
+const base3 = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.36, 0.22, 14), baseMat);
+base3.position.set(10, 0.11, 2.6);
+base3.castShadow = true;
+base3.receiveShadow = true;
+scene.add(base3);
+
+const bulb3 = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 14), bulbMat);
+bulb3.position.set(10, 3.15, 2.6);
+scene.add(bulb3);
+
+const light3 = new THREE.PointLight(0xffb066, 3.5, 15, 2);
+light3.position.set(10, 3.0, 2.6);
+scene.add(light3);
+lamps.push({ light: light3, base: 3.5, phase: 4.2 });
+
+/* ---------------- 动画循环 ---------------- */
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const t = clock.getElapsedTime();
+
+  for (const s of spinning) {
+    s.mesh.rotation.y = s.offset + t * s.speed;
+  }
+
+  buildingsGroup.position.y = Math.sin(t * 0.5) * 0.12;
+
+  for (const l of lamps) {
+    l.light.intensity = l.base * (1 + 0.2 * Math.sin(t * 1.5 + l.phase));
+  }
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+/* ---------------- 自适应窗口 ---------------- */
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>

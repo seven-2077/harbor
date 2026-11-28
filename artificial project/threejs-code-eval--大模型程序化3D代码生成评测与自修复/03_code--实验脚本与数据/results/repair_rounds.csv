@@ -1,0 +1,17 @@
+﻿run_id,task_id,round,score,n_pass,fails
+L1-1_C,L1-1,0,100.0,11,
+L1-2_C,L1-2,0,77.78,9,C7_mesh_count|C11_ground_support
+L1-2_C,L1-2,1,100.0,11,
+L1-3_C,L1-3,0,0.0,1,C1_extract_js|C2_syntax_node_check|C3_renderer|C4_camera|C5_light|C6_animate_loop|C7_mesh_count|C8_material|C10_camera_lookat|C11_ground_support
+L1-3_C,L1-3,1,88.89,10,C10_camera_lookat
+L1-3_C,L1-3,2,100.0,11,
+L2-1_C,L2-1,0,100.0,11,
+L2-2_C,L2-2,0,100.0,11,
+L2-3_C,L2-3,0,88.89,10,C7_mesh_count
+L2-3_C,L2-3,1,100.0,11,
+L3-1_C,L3-1,0,88.89,10,C7_mesh_count
+L3-1_C,L3-1,1,100.0,11,
+L3-2_C,L3-2,0,88.89,10,C7_mesh_count
+L3-2_C,L3-2,1,100.0,11,
+L3-3_C,L3-3,0,88.89,10,C7_mesh_count
+L3-3_C,L3-3,1,100.0,11,

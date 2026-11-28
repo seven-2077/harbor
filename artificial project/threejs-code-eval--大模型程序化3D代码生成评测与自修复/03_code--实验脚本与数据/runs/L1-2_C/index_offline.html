@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>太阳系简化模型 - Three.js</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #04060f; }
+  canvas { display: block; }
+</style>
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.js","three/addons/":"../../vendor/addons/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+/* ---------------- 基础环境 ---------------- */
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x04060f);
+
+const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 500);
+camera.position.set(0, 10, 20);
+camera.lookAt(0, 2, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.body.appendChild(renderer.domElement);
+
+/* ---------------- 光源 ---------------- */
+const ambient = new THREE.AmbientLight(0x8899ff, 0.35);
+scene.add(ambient);
+
+const sunLight = new THREE.PointLight(0xffcc66, 90, 0, 2);
+sunLight.position.set(0, 2, 0);
+scene.add(sunLight);
+
+const fillLight = new THREE.DirectionalLight(0x6688ff, 0.6);
+fillLight.position.set(-8, 12, 8);
+scene.add(fillLight);
+
+/* ---------------- 地面（y ≈ 0） ---------------- */
+const groundGeometry = new THREE.PlaneGeometry(38, 38);
+const groundMaterial = new THREE.MeshStandardMaterial({
+  color: 0x0a1230,
+  roughness: 0.95,
+  metalness: 0.05
+});
+const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+ground.rotation.x = -Math.PI / 2;
+ground.position.set(0, 0, 0);
+scene.add(ground);
+
+/* ---------------- 太阳 ---------------- */
+const sunGeometry = new THREE.SphereGeometry(2.0, 48, 32);
+const sunMaterial = new THREE.MeshStandardMaterial({
+  color: 0xffdd33,
+  emissive: 0xffaa00,
+  emissiveIntensity: 1.6,
+  roughness: 0.35,
+  metalness: 0.0
+});
+const sun = new THREE.Mesh(sunGeometry, sunMaterial);
+sun.position.set(0, 2, 0);
+scene.add(sun);
+
+const sunGlow = new THREE.Mesh(
+  new THREE.SphereGeometry(2.2, 32, 24),
+  new THREE.MeshBasicMaterial({
+    color: 0xffaa33,
+    transparent: true,
+    opacity: 0.16,
+    depthWrite: false
+  })
+);
+sunGlow.position.set(0, 2.3, 0);
+scene.add(sunGlow);
+
+/* ---------------- 行星参数数组 ---------------- */
+const PLANET_Y = 2.0;
+
+const PLANET_DATA = [
+  { orbitRadius: 5.0,  speed: 0.95, size: 0.4, color: 0x66ccff, spin: 1.7, phase: 0.0,
+    moonSize: 0.14, moonRadius: 1.0, moonSpeed: 2.4, moonPhase: 1.2 },
+  { orbitRadius: 8.0,  speed: 0.55, size: 0.6, color: 0xff8866, spin: 1.2, phase: 2.1,
+    moonSize: 0.18, moonRadius: 1.3, moonSpeed: 1.8, moonPhase: 3.4 },
+  { orbitRadius: 11.0, speed: 0.34, size: 0.8, color: 0x99ee88, spin: 0.9, phase: 4.3,
+    moonSize: 0.22, moonRadius: 1.6, moonSpeed: 1.3, moonPhase: 5.1 }
+];
+
+function makePlanetMaterial(color) {
+  return new THREE.MeshStandardMaterial({
+    color: color,
+    emissive: new THREE.Color(color).multiplyScalar(0.12),
+    emissiveIntensity: 1.0,
+    roughness: 0.55,
+    metalness: 0.15
+  });
+}
+
+const moonMaterial = new THREE.MeshStandardMaterial({
+  color: 0xcfd8e8,
+  emissive: 0x1a2436,
+  emissiveIntensity: 0.8,
+  roughness: 0.8,
+  metalness: 0.1
+});
+
+/* ---------------- 轨道线（3 条） ---------------- */
+const ringMaterial = new THREE.MeshStandardMaterial({
+  color: 0x4a6fc0,
+  emissive: 0x142a55,
+  emissiveIntensity: 0.9,
+  roughness: 0.8,
+  metalness: 0.2,
+  transparent: true,
+  opacity: 0.7
+});
+
+const ring1 = new THREE.Mesh(new THREE.TorusGeometry(PLANET_DATA[0].orbitRadius, 0.035, 8, 160), ringMaterial);
+ring1.rotation.x = Math.PI / 2;
+ring1.position.set(0, PLANET_Y, 0);
+scene.add(ring1);
+
+const ring2 = new THREE.Mesh(new THREE.TorusGeometry(PLANET_DATA[1].orbitRadius, 0.035, 8, 180), ringMaterial);
+ring2.rotation.x = Math.PI / 2;
+ring2.position.set(0, PLANET_Y, 0);
+scene.add(ring2);
+
+const ring3 = new THREE.Mesh(new THREE.TorusGeometry(PLANET_DATA[2].orbitRadius, 0.035, 8, 200), ringMaterial);
+ring3.rotation.x = Math.PI / 2;
+ring3.position.set(0, PLANET_Y, 0);
+scene.add(ring3);
+
+/* ---------------- 行星本体（3 颗） ---------------- */
+const planet1 = new THREE.Mesh(
+  new THREE.SphereGeometry(PLANET_DATA[0].size, 32, 24),
+  makePlanetMaterial(PLANET_DATA[0].color)
+);
+planet1.position.set(Math.cos(PLANET_DATA[0].phase) * PLANET_DATA[0].orbitRadius, PLANET_Y,
+                     Math.sin(PLANET_DATA[0].phase) * PLANET_DATA[0].orbitRadius);
+scene.add(planet1);
+
+const planet2 = new THREE.Mesh(
+  new THREE.SphereGeometry(PLANET_DATA[1].size, 32, 24),
+  makePlanetMaterial(PLANET_DATA[1].color)
+);
+planet2.position.set(Math.cos(PLANET_DATA[1].phase) * PLANET_DATA[1].orbitRadius, PLANET_Y,
+                     Math.sin(PLANET_DATA[1].phase) * PLANET_DATA[1].orbitRadius);
+scene.add(planet2);
+
+const planet3 = new THREE.Mesh(
+  new THREE.SphereGeometry(PLANET_DATA[2].size, 32, 24),
+  makePlanetMaterial(PLANET_DATA[2].color)
+);
+planet3.position.set(Math.cos(PLANET_DATA[2].phase) * PLANET_DATA[2].orbitRadius, PLANET_Y,
+                     Math.sin(PLANET_DATA[2].phase) * PLANET_DATA[2].orbitRadius);
+scene.add(planet3);
+
+/* ---------------- 卫星（每颗行星 1 颗） ---------------- */
+const moon1 = new THREE.Mesh(new THREE.SphereGeometry(PLANET_DATA[0].moonSize, 16, 12), moonMaterial);
+scene.add(moon1);
+
+const moon2 = new THREE.Mesh(new THREE.SphereGeometry(PLANET_DATA[1].moonSize, 16, 12), moonMaterial);
+scene.add(moon2);
+
+const moon3 = new THREE.Mesh(new THREE.SphereGeometry(PLANET_DATA[2].moonSize, 16, 12), moonMaterial);
+scene.add(moon3);
+
+/* ---------------- 统一管理 ---------------- */
+const planets = [];
+
+[planet1, planet2, planet3].forEach((mesh, i) => {
+  const moons = [moon1, moon2, moon3];
+  planets.push({
+    mesh: mesh,
+    moon: moons[i],
+    orbitRadius: PLANET_DATA[i].orbitRadius,
+    speed: PLANET_DATA[i].speed,
+    spin: PLANET_DATA[i].spin,
+    phase: PLANET_DATA[i].phase,
+    moonRadius: PLANET_DATA[i].moonRadius,
+    moonSpeed: PLANET_DATA[i].moonSpeed,
+    moonPhase: PLANET_DATA[i].moonPhase
+  });
+});
+
+/* ---------------- 星空背景点 ---------------- */
+const starPositions = [];
+const STAR_RADIUS = 13.0;
+for (let i = 0; i < 600; i++) {
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.random() * Math.PI / 2; // 上半球，保证 y >= 0
+  const r = STAR_RADIUS * Math.sin(phi);
+  const y = 0.5 + STAR_RADIUS * Math.cos(phi);
+  starPositions.push(r * Math.cos(theta), y, r * Math.sin(theta));
+}
+const starGeometry = new THREE.BufferGeometry();
+starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starPositions, 3));
+const starMaterial = new THREE.PointsMaterial({
+  color: 0xffffff,
+  size: 0.14,
+  sizeAttenuation: true,
+  transparent: true,
+  opacity: 0.85,
+  depthWrite: false
+});
+const stars = new THREE.Points(starGeometry, starMaterial);
+scene.add(stars);
+
+/* ---------------- 窗口自适应 ---------------- */
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+/* ---------------- 渲染循环 ---------------- */
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const dt = clock.getDelta();
+  const t = clock.elapsedTime;
+
+  // 太阳自转 + 光晕反向缓慢旋转
+  sun.rotation.y += dt * 0.15;
+  sunGlow.rotation.y -= dt * 0.05;
+
+  // 行星公转 + 自转，卫星绕行星
+  for (let i = 0; i < planets.length; i++) {
+    const p = planets[i];
+    const angle = p.phase + t * p.speed;
+
+    p.mesh.position.x = Math.cos(angle) * p.orbitRadius;
+    p.mesh.position.z = Math.sin(angle) * p.orbitRadius;
+    p.mesh.position.y = PLANET_Y;
+    p.mesh.rotation.y += dt * p.spin;
+
+    const moonAngle = p.moonPhase + t * p.moonSpeed;
+    p.moon.position.set(
+      p.mesh.position.x + Math.cos(moonAngle) * p.moonRadius,
+      PLANET_Y,
+      p.mesh.position.z + Math.sin(moonAngle) * p.moonRadius
+    );
+    p.moon.rotation.y += dt * 1.5;
+  }
+
+  // 星空缓慢旋转
+  stars.rotation.y += dt * 0.01;
+
+  renderer.render(scene, camera);
+}
+
+animate();
+</script>
+</body>
+</html>

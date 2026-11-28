@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>太阳系简化模型</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #05060a; }
+  canvas { display: block; }
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+// ---------- 基础环境 ----------
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05060a);
+
+const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 200);
+camera.position.set(0, 9, 22);
+camera.lookAt(0, 2, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.body.appendChild(renderer.domElement);
+
+// ---------- 光源 ----------
+scene.add(new THREE.AmbientLight(0xffffff, 0.22));
+
+const sunLight = new THREE.PointLight(0xfff0b5, 60, 0, 2);
+const SUN_Y = 2.0; // 太阳中心高度 = 太阳半径，使最低点落在 y ≈ 0
+sunLight.position.set(0, SUN_Y, 0);
+scene.add(sunLight);
+
+// ---------- 太阳 ----------
+const sunMaterial = new THREE.MeshStandardMaterial({
+  color: 0xffcc33,
+  emissive: 0xffb000,
+  emissiveIntensity: 1.8,
+  roughness: 0.55,
+  metalness: 0.0
+});
+const sun = new THREE.Mesh(new THREE.SphereGeometry(2.0, 48, 32), sunMaterial);
+sun.position.set(0, SUN_Y, 0);
+scene.add(sun);
+
+// ---------- 行星参数数组 ----------
+const planetConfigs = [
+  { orbitRadius: 5.0,  size: 0.4, color: 0x6fc8ff, orbitSpeed: 1.20, spinSpeed: 2.4, angle: 0.0 },
+  { orbitRadius: 8.0,  size: 0.6, color: 0x8ef58a, orbitSpeed: 0.80, spinSpeed: 2.0, angle: 1.1 },
+  { orbitRadius: 11.0, size: 0.8, color: 0xff8b63, orbitSpeed: 0.52, spinSpeed: 1.6, angle: 2.3 }
+];
+
+// ---------- 轨道环（TorusGeometry） ----------
+const orbitRingMaterial = new THREE.MeshBasicMaterial({
+  color: 0x3f6f8f,
+  transparent: true,
+  opacity: 0.55
+});
+
+planetConfigs.forEach((cfg) => {
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(cfg.orbitRadius, 0.045, 8, 160),
+    orbitRingMaterial
+  );
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.set(0, SUN_Y, 0);
+  scene.add(ring);
+});
+
+// ---------- 行星 ----------
+const planets = [];
+
+planetConfigs.forEach((cfg) => {
+  const geometry = new THREE.SphereGeometry(cfg.size, 32, 24);
+  const material = new THREE.MeshStandardMaterial({
+    color: cfg.color,
+    roughness: 0.75,
+    metalness: 0.12
+  });
+
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.position.set(
+    Math.cos(cfg.angle) * cfg.orbitRadius,
+    SUN_Y,
+    Math.sin(cfg.angle) * cfg.orbitRadius
+  );
+  scene.add(mesh);
+
+  planets.push({
+    mesh: mesh,
+    orbitRadius: cfg.orbitRadius,
+    orbitSpeed: cfg.orbitSpeed,
+    spinSpeed: cfg.spinSpeed,
+    angle: cfg.angle
+  });
+});
+
+// ---------- 渲染循环 ----------
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const dt = Math.min(clock.getDelta(), 0.1);
+  const elapsed = clock.getElapsedTime();
+
+  // 太阳缓慢自转
+  sun.rotation.y += dt * 0.15;
+
+  planets.forEach((p) => {
+    // 极坐标公转
+    p.angle += p.orbitSpeed * dt;
+    p.mesh.position.x = Math.cos(p.angle) * p.orbitRadius;
+    p.mesh.position.z = Math.sin(p.angle) * p.orbitRadius;
+    p.mesh.position.y = SUN_Y;
+
+    // 自转
+    p.mesh.rotation.y += p.spinSpeed * dt;
+  });
+
+  // 光源轻微脉动
+  sunLight.intensity = 60 + Math.sin(elapsed * 1.5) * 4;
+
+  renderer.render(scene, camera);
+}
+animate();
+
+// ---------- 自适应窗口 ----------
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>

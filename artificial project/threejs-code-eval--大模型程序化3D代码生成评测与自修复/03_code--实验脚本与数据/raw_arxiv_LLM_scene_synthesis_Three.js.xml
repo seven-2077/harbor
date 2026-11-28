@@ -1,0 +1,405 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/Iqd30xMm/Uq4omt4Arr0k4wwIY4</id>
+  <title>arXiv Query: search_query=all:"scene generation" AND all:"large language model" AND all:"3D"&amp;id_list=&amp;start=0&amp;max_results=12</title>
+  <updated>2026-11-28T08:17:29Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22scene+generation%22+AND+(all:%22large+language+model%22+AND+all:%223D%22)&amp;start=0&amp;max_results=12&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>12</opensearch:itemsPerPage>
+  <opensearch:totalResults>39</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.23845v2</id>
+    <title>ReflectScene:MLLM-Guided Closed-Loop Diffusion for 3D Indoor Scene Generation</title>
+    <updated>2026-11-19T05:59:35Z</updated>
+    <link href="https://arxiv.org/abs/2611.23845v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.23845v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Text-conditioned 3D indoor scene generation requires layouts satisfying geometric, functional, and semantic constraints. However, existing diffusion methods rely primarily on static textual conditions, limiting their ability to assess evolving scenes and translate semantic discrepancies into executable object-level corrections. MLLM-based post-hoc refinement provides semantic feedback but remains decoupled from denoising, potentially disrupting scene coherence. We propose ReflectScene, an MLLM-guided closed-loop diffusion framework. First, we introduce Hierarchical Prior-Grounded Scene Understanding that aligns structured layouts with multi-view visual evidence, to interpret object-specific context and scene global semantics via a frozen multi-modal large language model (MLLM). Second, we propose MLLM-Guided Semantic Reward Evaluation to distill MLLM's diagnoses and assessments on possible candidate corrections into a lightweight Reward Predictor, enabling correction decision making with reduced computation burden. Finally, Decision-Conditioned Trajectory-Consistent Diffusion is proposed to integrate selected corrections through transient conditioning and persistent clean-estimate projection, correcting object layout in the generated scene while preserving non-target arrangements throughout denoising. Experiments on 3D-FRONT demonstrate improved functional consistency and semantic alignment while maintaining competitive generation quality and diversity.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-18T04:50:50Z</published>
+    <arxiv:comment>10 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Jiawei Shen</name>
+    </author>
+    <author>
+      <name>Jie Feng</name>
+    </author>
+    <author>
+      <name>Junpeng Zhang</name>
+    </author>
+    <author>
+      <name>Guanbin Li</name>
+    </author>
+    <author>
+      <name>Wanyi Chen</name>
+    </author>
+    <author>
+      <name>Weisheng Dong</name>
+    </author>
+    <author>
+      <name>Guangming Shi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.02023v1</id>
+    <title>SPHERE: Adaptive VR Indoor Scene Generation via LLM-Enhanced Spatial Preference Learning and Human-in-the-Loop RL</title>
+    <updated>2026-10-01T16:43:27Z</updated>
+    <link href="https://arxiv.org/abs/2610.02023v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.02023v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>While Large Language Models (LLMs) advance 3D indoor scene synthesis, current pipelines fail to retain user-specific preferences across sessions, making immersive authoring a repetitive and physically fatiguing process. We present SPHERE, an adaptive VR generation framework that transforms isolated synthesis into continuous human-AI co-creation. SPHERE extracts persistent spatial preferences from natural multimodal interactions (speech and controller edits). To ensure geometric resilience against spatial distortions, it abstracts these raw edits into hierarchical constraints modeling both local functional and global topological contexts. Furthermore, a human-in-the-loop reinforcement learning mechanism dynamically updates retrieval policies based on the user's final edited scenes. A mixed-design user study ($N=42$) and an offline ablation demonstrate that SPHERE significantly reduces corrective edits and physical demand, preventing bias toward shallow object-level traits to yield geometrically resilient, profile-aligned layouts. Ultimately, SPHERE demonstrates how capturing demonstrated spatial logic enables controlled spatial adaptation, establishing a reliable, governed human-AI collaboration framework for immersive authoring. Project page and source code will be available at: https://github.com/hyeonmin11/SPHERE</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-01T16:43:27Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <arxiv:journal_ref>IEEE Transactions on Visualization and Computer Graphics, 2026</arxiv:journal_ref>
+    <author>
+      <name>Hyeonmin Lee</name>
+    </author>
+    <author>
+      <name>Zheng Wei</name>
+    </author>
+    <author>
+      <name>Kyungmin Kwon</name>
+    </author>
+    <author>
+      <name>Jumin Seo</name>
+    </author>
+    <author>
+      <name>Jiwon Park</name>
+    </author>
+    <author>
+      <name>Hayoung Oh</name>
+    </author>
+    <arxiv:doi>10.1109/TVCG.2026.3747459</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TVCG.2026.3747459" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.15392v1</id>
+    <title>ESG: Generating Physically Consistent Dynamic 3D Scenes from Text Descriptions</title>
+    <updated>2026-09-14T11:19:25Z</updated>
+    <link href="https://arxiv.org/abs/2609.15392v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.15392v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent progress in image and 3D scene generation has enabled increasingly realistic static environments, yet most methods remain confined to such static configurations. Generating dynamic scenes from natural language is fundamentally challenging: it requires joint reasoning over scene structure, temporal evolution, and physical feasibility, while ensuring reliable execution in modern physics engines. We present a unified framework for generating physically consistent dynamic 3D scenes from text, with outputs directly executable in Unreal Engine. Central to our approach is the \emph{Evolutive Scene Graph} (ESG), which specifies entities with physical attributes, spatial relations, and event-driven timelines in a machine-checkable form. Given a prompt, a large language model constructs and validates a complete ESG; spatial layouts are grounded via energy-minimized gradient optimization; timeline-constrained physical parameters are then optimized through differentiable simulation to satisfy user-specified events; and the resulting scene is compiled into an engine-executable class. Experiments on 10 scenes across three complexity levels show that our method achieves $16.4/18$ mean event completion, outperforming Scene Language, the strongest engine-executable baseline (SimWorld), and our ablation without physical optimization by a clear margin in event completion and parameter accuracy.</summary>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-14T11:19:25Z</published>
+    <arxiv:comment>9pages</arxiv:comment>
+    <arxiv:primary_category term="cs.GR"/>
+    <author>
+      <name>Xintong Fang</name>
+    </author>
+    <author>
+      <name>Zhiyuan Fang</name>
+    </author>
+    <author>
+      <name>Rengan Xie</name>
+    </author>
+    <author>
+      <name>Xuhong Zhang</name>
+    </author>
+    <author>
+      <name>Guoyuan An</name>
+    </author>
+    <author>
+      <name>Zeran Liu</name>
+    </author>
+    <author>
+      <name>Jingyan Zhang</name>
+    </author>
+    <author>
+      <name>Jiarui Guo</name>
+    </author>
+    <author>
+      <name>Yuchi Huo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.07174v1</id>
+    <title>PhysMAS: Physics-Grounded Multi-Agent Synthesis of Compositional 4D Gaussians</title>
+    <updated>2026-09-07T08:07:05Z</updated>
+    <link href="https://arxiv.org/abs/2609.07174v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.07174v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Efficient, fully automatic, and physically plausible 4D Gaussian synthesis is an important goal for dynamic scene generation. Recent physics-based methods couple 3D Gaussians with the Material Point Method (MPM) to generate physically driven motion, but extending this paradigm to heterogeneous multi-part objects and interacting multi-object scenes remains challenging. Object-level physical assignment collapses distinct parts into a single material state, while one-shot predictions from large language models, vision-language models, or agents neither reliably bind different materials to identified parts nor verify that the resulting MPM configuration is executable. Score Distillation Sampling (SDS)-based parameter optimization, meanwhile, requires repeated per-scene score evaluations and gradient backpropagation, incurring lengthy optimization and potentially yielding suboptimal or unstable solutions. We therefore present PhysMAS, a physics-grounded multi-agent framework. From a motion prompt and four scene views, an Object-Part Scene Agent establishes persistent identities and calls a Material Reasoning Agent for part-wise profiles. It invokes solver-aware skills to bind these identities and profiles to per-particle MPM fields and execute all objects in a shared domain; the framework then screens candidate forward-simulation results. This supports heterogeneous multi-part and interacting multi-object scenes without per-scene diffusion-score backpropagation. Extensive experiments demonstrate that, compared with recent physics-based 4D Gaussian baselines that rely on SDS, PhysMAS achieves better semantic alignment and perceived physical plausibility while requiring less runtime.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-07T08:07:05Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Jiang Qin</name>
+    </author>
+    <author>
+      <name>Chunji Lv</name>
+    </author>
+    <author>
+      <name>Yangguang Wei</name>
+    </author>
+    <author>
+      <name>Yang Gao</name>
+    </author>
+    <author>
+      <name>Ming Liu</name>
+    </author>
+    <author>
+      <name>Lizhong Ding</name>
+    </author>
+    <author>
+      <name>Ye Yuan</name>
+    </author>
+    <author>
+      <name>Yinjie Lei</name>
+    </author>
+    <author>
+      <name>Changsheng Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.03064v1</id>
+    <title>Global Graph-Validated Optimization for VLM-based 3D Indoor Scene Generation</title>
+    <updated>2026-08-04T03:24:09Z</updated>
+    <link href="https://arxiv.org/abs/2608.03064v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.03064v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study open-vocabulary 3D indoor layout generation, which synthesizes diverse and physically plausible scenes from unlabeled 3D assets using free-form language instructions. Recent methods leverage large language models (LLMs) and vision-language models (VLMs) to generate structured scenes from text. However, most model inter-asset relations implicitly or rely on local pairwise constraints and local optimization. These formulations are poorly aligned with the global, highly non-convex layout space, often yielding locally plausible yet globally inconsistent or physically infeasible scenes. We address this problem with a graph-based intermediate representation that separates semantic coherence from physical feasibility, together with a hybrid search-and-refinement strategy. First, Global Semantic Verification (GSV) represents scenes as structured graphs and enforces semantic constraints through rule-based verification. This explicit validation removes contradictory configurations and produces a globally consistent semantic scaffold. Second, Global Physical Feasibility Search (GPFS) combines evolutionary search for global exploration with gradient-based refinement for local exploitation. It reduces dependence on VLM-proposed initialization and improves robustness in non-convex and discontinuous feasible spaces. Together, GSV and GPFS move layout generation beyond local relational modeling and initialization-sensitive optimization toward globally consistent reasoning and search. Experiments show that our method achieves state-of-the-art performance in open-vocabulary 3D indoor layout generation, improving both semantic consistency and physical plausibility.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-04T03:24:09Z</published>
+    <arxiv:comment>15 pages, 8 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Jialu Huang</name>
+    </author>
+    <author>
+      <name>Yingxuan You</name>
+    </author>
+    <author>
+      <name>Fei Wang</name>
+    </author>
+    <author>
+      <name>Zheng Dang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.11594v1</id>
+    <title>MAGIC: Transition-Aware Generation of Navigable Multi-Scene Game Worlds with Large Language Models</title>
+    <updated>2026-07-13T14:16:33Z</updated>
+    <link href="https://arxiv.org/abs/2607.11594v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.11594v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-scene navigation (clearing an objective in one bounded space and then crossing a portal into the next) is a defining feature of contemporary 3D games, but authoring it is laborious: every portal must have consistent endpoints on both sides, each interior must remain navigable once it is furnished, and the resulting connectivity must be kept consistent across many files. Recent large language model (LLM) and multimodal LLM (MLLM) scene generators have made single-interior synthesis dramatically cheaper, yet they produce one scene at a time and cannot, by naive repetition, yield a connected multi-scene world. We identify three obstacles that single-scene methods leave unsolved: cross-scene consistency, in-scene navigability, and the evaluation of whether a transition actually works. We present MAGIC, a prompt-to-project system that addresses all three. MAGIC is a four-stage pipeline that turns a single natural-language prompt into a runnable multi-scene game project: it plans a shared transition-aware intermediate representation, specifies each scene while enforcing portal reachability with a flood-fill validator, generates the scenes together with their transition scripts, and combines them into one project. Because existing single-scene fidelity metrics never execute a transition, we further introduce a transition-focused evaluation agent that runs each transition in play. On a new benchmark of 100 multi-scene cases, MAGIC produces an executable project for every case and reaches 0.99 precision, 0.95 recall, and 0.96 F1 on end-to-end transition identification; stage by stage, it recovers more ground-truth portals and yields markedly more navigable layouts than an LLM baseline and Holodeck. Our code is available at https://github.com/sereneee1201/MAGIC/.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-13T14:16:33Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Tsz Hei Fan</name>
+    </author>
+    <author>
+      <name>Choi Wing Fung</name>
+    </author>
+    <author>
+      <name>Yuxuan Wan</name>
+    </author>
+    <author>
+      <name>Shuqing Li</name>
+    </author>
+    <author>
+      <name>Michael R. Lyu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.10744v5</id>
+    <title>Traj-VLN: Learning Pixel-Space Interaction via Autoregressive Trajectory Generation</title>
+    <updated>2026-08-22T07:37:45Z</updated>
+    <link href="https://arxiv.org/abs/2607.10744v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.10744v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Benefiting from the powerful priors embedded in large-scale pre-training data and the emerging commonsense reasoning ability, large language models (LLMs) have shown unprecedented generalization capabilities in many research fields. Recently, projecting visual embeddings into the language space via vision-language models (VLMs) to achieve sim-toreal and cross-scene generalization has become a prevailing paradigm in the field of Vision-and-Language Navigation in Continuous Environments (VLN-CE). VLN requires an embodied agent to navigate through unseen environments following natural linguistic instructions. We emphasize that a VLN task can be decomposed into a sequence of sub-tasks, each corresponding to a process of 3D spatial interaction with the environments described by instructions such as "walk to the end of the sofa and turn left." However, such spatial interactions involving moving into the image along the direction of depth sensing are puzzling for VLMs as they were predominantly trained on conversations with RGB images. Rather than incorporating depth or 3D geometric information-which VLMs rarely encounter during pretrainingwe propose an alternative approach: fine-tuning VLMs to learn navigation interactions directly in 2D pixel space through autoregressive trajectory generation. Given a linguistic instruction and historical observations, our model sequentially predicts a series of pixel coordinates, drawing a trajectory from the bottom center of the current observation. While prior work has proved that pixel-goal supervision outperforms learning of discrete actions, our experiments further verify that the supervision of pixel-space trajectory significantly enhances VLN performance. Moreover, we demonstrate that our flagship model achieves state-of-the-art level performance with relatively limited computational resources and training data.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-12T12:54:44Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Changfei Fu</name>
+    </author>
+    <author>
+      <name>Guangcheng Chen</name>
+    </author>
+    <author>
+      <name>Aoxiang Gu</name>
+    </author>
+    <author>
+      <name>Haoxiang Liang</name>
+    </author>
+    <author>
+      <name>Wenjun Xu</name>
+    </author>
+    <author>
+      <name>Hong Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.29395v2</id>
+    <title>NaLA: A 3D Native LLM Layout Agent for High-quality 3D Scene Generation</title>
+    <updated>2026-08-13T08:27:50Z</updated>
+    <link href="https://arxiv.org/abs/2606.29395v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.29395v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recently, Large Language Models (LLMs) have emerged as promising layout agents for 3D scene generation. Existing layout agents still suffer from implausible layout generation because most of them convert 3D assets and 3D layouts into textual descriptions as inputs and outputs, which involves severe information loss due to the modality gap between texts and 3D assets and 3D layouts. We propose NaLA, a native 3D LLM layout Agent for high-quality 3D scene generation by placing 3D assets in the scene. For the inputs, NaLA encodes 3D scene boundaries and 3D assets directly into the LLM, preserving fine-grained geometry and enabling explicit reasoning over relationships like collisions, surface supporting, and containment. To accurately output the positions and orientations of assets, NaLA adopts a coarse-to-fine prediction mechanism that first predicts discrete poses in an autoregressive manner and then refines the discrete poses with a continuous regression. Trained on diverse layout datasets, NaLA attains strong geometric perception and layout coherence. Experiments demonstrate that NaLA outperforms prior layout agents in both generation quality and inference efficiency, with comprehensive ablation studies to verify each component's effectiveness.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-28T13:33:44Z</published>
+    <arxiv:comment>Accepted to ECCV 2026. Project page: https://adamcwan.github.io/NaLA/. Code: https://github.com/adamcwan/NaLA-code</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Cheng Wan</name>
+    </author>
+    <author>
+      <name>Yongsen Mao</name>
+    </author>
+    <author>
+      <name>Wenzheng Wu</name>
+    </author>
+    <author>
+      <name>Yuxuan Xie</name>
+    </author>
+    <author>
+      <name>Chucheng Xiang</name>
+    </author>
+    <author>
+      <name>Runze Wang</name>
+    </author>
+    <author>
+      <name>Xiang Zhang</name>
+    </author>
+    <author>
+      <name>Zhongyuan Liu</name>
+    </author>
+    <author>
+      <name>Rushi Dai</name>
+    </author>
+    <author>
+      <name>Yuan Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.06390v1</id>
+    <title>HomeWorld: A Unified Floorplan-to-Furnished Framework for Generating Controllable, Densely Interactive Whole-Home Scenes</title>
+    <updated>2026-06-04T16:58:43Z</updated>
+    <link href="https://arxiv.org/abs/2606.06390v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.06390v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Indoor scene generation is crucial for robot simulation and modern interior design. However, complex layouts together with scarce 3D scene data make learning-based generation challenging. Existing methods often rely on hand-crafted rules or focus on isolated sub-tasks (e.g., floorplan synthesis or single-room furnishing), producing whole-home scenes that lack global coherence, realism, and simulation readiness. To mitigate these limitations, we propose a unified hierarchical framework that decomposes indoor scene synthesis into controllable stages. First, we curate a large-scale dataset of 300K real residential floorplans to train a large language model for whole-home floorplan generation. With detailed descriptions and a K-D tree-based representation, our method enables fine-grained, controllable whole-home floorplan generation. Building upon the generated whole-home floorplan, we leverage image generation models to draft furniture layouts from multi-level roaming viewpoints, and then generate the layouts of small manipulable objects on different supporting surfaces (e.g., cabinets, desks, and dining tables) for embodied AI simulation. During furniture and object layout generation, a VLM-based refiner iteratively corrects furniture and object placement, and a 3D generative model enables flexible replacement of individual assets. We further attach basic physical attributes and simple surface texture and lighting setups to complete the pipeline for embodied AI use. Experiments and user studies demonstrate that our pipeline produces indoor spaces with greater layout diversity and stronger 3D design appeal, outperforming prior methods on both quantitative and qualitative metrics. Finally, alongside our generation pipeline, we will release the floorplan dataset and 5K fully furnished scenes to the community. Project Page: https://kairos-homeworld.github.io/</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-04T16:58:43Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Wenbo Li</name>
+    </author>
+    <author>
+      <name>Xiaoliang Ju</name>
+    </author>
+    <author>
+      <name>Zipeng Qin</name>
+    </author>
+    <author>
+      <name>Rongyao Fang</name>
+    </author>
+    <author>
+      <name>Hongsheng Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.16137v2</id>
+    <title>STABLE: Simulation-Ready Tabletop Layout Generation via a Semantics-Physics Dual System</title>
+    <updated>2026-05-19T15:51:08Z</updated>
+    <link href="https://arxiv.org/abs/2605.16137v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.16137v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Generating simulation-ready tabletop scenes from task instructions is an intriguing and promising research direction in the field of Embodied AI. However, existing task-to-scene generation methods rely exclusively on large language models (LLMs) to predict scene layouts, inevitably yielding object collisions or floating due to LLMs' inherent limitations in 3D spatial reasoning. In this paper, we present STABLE, a semantics-physics dual-system tailored for simulation-ready tabletop scene generation. STABLE consists of two complementary modules: (i) a Semantic Reasoner, a fine-tuned LLM trained on a structured tabletop scene dataset to generate coarse layouts from input task instructions, and (ii) a Physics Corrector, a physics-aware flow-based denoising model that outputs pose updates to refine layouts, which ensures the physical plausibility of scenes while preserves semantic alignment with task instructions. STABLE adopts a progressive generation paradigm: by alternating between the Semantic Reasoner and Physics Corrector, it incrementally expands the scene from task-critical objects to background objects. Experiments demonstrate that STABLE successfully generates simulation-ready tabletop scenes that strictly conform to task instructions and significantly enhances the physical validity of scenes over prior art.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-15T16:18:42Z</published>
+    <arxiv:comment>ICML 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Zhen Luo</name>
+    </author>
+    <author>
+      <name>Yixuan Yang</name>
+    </author>
+    <author>
+      <name>Xudong Xu</name>
+    </author>
+    <author>
+      <name>Jinkun Hao</name>
+    </author>
+    <author>
+      <name>Zhaoyang Lyu</name>
+    </author>
+    <author>
+      <name>Feng Zheng</name>
+    </author>
+    <author>
+      <name>Jiangmiao Pang</name>
+    </author>
+    <author>
+      <name>Yanwei Fu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.05711v1</id>
+    <title>Closing the Loop: Unified 3D Scene Generation and Immersive Interaction via LLM-RL Coupling</title>
+    <updated>2026-05-07T05:55:50Z</updated>
+    <link href="https://arxiv.org/abs/2605.05711v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.05711v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent advances in large language models (LLMs) have significantly improved language-driven 3D content generation, but most existing approaches still treat scene generation and user interaction as separate processes, limiting the adaptability and immersive potential of interactive multimedia systems. This paper presents a unified framework that closes the loop between language-driven 3D scene generation and immersive user interaction. Given natural language instructions, the system first constructs structured scene representations using LLMs, and then optimizes spatial layouts via reinforcement learning under geometric and semantic constraints. The generated environments are deployed in a virtual reality setting to facilitate HRI-in-the-loop, where user interactions provide continuous feedback to align generated content with human perception and usability. By tightly coupling generation and interaction, the proposed framework enables more responsive, adaptive, and realistic multimedia experiences. Experiments on the ALFRED benchmark demonstrate state-of-the-art performance in task-based scene generation. Furthermore, qualitative results and user studies show consistent improvements in immersion, interaction quality, and task efficiency, highlighting the importance of closed-loop integration of generation and interaction for next-generation multimedia systems. Our project page can be found at https://proj-showcase.github.io/h3ds/.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-07T05:55:50Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Anh H. Vo</name>
+    </author>
+    <author>
+      <name>Sungyo Lee</name>
+    </author>
+    <author>
+      <name>Phil-Joong Kim</name>
+    </author>
+    <author>
+      <name>Soo-Mi Choi</name>
+    </author>
+    <author>
+      <name>Yong-Guk Kim</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.28196v2</id>
+    <title>HERMES++: Toward a Unified Driving World Model for 3D Scene Understanding and Generation</title>
+    <updated>2026-10-20T07:57:28Z</updated>
+    <link href="https://arxiv.org/abs/2604.28196v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.28196v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Driving world models serve as a pivotal technology for autonomous driving by simulating environmental dynamics. However, existing approaches predominantly focus on future scene generation, often overlooking comprehensive 3D scene understanding. Conversely, while Large Language Models (LLMs) demonstrate impressive reasoning capabilities, they lack the capacity to predict future geometric evolution, creating a significant disparity between semantic interpretation and physical simulation. To bridge this gap, we propose HERMES++, a unified driving world model that integrates 3D scene understanding and future geometry prediction within a single framework. Our approach addresses the distinct requirements of these tasks through synergistic designs. First, a BEV representation consolidates multi-view spatial information into a structure compatible with LLMs. Second, we introduce LLM-enhanced world queries to facilitate knowledge transfer from the understanding branch. Third, a Current-to-Future Link is designed to bridge the temporal gap, conditioning geometric evolution on semantic context. Finally, to enforce structural integrity, we employ a Joint Geometric Optimization strategy that integrates explicit geometric constraints with implicit latent regularization to align internal representations with geometry-aware priors. Extensive evaluations on multiple benchmarks validate the effectiveness of our method. HERMES++ achieves strong performance, outperforming specialist approaches in both future point cloud prediction and 3D scene understanding tasks. The model and code will be publicly released at https://github.com/H-EmbodVis/HERMESV2.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-30T17:59:58Z</published>
+    <arxiv:comment>Accepted by IEEE TPAMI. Code: https://github.com/H-EmbodVis/HERMESV2, Project page: https://h-embodvis.github.io/HERMESV2/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Xin Zhou</name>
+    </author>
+    <author>
+      <name>Dingkang Liang</name>
+    </author>
+    <author>
+      <name>Xiwu Chen</name>
+    </author>
+    <author>
+      <name>Feiyang Tan</name>
+    </author>
+    <author>
+      <name>Dingyuan Zhang</name>
+    </author>
+    <author>
+      <name>Hengshuang Zhao</name>
+    </author>
+    <author>
+      <name>Xiang Bai</name>
+    </author>
+  </entry>
+</feed>

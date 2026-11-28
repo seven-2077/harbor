@@ -1,0 +1,131 @@
+{
+  "run_id": "L1-2_C",
+  "task_id": "L1-2",
+  "level": "L1",
+  "group": "C",
+  "title": "太阳系简化模型",
+  "min_mesh": 5,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "final_result": {
+    "checks": {
+      "C1_extract_js": true,
+      "C2_syntax_node_check": true,
+      "C3_renderer": true,
+      "C4_camera": true,
+      "C5_light": true,
+      "C6_animate_loop": true,
+      "C7_mesh_count": true,
+      "C8_material": true,
+      "C9_no_deprecated_api": true,
+      "C10_camera_lookat": true,
+      "C11_ground_support": true
+    },
+    "n_pass": 11,
+    "pass_ratio": 1.0,
+    "completeness_score": 100.0,
+    "syntax_rc": 0,
+    "syntax_error": "",
+    "extract_diag": "module",
+    "lex": {
+      "renderer_types": [
+        "WebGLRenderer"
+      ],
+      "camera_types": [
+        "PerspectiveCamera"
+      ],
+      "light_types": [
+        "AmbientLight",
+        "DirectionalLight",
+        "PointLight"
+      ],
+      "n_pointlight": 1,
+      "n_directional": 1,
+      "material_types": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ],
+      "n_geometry_ctor": 12,
+      "n_mesh_ctor": 12,
+      "mesh_estimate": 12,
+      "geometry_counts": {
+        "SphereGeometry": {
+          "est": 8,
+          "raw": 8,
+          "in_loops": 0
+        },
+        "TorusGeometry": {
+          "est": 3,
+          "raw": 3,
+          "in_loops": 0
+        },
+        "PlaneGeometry": {
+          "est": 1,
+          "raw": 1,
+          "in_loops": 0
+        }
+      },
+      "deprecated": [],
+      "n_requestanimationframe": 1,
+      "n_renderer_render": 1,
+      "camera_position": [
+        0,
+        10,
+        20
+      ],
+      "camera_lookat": [
+        0,
+        2,
+        0
+      ],
+      "code_lines_nonblank": 207,
+      "code_chars": 7712,
+      "has_ground_geometry": true,
+      "ground_y_hint": 0,
+      "uses_srgb_color_space": false,
+      "n_loops": 2,
+      "loops_unknown_iters": 1,
+      "mesh_estimate_raw": 12,
+      "n_lights_total": 3,
+      "light_type_counts": {
+        "AmbientLight": 1,
+        "DirectionalLight": 1,
+        "PointLight": 1
+      }
+    }
+  },
+  "rounds": [
+    {
+      "round": 0,
+      "score": 77.78,
+      "n_pass": 9,
+      "fails": [
+        "C7_mesh_count",
+        "C11_ground_support"
+      ]
+    },
+    {
+      "round": 1,
+      "score": 100.0,
+      "n_pass": 11,
+      "fails": [],
+      "diff": "```diff\n+const fillLight = new THREE.DirectionalLight(0x6688ff, 0.6);\n+fillLight.position.set(-8, 12, 8);\n+scene.add(fillLight);\n+/* ---------------- 地面（y ≈ 0） ---------------- */\n+const groundGeometry = new THREE.PlaneGeometry(38, 38);\n+const groundMaterial = new THREE.MeshStandardMaterial({\n+color: 0x0a1230,\n+roughness: 0.95,\n+metalness: 0.05\n+});\n  ...（另有 158 行差异未列出）\n```"
+    }
+  ],
+  "tokens_total": 14856,
+  "latency_total": 108.27,
+  "wall_s": 109.3,
+  "trace": [
+    {
+      "stage": "C_r0_initial",
+      "tokens": 4535,
+      "latency_s": 35.75
+    },
+    {
+      "stage": "C_r1_repair",
+      "tokens": 10321,
+      "latency_s": 72.52
+    }
+  ],
+  "blueprint_chars": 0
+}

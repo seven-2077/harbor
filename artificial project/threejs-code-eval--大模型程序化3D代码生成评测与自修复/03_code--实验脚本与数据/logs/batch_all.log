@@ -1,0 +1,174 @@
+
+=== L1-1_A (几何体博物馆) ===
+    [A_direct] 37.01s, out=4643chars, tokens=4622
+  -> score=88.89 n_pass=10 mesh_est=6 tokens=4622
+
+=== L1-1_B (几何体博物馆) ===
+    [B_blueprint] 36.75s, out=4295chars, tokens=4356
+    [B_code] 18.79s, out=5265chars, tokens=4708
+  -> score=88.89 n_pass=10 mesh_est=6 tokens=9064
+
+=== L1-1_C (几何体博物馆) ===
+    [C_r0_initial] 37.54s, out=5050chars, tokens=4824
+  -> score=100.0 n_pass=11 mesh_est=8 tokens=4824
+
+=== L1-2_A (太阳系简化模型) ===
+    [A_direct] 27.22s, out=4057chars, tokens=3629
+  -> score=77.78 n_pass=9 mesh_est=3 tokens=3629
+
+=== L1-2_B (太阳系简化模型) ===
+    [B_blueprint] 40.28s, out=5108chars, tokens=4752
+    [B_code] 21.15s, out=4250chars, tokens=5862
+  -> score=100.0 n_pass=11 mesh_est=8 tokens=10614
+
+=== L1-2_C (太阳系简化模型) ===
+    [C_r0_initial] 35.75s, out=5003chars, tokens=4535
+    [C_r1_repair] 72.52s, out=8276chars, tokens=10321
+  -> score=100.0 n_pass=11 mesh_est=12 tokens=14856
+
+=== L1-3_A (抽象构成主义雕塑) ===
+  [warn] 第1次调用失败: IndexError: list index out of range；5s 后重试
+  [warn] 第2次调用失败: IndexError: list index out of range；10s 后重试
+  [warn] 第3次调用失败: IndexError: list index out of range；20s 后重试
+  [ERROR] L1-3_A: RuntimeError: 调用失败（已重试3次）: list index out of range
+
+=== L1-3_B (抽象构成主义雕塑) ===
+    [B_blueprint] 45.09s, out=455chars, tokens=4833
+    [B_code] 48.34s, out=5013chars, tokens=6260
+  -> score=100.0 n_pass=11 mesh_est=10 tokens=11093
+
+=== L1-3_C (抽象构成主义雕塑) ===
+    [C_r0_initial] 80.22s, out=3135chars, tokens=8630
+    [C_r1_repair] 71.34s, out=5545chars, tokens=9518
+    [C_r2_repair] 21.87s, out=5163chars, tokens=5361
+  -> score=100.0 n_pass=11 mesh_est=11 tokens=23509
+
+=== L2-1_A (现代椅（真实比例）) ===
+    [A_direct] 80.97s, out=2652chars, tokens=8672
+  -> score=0.0 n_pass=1 mesh_est=None tokens=8672
+
+=== L2-1_B (现代椅（真实比例）) ===
+
+=== L1-3_A (抽象构成主义雕塑) ===
+    [A_direct] 20.21s, out=5868chars, tokens=2973
+  -> score=100.0 n_pass=11 mesh_est=15 tokens=2973
+
+完成。runs/ 与 logs/ 已写入。
+
+=== L2-1_A (现代椅（真实比例）) ===
+    [A_direct] 64.69s, out=6246chars, tokens=7459
+  -> score=100.0 n_pass=11 mesh_est=8 tokens=7459
+
+完成。runs/ 与 logs/ 已写入。
+
+=== L2-1_B (现代椅（真实比例）) ===
+    [B_blueprint] 98.53s, out=5685chars, tokens=10550
+    [B_code] 13.84s, out=5161chars, tokens=5381
+  -> score=88.89 n_pass=10 mesh_est=6 tokens=15931
+
+完成。runs/ 与 logs/ 已写入。
+
+=== L2-1_C (现代椅（真实比例）) ===
+    [C_r0_initial] 80.23s, out=6278chars, tokens=8990
+  -> score=100.0 n_pass=11 mesh_est=8 tokens=8990
+
+完成。runs/ 与 logs/ 已写入。
+
+=== L2-2_A (小房子（双坡屋顶 + 门窗）) ===
+    [A_direct] 67.17s, out=7202chars, tokens=7785
+  -> score=100.0 n_pass=11 mesh_est=16 tokens=7785
+
+完成。runs/ 与 logs/ 已写入。
+
+=== L2-2_B (小房子（双坡屋顶 + 门窗）) ===
+    [B_blueprint] 90.33s, out=5446chars, tokens=9675
+    [B_code] 17.84s, out=5260chars, tokens=5581
+  -> score=88.89 n_pass=10 mesh_est=7 tokens=15256
+
+完成。runs/ 与 logs/ 已写入。
+
+=== L2-2_C (小房子（双坡屋顶 + 门窗）) ===
+    [C_r0_initial] 41.79s, out=7036chars, tokens=5796
+  -> score=100.0 n_pass=11 mesh_est=10 tokens=5796
+
+完成。runs/ 与 logs/ 已写入。
+
+=== L2-3_A (室内房间一角) ===
+    [A_direct] 108.48s, out=9079chars, tokens=12626
+  -> score=100.0 n_pass=11 mesh_est=16 tokens=12626
+
+完成。runs/ 与 logs/ 已写入。
+
+=== L2-3_B (室内房间一角) ===
+    [B_blueprint] 87.68s, out=6768chars, tokens=10093
+    [B_code] 84.74s, out=6910chars, tokens=12922
+  -> score=88.89 n_pass=10 mesh_est=7 tokens=23015
+
+完成。runs/ 与 logs/ 已写入。
+
+=== L2-3_C (室内房间一角) ===
+    [C_r0_initial] 99.88s, out=9861chars, tokens=11387
+    [C_r1_repair] 73.93s, out=13973chars, tokens=13020
+  -> score=100.0 n_pass=11 mesh_est=33 tokens=24407
+
+完成。runs/ 与 logs/ 已写入。
+
+=== L3-1_A (黄昏街景（多光源）) ===
+    [A_direct] 55.47s, out=5501chars, tokens=6541
+  -> score=100.0 n_pass=11 mesh_est=10 tokens=6541
+
+完成。runs/ 与 logs/ 已写入。
+
+=== L3-1_B (黄昏街景（多光源）) ===
+    [B_blueprint] 98.27s, out=5569chars, tokens=10051
+    [B_code] 14.08s, out=4893chars, tokens=5195
+  -> score=88.89 n_pass=10 mesh_est=4 tokens=15246
+
+完成。runs/ 与 logs/ 已写入。
+
+=== L3-1_C (黄昏街景（多光源）) ===
+    [C_r0_initial] 90.57s, out=5137chars, tokens=9875
+    [C_r1_repair] 51.0s, out=8682chars, tokens=8052
+  -> score=100.0 n_pass=11 mesh_est=23 tokens=17927
+
+完成。runs/ 与 logs/ 已写入。
+
+=== L3-2_A (呼吸灯光秀) ===
+    [A_direct] 36.22s, out=4640chars, tokens=4634
+  -> score=88.89 n_pass=10 mesh_est=2 tokens=4634
+
+完成。runs/ 与 logs/ 已写入。
+
+=== L3-2_B (呼吸灯光秀) ===
+    [B_blueprint] 91.93s, out=8638chars, tokens=10144
+    [B_code] 25.02s, out=4651chars, tokens=8429
+  -> score=100.0 n_pass=11 mesh_est=21 tokens=18573
+
+完成。runs/ 与 logs/ 已写入。
+
+=== L3-2_C (呼吸灯光秀) ===
+    [C_r0_initial] 31.05s, out=4106chars, tokens=3965
+    [C_r1_repair] 45.86s, out=6381chars, tokens=6800
+  -> score=100.0 n_pass=11 mesh_est=12 tokens=10765
+
+完成。runs/ 与 logs/ 已写入。
+
+=== L3-3_A (昼夜循环小岛) ===
+    [A_direct] 72.5s, out=6607chars, tokens=8466
+  -> score=100.0 n_pass=11 mesh_est=22 tokens=8466
+
+完成。runs/ 与 logs/ 已写入。
+
+=== L3-3_B (昼夜循环小岛) ===
+    [B_blueprint] 56.5s, out=6099chars, tokens=6504
+    [B_code] 13.26s, out=4665chars, tokens=5265
+  -> score=100.0 n_pass=11 mesh_est=10 tokens=11769
+
+完成。runs/ 与 logs/ 已写入。
+
+=== L3-3_C (昼夜循环小岛) ===
+    [C_r0_initial] 49.81s, out=5065chars, tokens=5838
+    [C_r1_repair] 43.21s, out=8103chars, tokens=7490
+  -> score=100.0 n_pass=11 mesh_est=25 tokens=13328
+
+完成。runs/ 与 logs/ 已写入。

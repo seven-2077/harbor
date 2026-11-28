@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>现代椅 · Three.js</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #e9edf1; }
+  canvas { display: block; }
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ---------- 参数（单位：米） ---------- */
+const seatH    = 0.45;                 // 座面高度
+const seatW    = 0.45;                 // 座面宽
+const seatD    = 0.45;                 // 座面深
+const seatT    = 0.045;                // 座面厚度
+const backH    = 0.45;                 // 靠背高度
+const backW    = 0.42;                 // 靠背宽度
+const backT    = 0.04;                 // 靠背厚度
+const backLean = 7 * Math.PI / 180;    // 靠背后仰 7°
+const legR     = 0.022;                // 腿半径
+const legInset = 0.175;                // 腿距中心偏移
+const armX     = 0.20;                 // 扶手横向位置
+const armY     = 0.62;                 // 扶手中心高度
+const armT     = 0.035;                // 扶手厚度
+const armW     = 0.05;                 // 扶手宽度
+const armD     = 0.30;                 // 扶手长度
+const legH     = seatH - seatT;        // 腿高
+const totalH   = seatH + backH;        // 约 0.9
+
+/* ---------- 场景 / 相机 / 渲染器 ---------- */
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xe9edf1);
+scene.fog = new THREE.Fog(0xe9edf1, 9, 22);
+
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(1.9, 1.35, 2.2);
+camera.lookAt(0, 0.45, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0.45, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 1.5;
+controls.maxDistance = 9;
+controls.maxPolarAngle = Math.PI / 2 - 0.02;
+controls.update();
+
+/* ---------- 光源 ---------- */
+const ambient = new THREE.AmbientLight(0xffffff, 0.55);
+scene.add(ambient);
+
+const dirLight = new THREE.DirectionalLight(0xffffff, 2.0);
+dirLight.position.set(2.6, 4.2, 2.4);
+dirLight.castShadow = true;
+dirLight.shadow.mapSize.set(1024, 1024);
+dirLight.shadow.camera.near = 0.5;
+dirLight.shadow.camera.far = 12;
+dirLight.shadow.camera.left = -2.2;
+dirLight.shadow.camera.right = 2.2;
+dirLight.shadow.camera.top = 2.2;
+dirLight.shadow.camera.bottom = -2.2;
+dirLight.shadow.bias = -0.0005;
+dirLight.shadow.normalBias = 0.02;
+scene.add(dirLight);
+
+const fillLight = new THREE.DirectionalLight(0xdfe9ff, 0.45);
+fillLight.position.set(-2.5, 2.0, -1.8);
+scene.add(fillLight);
+
+/* ---------- 材质 ---------- */
+const woodMat = new THREE.MeshStandardMaterial({
+  color: 0x9a6b3f, roughness: 0.45, metalness: 0.06
+});
+const fabricMat = new THREE.MeshStandardMaterial({
+  color: 0x3d5a6c, roughness: 0.88, metalness: 0.0
+});
+const groundMat = new THREE.MeshStandardMaterial({
+  color: 0xd2d8de, roughness: 0.95, metalness: 0.0
+});
+
+/* ---------- 地面 y = 0 ---------- */
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), groundMat);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = 0;
+ground.receiveShadow = true;
+scene.add(ground);
+
+/* ---------- 椅子 ---------- */
+const chair = new THREE.Group();
+scene.add(chair);
+
+// 座面（薄 BoxGeometry，布面）
+const seat = new THREE.Mesh(new THREE.BoxGeometry(seatW, seatT, seatD), fabricMat);
+seat.position.set(0, seatH - seatT / 2, 0);
+seat.castShadow = true;
+seat.receiveShadow = true;
+chair.add(seat);
+
+// 座面木框（薄木板，视觉细节）
+const seatFrame = new THREE.Mesh(
+  new THREE.BoxGeometry(seatW - 0.01, 0.012, seatD - 0.01),
+  woodMat
+);
+seatFrame.position.set(0, seatH - seatT - 0.006, 0);
+seatFrame.castShadow = true;
+chair.add(seatFrame);
+
+// 靠背（薄 BoxGeometry，后仰 7°）
+const backPivot = new THREE.Group();
+backPivot.position.set(0, seatH - 0.01, -(seatD / 2 - 0.03));
+backPivot.rotation.x = -backLean;
+chair.add(backPivot);
+
+const back = new THREE.Mesh(new THREE.BoxGeometry(backW, backH, backT), fabricMat);
+back.position.set(0, backH / 2, 0);
+back.castShadow = true;
+back.receiveShadow = true;
+backPivot.add(back);
+
+// 靠背木制边框（顶部横条）
+const backTrim = new THREE.Mesh(new THREE.BoxGeometry(backW + 0.005, 0.03, backT + 0.012), woodMat);
+backTrim.position.set(0, backH - 0.015, 0);
+backTrim.castShadow = true;
+backPivot.add(backTrim);
+
+// 4 条腿（CylinderGeometry，底面 y = 0 接地）
+const legGeo = new THREE.CylinderGeometry(legR, legR * 0.82, legH, 20, 1);
+const legPositions = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+legPositions.forEach(([sx, sz]) => {
+  const leg = new THREE.Mesh(legGeo, woodMat);
+  leg.position.set(sx * legInset, legH / 2, sz * legInset);
+  leg.castShadow = true;
+  leg.receiveShadow = true;
+  chair.add(leg);
+});
+
+// 2 个扶手（BoxGeometry）+ 木制支柱
+const armGeo = new THREE.BoxGeometry(armW, armT, armD);
+const postGeo = new THREE.CylinderGeometry(0.017, 0.017, 0.21, 16, 1);
+[1, -1].forEach((side) => {
+  const arm = new THREE.Mesh(armGeo, woodMat);
+  arm.position.set(side * armX, armY, -0.02);
+  arm.castShadow = true;
+  arm.receiveShadow = true;
+  chair.add(arm);
+
+  const post = new THREE.Mesh(postGeo, woodMat);
+  post.position.set(side * armX, legH + 0.105 - 0.02, -0.02);
+  post.castShadow = true;
+  chair.add(post);
+});
+
+/* ---------- 自适应窗口 ---------- */
+function onResize() {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+}
+window.addEventListener('resize', onResize);
+
+/* ---------- 渲染循环 ---------- */
+function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>

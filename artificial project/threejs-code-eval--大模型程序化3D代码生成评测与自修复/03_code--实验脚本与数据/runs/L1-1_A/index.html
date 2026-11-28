@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>几何体博物馆</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #0d0f12; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ---------- 场景 / 相机 / 渲染器 ---------- */
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x10131a);
+scene.fog = new THREE.Fog(0x10131a, 26, 62);
+
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 300);
+camera.position.set(0, 7, 16);
+camera.lookAt(0, 1, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.body.appendChild(renderer.domElement);
+
+/* ---------- 灯光 ---------- */
+scene.add(new THREE.HemisphereLight(0xbfd6ff, 0x1b1e24, 0.75));
+
+const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+keyLight.position.set(9, 15, 11);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.left = -18;
+keyLight.shadow.camera.right = 18;
+keyLight.shadow.camera.top = 18;
+keyLight.shadow.camera.bottom = -18;
+keyLight.shadow.camera.near = 1;
+keyLight.shadow.camera.far = 60;
+keyLight.shadow.bias = -0.0005;
+scene.add(keyLight);
+
+const fillLight = new THREE.DirectionalLight(0x8fb4ff, 0.8);
+fillLight.position.set(-10, 6, -9);
+scene.add(fillLight);
+
+const rimLight = new THREE.DirectionalLight(0xffc98a, 0.6);
+rimLight.position.set(0, 4, -14);
+scene.add(rimLight);
+
+/* ---------- 地面平台 24×24，顶面位于 y = 0 ---------- */
+const platformGeometry = new THREE.BoxGeometry(24, 0.4, 24);
+const platformMaterial = new THREE.MeshStandardMaterial({
+  color: 0x2b2f36,
+  roughness: 0.85,
+  metalness: 0.1
+});
+const platform = new THREE.Mesh(platformGeometry, platformMaterial);
+platform.position.y = -0.2;
+platform.receiveShadow = true;
+scene.add(platform);
+
+/* ---------- 5 个几何体，数组 + 循环摆放 ---------- */
+const GAP = 3;
+const START_X = -6;
+
+const exhibits = [
+  {
+    name: '立方体',
+    geometry: new THREE.BoxGeometry(1.4, 1.4, 1.4),
+    color: 0xe4572e,
+    baseY: 0.7,
+    spin: true
+  },
+  {
+    name: '球体',
+    geometry: new THREE.SphereGeometry(1.2, 64, 48),
+    color: 0x3fb27f,
+    baseY: 1.2,
+    spin: false
+  },
+  {
+    name: '圆柱体',
+    geometry: new THREE.CylinderGeometry(1.0, 1.0, 1.7, 64, 1, false),
+    color: 0x4b9fd6,
+    baseY: 0.85,
+    spin: false
+  },
+  {
+    name: '圆锥体',
+    geometry: new THREE.ConeGeometry(1.1, 1.9, 64, 1, false),
+    color: 0xf2c14e,
+    baseY: 0.95,
+    spin: false
+  },
+  {
+    name: '圆环体',
+    geometry: new THREE.TorusGeometry(1.1, 0.4, 32, 96),
+    color: 0xb07ad6,
+    baseY: 1.5,
+    spin: false,
+    rotationX: -Math.PI / 2
+  }
+];
+
+const exhibitMeshes = [];
+
+exhibits.forEach((item, index) => {
+  const material = new THREE.MeshStandardMaterial({
+    color: item.color,
+    roughness: 0.34,
+    metalness: 0.28
+  });
+
+  const mesh = new THREE.Mesh(item.geometry, material);
+  mesh.name = item.name;
+  mesh.position.set(START_X + index * GAP, item.baseY, 0);
+  if (item.rotationX !== undefined) {
+    mesh.rotation.x = item.rotationX;
+  }
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+
+  scene.add(mesh);
+  exhibitMeshes.push({ mesh, spin: item.spin, baseY: item.baseY });
+});
+
+/* ---------- 动画循环 ---------- */
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const elapsed = clock.getElapsedTime();
+
+  // 第 1 个方块绕 y 轴缓慢旋转
+  const first = exhibitMeshes[0];
+  if (first && first.spin) {
+    first.mesh.rotation.y = elapsed * 0.6;
+  }
+
+  // 其余展品轻微旋转，活跃氛围
+  for (let i = 1; i < exhibitMeshes.length; i++) {
+    const entry = exhibitMeshes[i];
+    entry.mesh.rotation.y = elapsed * 0.15 * (i % 2 === 0 ? 1 : -1);
+  }
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+/* ---------- 自适应窗口 ---------- */
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>

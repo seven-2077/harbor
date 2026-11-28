@@ -1,0 +1,373 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/b9yHeRyiAIEWYaIjoVBtbN2rmww</id>
+  <title>arXiv Query: search_query=all:"program repair" AND all:"large language model" AND all:"feedback"&amp;id_list=&amp;start=0&amp;max_results=12</title>
+  <updated>2026-11-28T08:17:37Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22program+repair%22+AND+(all:%22large+language+model%22+AND+all:%22feedback%22)&amp;start=0&amp;max_results=12&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>12</opensearch:itemsPerPage>
+  <opensearch:totalResults>40</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.20856v1</id>
+    <title>Synapse: Optimizing Natural-Language Agent Skills through Program Repair</title>
+    <updated>2026-11-16T10:29:36Z</updated>
+    <link href="https://arxiv.org/abs/2611.20856v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.20856v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language model (LLM) agents can improve task performance by optimizing reusable natural-language skills without updating model parameters. Execution feedback reveals failures but does not directly identify which instructions to edit, which related instructions matter, or which tasks an edit may break. We propose Synapse, which casts skill optimization as generate-and-validate repair over a partial program view. A deterministic compiler translates recognized skill constructs into SkIR, a source-linked intermediate representation, while retaining other requirements in the text. Synapse combines execution traces with control-flow and dependence relations to localize faults, propose typed mutations, and select related repair tests, including previously passing ones. Each mutation is written back to its mapped source span and recompiled; validation determines acceptance. Every accepted patch yields a well-formed skill and preserves untargeted instruction spans. Under a one-hop-local execution assumption, selected tests include every test an edit can affect. On DocVQA and LiveMath with three execution models, Synapse improves task success rates over SkillOpt by 3.74-4.54 and 2.40-4.00 percentage points, respectively, and outperforms Trace2Skill and SkillBoost in all six settings. Replacing SkIR-based repair and its test screening with constrained text editing screened only on failing tests lowers DocVQA success rates by 2.40 and 2.67 percentage points for two models. In two recorded repair runs, structural relations add tests for 23 of 37 patches; in one repair, a test added through a control-flow relation exposes a regression missed by coverage of the edited instruction.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-16T10:29:36Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Lijuan Li</name>
+      <arxiv:affiliation>Nanjing University</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Zhenpeng Chen</name>
+      <arxiv:affiliation>Tsinghua University</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Chenxi Zhang</name>
+      <arxiv:affiliation>Xidian University</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Yihao Huang</name>
+      <arxiv:affiliation>East China Normal University</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Yang Liu</name>
+      <arxiv:affiliation>Nanyang Technological University</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Chong Wang</name>
+      <arxiv:affiliation>Nanyang Technological University</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.41472v1</id>
+    <title>Post-SQLFix: Property-Guided Repair of LLM-Generated SQL with Runtime Verification</title>
+    <updated>2026-10-30T09:24:02Z</updated>
+    <link href="https://arxiv.org/abs/2610.41472v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.41472v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large Language Models (LLMs) for Text-to-SQL frequently generate queries with syntax errors, invalid identifier references, or violations of SQL scoping and typing rules. Repairing these errors is a program correctness problem, yet existing approaches rely on Execution Feedback (EF), whose symptom-level, dialect-specific error messages force the LLM to speculate on root causes. We identify an Arbitration Paradox in this paradigm: the system relies on unverified models both to propose repairs and to make the final judgment on whether those repairs satisfy the required properties. We resolve this paradox by reformulating Text-to-SQL repair as property-guided program repair. Our framework, Post-SQLFix, canonicalizes SQL into a dialect-aware Canonical Query Structure (CQS) and validates it through a hierarchical static analyzer with three stratified property layers (Syntactic, Context-Free Structural, Context-Sensitive Semantic). The analyzer produces precise, schema-aware violation diagnostics to guide the LLM's repair proposals. A Verify-Before-Apply Temporal Monitor then accepts only repairs that reduce the violation count, do not reintroduce resolved violations, and satisfy the operator contracts. These runtime invariants are bounded by the declared rule family and operator contracts, while a finite retry budget ensures halting. On three established benchmarks (BIRD, Spider, Mini-Dev) spanning over 3,000 evaluation instances, three SQL dialects (SQLite, MySQL, PostgreSQL), and six model configurations, Post-SQLFix resolves 77.8% of the execution errors that EF leaves unrepaired, while requiring less than half as many repair iterations and 30% fewer tokens. Crucially, accepted transitions under the monitor introduce no statically detectable structural regressions in our evaluation, translating checked repair fidelity into absolute accuracy improvements of up to +11.6 percentage points.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-30T09:24:02Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Zhihao Guo</name>
+    </author>
+    <author>
+      <name>Zonghan Wu</name>
+    </author>
+    <author>
+      <name>Yilei Shao</name>
+    </author>
+    <author>
+      <name>Haizhou Du</name>
+    </author>
+    <author>
+      <name>Nan Tang</name>
+    </author>
+    <author>
+      <name>Xiao Cheng</name>
+    </author>
+    <author>
+      <name>Huan Huo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.28675v1</id>
+    <title>Compilation Is Not Correctness: Scan-by-Scan Evaluation of LLM-Generated PLC Programs</title>
+    <updated>2026-10-19T09:16:59Z</updated>
+    <link href="https://arxiv.org/abs/2610.28675v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.28675v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Programmable logic controllers (PLCs) automate industrial processes through repeated scans, each reading inputs, executing control logic, and updating outputs. Engineers write this logic in Structured Text (ST), a high-level textual language defined in IEC 61131-3. Large language models (LLMs) can now generate ST from natural-language requirements, yet compilation success and checks on selected properties or sampled scans can leave behavioral errors undetected. We introduce CycleBench, a benchmark of 301 ST tasks with behavioral requirements, public interfaces, reference programs, and executable scenarios. Its runtime executes each generated program and its reference under aligned inputs, initialization, and logical time, comparing their outputs after every scan. Across eight LLMs and baseline generation methods, execution pass rate trails compilation pass rate by 11.92 percentage points; observed failures include output-update, arithmetic, and timing errors. On fixed traces of programs directly generated by five LLMs, checking outputs only at every fifth scan misses 21.66% of the 157 failures detected by per-scan comparison; across sampling phases, the missed-failure rate ranges from 12.10% to 28.03%. These misses stem from transient output discrepancies, whose detection depends on the sampling phase. Building on this evaluation, we propose CycleGen, which generates multiple candidate ST programs, repairs their compilation errors with bounded compiler feedback, and selects one using runtime self-tests generated in a separate model context. CycleGen improves the execution pass rate over direct generation by 8.68 percentage points. Component ablations distinguish repair and self-test selection; candidate-count analysis shows diminishing returns, with no execution-pass-rate improvement beyond five candidates in our experiments despite 38.8% higher token consumption at eight.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-19T09:16:59Z</published>
+    <arxiv:comment>21 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Jinyun Chen</name>
+    </author>
+    <author>
+      <name>Juntao Hu</name>
+    </author>
+    <author>
+      <name>Haochen Li</name>
+    </author>
+    <author>
+      <name>Wentao Song</name>
+    </author>
+    <author>
+      <name>Ningbo Gu</name>
+    </author>
+    <author>
+      <name>Jianwei Niu</name>
+    </author>
+    <author>
+      <name>Qing Gao</name>
+    </author>
+    <author>
+      <name>Rui Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.07289v1</id>
+    <title>Catching Developers in the Flow: Low-Latency Agentic Program Repair at Google Scale</title>
+    <updated>2026-10-05T19:23:06Z</updated>
+    <link href="https://arxiv.org/abs/2610.07289v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.07289v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Manual repair of program failures is time-consuming and disruptive for software developers, particularly during the pre-submit phase where test failures occur within continuous integration systems. While Automated Program Repair has seen significant advancement through Large Language Models, existing state-of-the-art techniques primarily focus on post-submit workflows, operating offline without the low-latency requirements necessary to assist developers in real-time within their flow before they switch context.
+  In this paper, we introduce FlowAgent, an AI agent deployed at Google to automatically repair test failures in the pre-submit outer-loop workflow inside continuous integration systems. Integrated into Google's internal developer tools, Critique and Cider,FlowAgent utilizes a ReAct-style generate-and-validate loop, as well as rigorous pre-execution and post-execution abstention filters to ensure high-quality suggestions under strict latency constraints.
+  Based on our case studies, FlowAgent is highly effective. First, a manual evaluation conducted on 195 real-world test failures demonstrated 67.18% accuracy in suggesting correct fixes. Following its Google-wide deployment, FlowAgent suggested fixes on 295,508changes, of which developers previewed 65,069 and applied 28,554. Developer feedback from interviews indicate that the agent is useful in suggesting correct fixes, integration of autonomous repair agents into industrial software engineering workflows is received well, while interesting challenges and opportunities still remain.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-05T19:23:06Z</published>
+    <arxiv:comment>Accepted at the 41st IEEE/ACM International Conference on Automated Software Engineering (ASE 2026)</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Celal Ziftci</name>
+    </author>
+    <author>
+      <name>Spencer Greene</name>
+    </author>
+    <author>
+      <name>Ray Liu</name>
+    </author>
+    <author>
+      <name>Livio Dalloro</name>
+    </author>
+    <author>
+      <name>Lorenzo Dini</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.19347v1</id>
+    <title>Hype Meets Reality: Large Language Models as Mutators in Search-based Automated Program Repair of Simulink-Stateflow Models</title>
+    <updated>2026-08-19T18:09:54Z</updated>
+    <link href="https://arxiv.org/abs/2608.19347v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.19347v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Search-based Automated Program Repair (APR) techniques rely on carefully designed mutation operators to explore the space of candidate fixes. Recent advances in Large Language Models (LLMs) suggest that generative models could replace such operators by dynamically proposing repairs. In this paper, we investigate this hypothesis in the context of Cyber-Physical Systems (CPSs) modeled in Simulink/Stateflow. We extend the state-of-the-art FlowRepair approach by replacing a subset of its mutation operators with LLM-generated mutations, enabling more flexible and expressive patch generation. We evaluate the approach on a benchmark of 19 real-world faulty Stateflow models across four CPS domains, using the same experimental setup as FlowRepair for controlled comparison under the same wall-clock budget. Contrary to expectations, in this controlled evaluation, the LLM-based mutation substantially degrades repair performance under the FlowRepair experimental setup. Across the tested LLM variants, the LLM-based repair produced plausible patches for 4-6 models and valid patches for 4 models, compared to 18 and 16, respectively, with the original approach. Our analysis reveals that, in this integration, LLMs struggle with precise symbolic edits, lack behavioral feedback, and generate a noisy search space that hinders effective exploration. Rather than showing a general limitation of LLMs for APR, these findings highlight fundamental limitations of naively integrating LLMs into search-based APR and motivate hybrid approaches that combine structured mutation with generative guidance.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-19T18:09:54Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Ayesha Irshad</name>
+    </author>
+    <author>
+      <name>Pablo Valle</name>
+    </author>
+    <author>
+      <name>Jon Ayerdi</name>
+    </author>
+    <author>
+      <name>Aitor Arrieta</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.28871v1</id>
+    <title>Validation Evidence in LLM Repair Agents: How Much of What Passes Actually Tests the Bug?</title>
+    <updated>2026-07-30T22:32:14Z</updated>
+    <link href="https://arxiv.org/abs/2607.28871v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.28871v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>When a repair agent runs a test and sees it pass, the result is treated as evidence about the reported defect. We measure how often that treatment is warranted. BSG-VA (buggy-state/candidate-state/gold-fix validation analysis) captures each validation command at its exact working-tree state, extracts a test-only patch, and replays the command on the original buggy code (B), the candidate state (S), and the developer gold fix (G). The captured outcome and the replay results assign every event an evidence role, from gold-aligned bug-discriminating through regression-only to misleading. Across 3,730 events in 643 rollouts on 110 tasks, 46.0% of positive comparable events carry no bug-discriminating information; 23.8% of baseline rollouts, with no feedback injected, close with a patch whose entire positive evidence base is of this kind. A three-arm experiment tests whether returning the B-replay outcome to the agent changes this pattern. Bug-contrast feedback reduces evidence-inadequate closure by 7.8 percentage points relative to an attention-matched reminder (p = 0.0029) and raises bug-discriminating evidence by 7.4 points (p = 0.011), with no detectable cost to repair success. Both estimates fall below the prespecified 10-percentage-point smallest effect size of interest, so practical magnitude remains uncertain. Roughly a third of the improvement traces to the reminder alone; across two exploratory replications, varying the scaffold and the model, the B-replay content adds a detectable increment only with gpt-5.6-sol under the unconstrained tool-use loop. BSG-VA applies post hoc to any replayable repair trajectory that preserves the required code states and execution environment.
+  Keywords: program repair agents, validation evidence, test adequacy, large language models, software quality, controlled experiment.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-30T22:32:14Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Xiaonan Xu</name>
+    </author>
+    <author>
+      <name>Wenjing Wu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.12605v1</id>
+    <title>Multi-Perspective Agentic Program Repair via Code Property Graphs and Temporal Execution Graphs</title>
+    <updated>2026-07-14T10:33:29Z</updated>
+    <link href="https://arxiv.org/abs/2607.12605v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.12605v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models (LLMs) have improved automated program repair (APR), but two limitations remain. First, raw execution traces are often too large and repetitive to serve as effective model context. Second, repeated patch sampling may produce different implementations without yielding distinct root-cause hypotheses or repair strategies. We present CT-Repair, an agentic APR framework representing static and dynamic evidence as queryable Code Property Graph (CPG) and Temporal Execution Graph (TEG). CT-Repair applies a three-stage filtering pipeline to construct compact TEGs. Three finite-state-machine-guided agents analyze each bug from static, dynamic, and hybrid perspectives and independently produce evidence-grounded repair strategies. A strategy-guided generation procedure instantiates these strategies as candidate patches and uses validation feedback to refine the most promising strategy.
+  We evaluate CT-Repair on 854 Java bugs from Defects4J v3.0. In the mixed-model configuration, CT-Repair correctly repairs 489 bugs. Under a controlled GPT-5.4-mini configuration, it repairs 388 bugs, 19 and 30 more than ReinFix and RepairAgent, respectively. The union of the three evidence perspectives repairs 99 more bugs than the strongest individual perspective. The filtering pipeline also compacts runtime evidence, with execution filtering narrowing the candidate method scope by 94.85% on average and behavior filtering further reducing retained runtime records by 55.97%. These results show that structured runtime evidence and multi-perspective reasoning can improve repair effectiveness without relying solely on a larger patch-generation budget.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-14T10:33:29Z</published>
+    <arxiv:comment>12 pages, 5 figures, 10 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Zhili Huang</name>
+    </author>
+    <author>
+      <name>Ling Xu</name>
+    </author>
+    <author>
+      <name>Hongyu Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.01360v1</id>
+    <title>Benchmarking Code Improvement with Progressive, Adaptive, and Interactive Feedback</title>
+    <updated>2026-07-01T18:20:27Z</updated>
+    <link href="https://arxiv.org/abs/2607.01360v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.01360v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models (LLMs) are typically evaluated on code generation and program repair using binary functional correctness: a generated program or patch either passes or fails a test suite. This protocol is simple but coarse, as it ignores partial progress, feedback use, regressions, and the refinement trajectory through which models often improve code. We introduce PAIR-Bench, a progressive and adaptive benchmark for evaluating code improvement: transforming an incorrect or incomplete program into a more correct one through feedback-guided refinement. PAIR-Bench uses progressive hinting, a structured feedback protocol with two controls. Failure-region control determines what the feedback targets by grouping hidden failing tests into failure scenarios, while hint-depth control determines how much repair-relevant information is revealed, from coarse symptoms to implementation-level guidance. This design enables PAIR-Bench to measure whether a model repairs targeted failures, generalizes beyond the hint, preserves already-correct behavior, and how much assistance it requires. By evaluating repair trajectories progressive metrics rather than only final pass/fail outcomes, PAIR-Bench provides a finer-grained assessment of LLM code-improvement capability.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-01T18:20:27Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Cuong Chi Le</name>
+    </author>
+    <author>
+      <name>Aashish Yadavally</name>
+    </author>
+    <author>
+      <name>Minh Le-Anh</name>
+    </author>
+    <author>
+      <name>Tien N. Nguyen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.17612v1</id>
+    <title>PracRepair: LLM-Empowered Automated Program Repair Inspired by Human-Like Debugging Practices</title>
+    <updated>2026-06-16T07:18:37Z</updated>
+    <link href="https://arxiv.org/abs/2606.17612v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.17612v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As software systems grow in scale and complexity, debugging and repair remain costly and time-consuming. Large language models (LLMs) have advanced automated program repair (APR), but existing LLM-based APR approaches still largely rely on static or retrieved context, error messages, and coarse-grained validation outcomes. As a result, they underutilize dynamic information for failure understanding and repair, including failure-execution dynamics and patch-validation dynamics. Effectively leveraging such information, however, is challenging: failure-execution traces are large and noisy, raw static-dynamic context is not self-explanatory, and patch-validation dynamics are often reduced to coarse feedback. To address these challenges, we propose \textsc{PracRepair}, a fully automated LLM-based APR framework inspired by human-like debugging practices. \textsc{PracRepair} constructs an on-demand static-dynamic context from buggy programs and failure executions, performs question-driven failure diagnosis to formulate explicit repair hypotheses, and iteratively refines candidate patches using validation diagnostics and trace-level behavioral changes. Experimental results on Defects4J V1.2 and V2.0 show that \textsc{PracRepair} consistently outperforms state-of-the-art baselines. Specifically, under GPT-3.5, \textsc{PracRepair} correctly fixes 139/136 bugs on Defects4J V1.2/V2.0, while under GPT-4o it further improves to 162/171. Moreover, \textsc{PracRepair} generalizes effectively to RWB (Real-World Bugs), achieving the best performance across multiple foundation models.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-16T07:18:37Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Yu Cheng</name>
+    </author>
+    <author>
+      <name>Zhongxin Liu</name>
+    </author>
+    <author>
+      <name>Zhenchang Xing</name>
+    </author>
+    <author>
+      <name>Chao Ni</name>
+    </author>
+    <author>
+      <name>Qing Huang</name>
+    </author>
+    <author>
+      <name>Xiaoxue Ren</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.22175v1</id>
+    <title>SWE-Mutation: Can LLMs Generate Reliable Test Suites in Software Engineering?</title>
+    <updated>2026-05-21T08:45:50Z</updated>
+    <link href="https://arxiv.org/abs/2605.22175v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.22175v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Evaluating software engineering capabilities has become a core component of modern large language models (LLMs); however, the key bottleneck hindering further scaling lies not in the scarcity of high-quality solutions, but in the lack of high-quality test suites. Test suites are indispensable both for synthesizing program repair trajectories and for providing precise feedback signals in reinforcement learning. Unfortunately, due to the high cost and difficulty of annotation, high-quality test suites have long been hard to obtain, while those automatically generated by LLMs tend to be superficial and lack sufficient discriminative power. As a first step toward constructing high-quality test suites, we introduce SWE-Mutation, a benchmark for evaluating LLM-generated test suites. The benchmark characterizes test suites by introducing systematically mutated solutions that attempt to ``fool'' the test suites and pass validation. We further propose an agentic, language-agnostic framework for automatically generating complex mutants. Our benchmark consists of 2,636 mutated variants derived from 800 original instances and includes a multilingual subset spanning nine programming languages. Experiments on seven LLMs reveal that even DeepSeek-V3.1 achieves only 10.20% verification and 36.15% detection rates, highlighting the inadequacy of current LLMs. Additionally, our agentic mutation strategy enhances realism, reducing average detection rates from 71.04% to 39.81% compared to conventional methods. These findings expose persistent deficiencies in the ability of current LLMs to generate reliable and discriminative test suites.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-21T08:45:50Z</published>
+    <arxiv:comment>24 pages, 8 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <arxiv:journal_ref>ACL 2026 Findings</arxiv:journal_ref>
+    <author>
+      <name>Yuxuan Sun</name>
+    </author>
+    <author>
+      <name>Yuze Zhao</name>
+    </author>
+    <author>
+      <name>Yufeng Wang</name>
+    </author>
+    <author>
+      <name>Yao Du</name>
+    </author>
+    <author>
+      <name>Zhiyuan Ma</name>
+    </author>
+    <author>
+      <name>Jinbo Wang</name>
+    </author>
+    <author>
+      <name>Mengdi Zhang</name>
+    </author>
+    <author>
+      <name>Kai Zhang</name>
+    </author>
+    <author>
+      <name>Zhenya Huang</name>
+    </author>
+    <arxiv:doi>10.18653/v1/2026.findings-acl.1976</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.18653/v1/2026.findings-acl.1976" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.19305v1</id>
+    <title>DebugRepair: Enhancing LLM-Based Automated Program Repair via Self-Directed Debugging</title>
+    <updated>2026-04-21T10:11:59Z</updated>
+    <link href="https://arxiv.org/abs/2604.19305v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.19305v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Automated Program Repair (APR) has benefited from the code understanding and generation capabilities of Large Language Models (LLMs). Existing feedback-based APR methods iteratively refine candidate patches using test execution feedback and have shown promising results. However, most rely on outcome-level failure symptoms, such as stack traces, which show how failures are observed but fail to expose the intermediate runtime states critical for root-cause analysis. As a result, LLMs often infer bug causes without sufficient runtime evidence, leading to incorrect patches. To address this limitation, we propose DebugRepair, a self-directed debugging framework for LLM-based APR. DebugRepair enhances patch refinement with intermediate runtime evidence collected through simulated debugging. It consists of three components: test semantic purification, simulated instrumentation, and debugging-driven conversational repair. Together, they reduce noisy test context, collect runtime traces through targeted debugging statements with rule-based fallback, and progressively refine candidate patches using prior attempts and newly observed runtime states. We evaluate DebugRepair on three benchmarks across Java and Python. Experiments show that DebugRepair achieves state-of-the-art performance against 15 approaches. With GPT-3.5, it correctly fixes 224 bugs on Defects4J, outperforming prior SOTA LLM-based methods by 26.2%. With DeepSeek-V3, it correctly fixes 295 Defects4J bugs, surpassing the second-best baseline by 59 bugs. Across five additional backbone LLMs, DebugRepair improves repair performance by 51.3% over vanilla settings. Ablation studies further confirm the effectiveness of all components.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-21T10:11:59Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Linhao Wu</name>
+    </author>
+    <author>
+      <name>Yifei Pei</name>
+    </author>
+    <author>
+      <name>Zhen Yang</name>
+    </author>
+    <author>
+      <name>Kainan Li</name>
+    </author>
+    <author>
+      <name>Zhonghang Lu</name>
+    </author>
+    <author>
+      <name>Hao Tan</name>
+    </author>
+    <author>
+      <name>Xiran Lyu</name>
+    </author>
+    <author>
+      <name>Jia Li</name>
+    </author>
+    <author>
+      <name>Yizhou Chen</name>
+    </author>
+    <author>
+      <name>Pengyu Xue</name>
+    </author>
+    <author>
+      <name>Kunwu Zheng</name>
+    </author>
+    <author>
+      <name>Dan Hao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.02134v1</id>
+    <title>Semantic Evolution over Populations for LLM-Guided Automated Program Repair</title>
+    <updated>2026-04-02T15:08:58Z</updated>
+    <link href="https://arxiv.org/abs/2604.02134v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.02134v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models (LLMs) have recently shown strong potential for automated program repair (APR), particularly through iterative refinement that generates and improves candidate patches. However, state-of-the-art iterative refinement LLM-based APR approaches cannot fully address challenges, including maintaining useful diversity among repair hypotheses, identifying semantically related repair families, composing complementary partial fixes, exploiting structured failure information, and escaping structurally flawed search regions. In this paper, we propose a Population-Based Semantic Evolution framework for APR iterative refinement, called EvolRepair, that formulates LLM-based APR as a semantic evolutionary algorithm. EvolRepair reformulates the search paradigm of classic genetic algorithm for APR, but replaces its syntax-based operators with semantics-aware components powered by LLMs and structured execution feedback. Candidate repairs are organized into behaviorally coherent groups, enabling the algorithm to preserve diversity, reason over repair families, and synthesize stronger candidates by recombining complementary repair insights across the population. By leveraging structured failure patterns to guide search direction, EvolRepair can both refine promising repair strategies and shift toward alternative abstractions when necessary. Our experiments show that EvolRepair substantially improves repair effectiveness over existing LLM-based APR approaches.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-02T15:08:58Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Cuong Chi Le</name>
+    </author>
+    <author>
+      <name>Minh Le-Anh</name>
+    </author>
+    <author>
+      <name>Cuong Duc Van</name>
+    </author>
+    <author>
+      <name>Tien N. Nguyen</name>
+    </author>
+  </entry>
+</feed>

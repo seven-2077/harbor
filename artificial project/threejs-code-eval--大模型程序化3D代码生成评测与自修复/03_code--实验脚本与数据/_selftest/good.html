@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>t</title></head>
+<body>
+<script type="importmap">{"imports":{"three":"https://x"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, 1.6, 0.1, 100);
+camera.position.set(4, 3, 6);
+camera.lookAt(0, 1, 0);
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(800, 600);
+document.body.appendChild(renderer.domElement);
+scene.add(new THREE.AmbientLight(0xffffff, 1));
+const d = new THREE.DirectionalLight(0xffffff, 2); d.position.set(3,5,2); scene.add(d);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(20,20), new THREE.MeshStandardMaterial({color:0x888888}));
+ground.rotation.x = -Math.PI/2; ground.position.y = 0; scene.add(ground);
+const g = [];
+for (let i=0;i<8;i++){ const m = new THREE.Mesh(new THREE.BoxGeometry(1,1,1), new THREE.MeshStandardMaterial({color:0xff0000})); m.position.set(i,0.5,0); scene.add(m); g.push(m);}
+function animate(){ requestAnimationFrame(animate); g.forEach(m=>m.rotation.y+=0.01); renderer.render(scene, camera); }
+animate();
+</script></body></html>

@@ -1,0 +1,32 @@
+{
+  "run_id": "L2-2_A",
+  "load_s": 16.39,
+  "fps": 36,
+  "canvas": {
+    "has_canvas": true,
+    "w": 900,
+    "h": 620,
+    "has_ctx": true,
+    "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "error_count": 0,
+  "errors": [],
+  "n_request_failed": 0,
+  "request_failed": [],
+  "n_warn": 0,
+  "warnings": [],
+  "screenshot": "screenshots/L2-2_A.png",
+  "nonbg_ratio": 0.7371,
+  "bg_color": [
+    135,
+    206,
+    235
+  ],
+  "brightness_mean": 134.7,
+  "brightness_std": 48.2,
+  "n_colors": 63,
+  "distinct_hue_bins": 8,
+  "bbox_w": 1.0,
+  "bbox_h": 0.867,
+  "bbox_cx": 0.498
+}

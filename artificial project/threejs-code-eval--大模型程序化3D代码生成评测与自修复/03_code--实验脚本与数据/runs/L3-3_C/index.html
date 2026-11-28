@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>昼夜循环小岛</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+// ---------- 渲染器 ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+// ---------- 场景与相机 ----------
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 200);
+camera.position.set(14, 9, 14);
+camera.lookAt(0, 1, 0);
+
+// 颜色：黄昏橙 / 深夜蓝
+const duskColor = new THREE.Color(0xff7a3c);
+const nightColor = new THREE.Color(0x061229);
+const skyColor = nightColor.clone();
+
+scene.background = skyColor.clone();
+scene.fog = new THREE.Fog(skyColor.clone(), 18, 60);
+
+// ---------- 光照 ----------
+const ambient = new THREE.AmbientLight(0x8899cc, 0.3);
+scene.add(ambient);
+
+const sun = new THREE.DirectionalLight(0xffd9a0, 1.0);
+sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024);
+sun.shadow.camera.left = -14;
+sun.shadow.camera.right = 14;
+sun.shadow.camera.top = 14;
+sun.shadow.camera.bottom = -14;
+sun.shadow.camera.near = 0.5;
+sun.shadow.camera.far = 70;
+sun.shadow.bias = -0.0008;
+sun.target.position.set(0, 0.8, 0);
+scene.add(sun);
+scene.add(sun.target);
+
+// 太阳可视球体
+const sunMesh = new THREE.Mesh(
+  new THREE.SphereGeometry(0.8, 24, 16),
+  new THREE.MeshBasicMaterial({ color: 0xffcc66, fog: false })
+);
+scene.add(sunMesh);
+
+// ---------- 小岛（圆柱，顶面 y = 0.4） ----------
+const island = new THREE.Mesh(
+  new THREE.CylinderGeometry(5, 5, 0.4, 64),
+  new THREE.MeshStandardMaterial({ color: 0x5a9a4a, roughness: 0.9, metalness: 0.0 })
+);
+island.position.y = 0.2;
+island.castShadow = true;
+island.receiveShadow = true;
+scene.add(island);
+
+// ---------- 水面（60×60，y = 0） ----------
+const water = new THREE.Mesh(
+  new THREE.PlaneGeometry(60, 60),
+  new THREE.MeshStandardMaterial({
+    color: 0x2a6fa8,
+    transparent: true,
+    opacity: 0.55,
+    roughness: 0.15,
+    metalness: 0.35
+  })
+);
+water.rotation.x = -Math.PI / 2;
+water.position.y = 0;
+water.receiveShadow = true;
+scene.add(water);
+
+// ---------- 4 棵树 ----------
+const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6b4423, roughness: 0.95, metalness: 0.0 });
+const leafMat = new THREE.MeshStandardMaterial({ color: 0x2f7d3a, roughness: 0.85, metalness: 0.0 });
+
+const treeSpots = [
+  [3.2, 0.8],
+  [-3.3, 0.6],
+  [0.5, -3.4],
+  [-0.7, 3.3]
+];
+
+for (let i = 0; i < treeSpots.length; i++) {
+  const [tx, tz] = treeSpots[i];
+  const tree = new THREE.Group();
+
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.26, 1.4, 10), trunkMat);
+  trunk.position.y = 0.7;
+  trunk.castShadow = true;
+  trunk.receiveShadow = true;
+  tree.add(trunk);
+
+  const crown = new THREE.Mesh(new THREE.ConeGeometry(1.0, 2.4, 16), leafMat);
+  crown.position.y = 1.4 + 1.2;
+  crown.castShadow = true;
+  crown.receiveShadow = true;
+  tree.add(crown);
+
+  tree.position.set(tx, 0.4, tz);
+  tree.rotation.y = i * 1.1;
+  scene.add(tree);
+}
+
+// ---------- 灌木丛 ----------
+const bushMat = new THREE.MeshStandardMaterial({ color: 0x3f8f4a, roughness: 0.9, metalness: 0.0 });
+const bushSpots = [
+  [-2.6, 1.9],
+  [2.2, -2.0],
+  [1.4, 2.6],
+  [-1.9, -2.2],
+  [3.6, -0.6]
+];
+
+for (let i = 0; i < bushSpots.length; i++) {
+  const [bx, bz] = bushSpots[i];
+  const bush = new THREE.Mesh(new THREE.SphereGeometry(0.45 + i * 0.03, 12, 10), bushMat);
+  bush.position.set(bx, 0.4 + 0.4, bz);
+  bush.scale.y = 0.8;
+  bush.castShadow = true;
+  bush.receiveShadow = true;
+  scene.add(bush);
+}
+
+// ---------- 岩石 ----------
+const rockMat = new THREE.MeshStandardMaterial({ color: 0x7a7a80, roughness: 0.95, metalness: 0.0 });
+const rockSpots = [
+  [-4.3, -1.8],
+  [4.2, 2.3],
+  [-2.2, 4.1],
+  [3.9, -3.2],
+  [-4.4, 1.2]
+];
+
+for (let i = 0; i < rockSpots.length; i++) {
+  const [rx, rz] = rockSpots[i];
+  const rock = new THREE.Mesh(new THREE.SphereGeometry(0.55, 10, 8), rockMat);
+  rock.position.set(rx, 0.4 + 0.25, rz);
+  rock.scale.set(1.0, 0.7, 0.9);
+  rock.castShadow = true;
+  rock.receiveShadow = true;
+  scene.add(rock);
+}
+
+// ---------- 岛上草丛 ----------
+const grassMat = new THREE.MeshStandardMaterial({ color: 0x74b556, roughness: 0.95, metalness: 0.0 });
+for (let i = 0; i < 12; i++) {
+  const a = i * 0.55 + 0.3;
+  const r = 1.2 + (i % 5) * 0.7;
+  const gx = Math.cos(a) * r;
+  const gz = Math.sin(a) * r;
+  const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.5, 6), grassMat);
+  tuft.position.set(gx, 0.4 + 0.25, gz);
+  tuft.castShadow = true;
+  tuft.receiveShadow = true;
+  scene.add(tuft);
+}
+
+// ---------- 小木栈道 ----------
+const plankMat = new THREE.MeshStandardMaterial({ color: 0x8a6a44, roughness: 0.9, metalness: 0.0 });
+for (let i = 0; i < 5; i++) {
+  const plank = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.09, 1.6), plankMat);
+  plank.position.set(4.6 + i * 0.78, 0.2, -2.4);
+  plank.rotation.y = 0.05;
+  plank.castShadow = true;
+  plank.receiveShadow = true;
+  scene.add(plank);
+}
+
+// ---------- 云朵 ----------
+const cloudMat = new THREE.MeshStandardMaterial({
+  color: 0xffffff, roughness: 1.0, metalness: 0.0,
+  transparent: true, opacity: 0.9
+});
+const clouds = [];
+const cloudSpots = [
+  [-9, 8.5, -6],
+  [6, 9.2, -8],
+  [10, 8.0, 7],
+  [-7, 9.0, 9],
+  [0, 10.0, -11]
+];
+
+for (let i = 0; i < cloudSpots.length; i++) {
+  const [cx, cy, cz] = cloudSpots[i];
+  const cloud = new THREE.Group();
+  cloud.position.set(cx, cy, cz);
+
+  const puffs = [
+    [-1.1, 0.0, 0.0, 1.1],
+    [0.0, 0.28, 0.1, 1.4],
+    [1.2, 0.0, -0.1, 1.0]
+  ];
+  for (let j = 0; j < puffs.length; j++) {
+    const [px, py, pz, pr] = puffs[j];
+    const puff = new THREE.Mesh(new THREE.SphereGeometry(pr, 14, 10), cloudMat);
+    puff.position.set(px, py, pz);
+    puff.scale.y = 0.7;
+    cloud.add(puff);
+  }
+
+  clouds.push(cloud);
+  scene.add(cloud);
+}
+
+// 太阳光颜色插值用
+const sunWarm = new THREE.Color(0xff8a3c);
+const sunWhite = new THREE.Color(0xfff2d8);
+
+// ---------- 动画循环 ----------
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const t = clock.getElapsedTime();
+  const angle = t * 0.55;
+
+  // 太阳沿圆弧运动：x/z 用 cos/sin，y 用 sin 保证在地平线上下
+  const sx = Math.cos(angle) * 14;
+  const sz = Math.sin(angle) * 12;
+  const sy = Math.sin(angle) * 9;
+
+  sun.position.set(sx, sy, sz);
+  sunMesh.position.set(sx, sy, sz);
+  sunMesh.visible = sy > -0.6;
+
+  const height = Math.sin(angle);
+
+  // 强度随风循环在 0.05 ~ 1.5 之间变化
+  sun.intensity = 0.05 + 1.45 * Math.max(0, height);
+
+  // 夜晚提高环境光强度
+  ambient.intensity = 0.25 + 0.85 * Math.max(0, -height) + 0.15 * Math.min(0, height);
+
+  // 背景与雾在黄昏橙与深夜蓝之间插值
+  const k = THREE.MathUtils.clamp((height + 0.25) / 0.75, 0, 1);
+  skyColor.copy(nightColor).lerp(duskColor, k);
+  scene.background.copy(skyColor);
+  scene.fog.color.copy(skyColor);
+
+  // 阳光颜色随高度暖→白
+  sun.color.copy(sunWarm).lerp(sunWhite, k);
+
+  // 云朵缓慢漂移
+  for (let i = 0; i < clouds.length; i++) {
+    const c = clouds[i];
+    c.position.x += 0.004 * (i % 2 === 0 ? 1 : 1.2);
+    if (c.position.x > 16) c.position.x = -16;
+    c.position.y = 8.4 + Math.sin(t * 0.5 + i) * 0.4;
+  }
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+// ---------- 自适应窗口 ----------
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+{
+  "run_id": "L1-2_B",
+  "task_id": "L1-2",
+  "level": "L1",
+  "group": "B",
+  "title": "太阳系简化模型",
+  "min_mesh": 5,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "final_result": {
+    "checks": {
+      "C1_extract_js": true,
+      "C2_syntax_node_check": true,
+      "C3_renderer": true,
+      "C4_camera": true,
+      "C5_light": true,
+      "C6_animate_loop": true,
+      "C7_mesh_count": true,
+      "C8_material": true,
+      "C9_no_deprecated_api": true,
+      "C10_camera_lookat": true,
+      "C11_ground_support": true
+    },
+    "n_pass": 11,
+    "pass_ratio": 1.0,
+    "completeness_score": 100.0,
+    "syntax_rc": 0,
+    "syntax_error": "",
+    "extract_diag": "module",
+    "lex": {
+      "renderer_types": [
+        "WebGLRenderer"
+      ],
+      "camera_types": [
+        "PerspectiveCamera"
+      ],
+      "light_types": [
+        "AmbientLight",
+        "DirectionalLight",
+        "PointLight"
+      ],
+      "n_pointlight": 1,
+      "n_directional": 1,
+      "material_types": [
+        "MeshStandardMaterial"
+      ],
+      "n_geometry_ctor": 8,
+      "n_mesh_ctor": 8,
+      "mesh_estimate": 8,
+      "geometry_counts": {
+        "SphereGeometry": {
+          "est": 4,
+          "raw": 2,
+          "in_loops": 1
+        },
+        "TorusGeometry": {
+          "est": 3,
+          "raw": 1,
+          "in_loops": 1
+        },
+        "PlaneGeometry": {
+          "est": 1,
+          "raw": 1,
+          "in_loops": 0
+        }
+      },
+      "deprecated": [],
+      "n_requestanimationframe": 1,
+      "n_renderer_render": 1,
+      "camera_position": [
+        0,
+        9,
+        21
+      ],
+      "camera_lookat": [
+        0,
+        2,
+        0
+      ],
+      "code_lines_nonblank": 108,
+      "code_chars": 3689,
+      "has_ground_geometry": true,
+      "ground_y_hint": 0,
+      "uses_srgb_color_space": false,
+      "n_loops": 3,
+      "loops_unknown_iters": 0,
+      "mesh_estimate_raw": 4,
+      "n_lights_total": 3,
+      "light_type_counts": {
+        "AmbientLight": 1,
+        "DirectionalLight": 1,
+        "PointLight": 1
+      }
+    }
+  },
+  "rounds": [],
+  "tokens_total": 10614,
+  "latency_total": 61.43,
+  "wall_s": 63.0,
+  "trace": [
+    {
+      "stage": "B_blueprint",
+      "tokens": 4752,
+      "latency_s": 40.28
+    },
+    {
+      "stage": "B_code",
+      "tokens": 5862,
+      "latency_s": 21.15
+    }
+  ],
+  "blueprint_chars": 5108
+}

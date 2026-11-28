@@ -1,0 +1,138 @@
+{
+  "run_id": "L3-3_C",
+  "task_id": "L3-3",
+  "level": "L3",
+  "group": "C",
+  "title": "昼夜循环小岛",
+  "min_mesh": 8,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "final_result": {
+    "checks": {
+      "C1_extract_js": true,
+      "C2_syntax_node_check": true,
+      "C3_renderer": true,
+      "C4_camera": true,
+      "C5_light": true,
+      "C6_animate_loop": true,
+      "C7_mesh_count": true,
+      "C8_material": true,
+      "C9_no_deprecated_api": true,
+      "C10_camera_lookat": true,
+      "C11_ground_support": true
+    },
+    "n_pass": 11,
+    "pass_ratio": 1.0,
+    "completeness_score": 100.0,
+    "syntax_rc": 0,
+    "syntax_error": "",
+    "extract_diag": "module",
+    "lex": {
+      "renderer_types": [
+        "WebGLRenderer"
+      ],
+      "camera_types": [
+        "PerspectiveCamera"
+      ],
+      "light_types": [
+        "AmbientLight",
+        "DirectionalLight"
+      ],
+      "n_pointlight": 0,
+      "n_directional": 1,
+      "material_types": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ],
+      "n_geometry_ctor": 25,
+      "n_mesh_ctor": 25,
+      "mesh_estimate": 25,
+      "geometry_counts": {
+        "BoxGeometry": {
+          "est": 5,
+          "raw": 1,
+          "in_loops": 1
+        },
+        "SphereGeometry": {
+          "est": 4,
+          "raw": 4,
+          "in_loops": 3
+        },
+        "CylinderGeometry": {
+          "est": 2,
+          "raw": 2,
+          "in_loops": 1
+        },
+        "ConeGeometry": {
+          "est": 13,
+          "raw": 2,
+          "in_loops": 2
+        },
+        "PlaneGeometry": {
+          "est": 1,
+          "raw": 1,
+          "in_loops": 0
+        }
+      },
+      "deprecated": [],
+      "n_requestanimationframe": 1,
+      "n_renderer_render": 1,
+      "camera_position": [
+        14,
+        9,
+        14
+      ],
+      "camera_lookat": [
+        0,
+        1,
+        0
+      ],
+      "code_lines_nonblank": 229,
+      "code_chars": 7552,
+      "has_ground_geometry": true,
+      "ground_y_hint": null,
+      "uses_srgb_color_space": false,
+      "n_loops": 8,
+      "loops_unknown_iters": 6,
+      "mesh_estimate_raw": 10,
+      "n_lights_total": 2,
+      "light_type_counts": {
+        "AmbientLight": 1,
+        "DirectionalLight": 1
+      }
+    }
+  },
+  "rounds": [
+    {
+      "round": 0,
+      "score": 88.89,
+      "n_pass": 10,
+      "fails": [
+        "C7_mesh_count"
+      ]
+    },
+    {
+      "round": 1,
+      "score": 100.0,
+      "n_pass": 11,
+      "fails": [],
+      "diff": "```diff\n+// ---------- 灌木丛 ----------\n+const bushMat = new THREE.MeshStandardMaterial({ color: 0x3f8f4a, roughness: 0.9, metalness: 0.0 });\n+const bushSpots = [\n+[-2.6, 1.9],\n+[2.2, -2.0],\n+[1.4, 2.6],\n+[-1.9, -2.2],\n+[3.6, -0.6]\n+];\n+for (let i = 0; i < bushSpots.length; i++) {\n  ...（另有 90 行差异未列出）\n```"
+    }
+  ],
+  "tokens_total": 13328,
+  "latency_total": 93.02000000000001,
+  "wall_s": 94.3,
+  "trace": [
+    {
+      "stage": "C_r0_initial",
+      "tokens": 5838,
+      "latency_s": 49.81
+    },
+    {
+      "stage": "C_r1_repair",
+      "tokens": 7490,
+      "latency_s": 43.21
+    }
+  ],
+  "blueprint_chars": 0
+}

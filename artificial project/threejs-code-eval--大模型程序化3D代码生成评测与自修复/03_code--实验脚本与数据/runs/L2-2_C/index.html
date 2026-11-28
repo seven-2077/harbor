@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一栋小房子</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #8fb7dd; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+// ---------- 场景 / 相机 ----------
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x8fb7dd);
+scene.fog = new THREE.Fog(0x8fb7dd, 25, 60);
+
+const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 200);
+camera.position.set(8, 6, 8);
+camera.lookAt(0, 2, 0);
+
+// ---------- 渲染器 ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+// ---------- 光照 ----------
+const hemi = new THREE.HemisphereLight(0xbfd8ff, 0x3a6b2c, 1.0);
+scene.add(hemi);
+
+const dir = new THREE.DirectionalLight(0xfff3d6, 1.8);
+dir.position.set(9, 14, 7);
+dir.castShadow = true;
+dir.shadow.mapSize.set(2048, 2048);
+dir.shadow.camera.left = -20;
+dir.shadow.camera.right = 20;
+dir.shadow.camera.top = 20;
+dir.shadow.camera.bottom = -20;
+dir.shadow.camera.near = 1;
+dir.shadow.camera.far = 60;
+dir.shadow.bias = -0.0005;
+dir.target.position.set(0, 1, 0);
+scene.add(dir);
+scene.add(dir.target);
+
+// ---------- 地面草地 ----------
+const groundGeo = new THREE.PlaneGeometry(40, 40);
+const groundMat = new THREE.MeshStandardMaterial({ color: 0x4e8c3a, roughness: 0.95, metalness: 0.0 });
+const ground = new THREE.Mesh(groundGeo, groundMat);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = 0;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// ---------- 墙体 6×4×5 ----------
+const wallW = 6, wallH = 4, wallD = 5;
+const wallGeo = new THREE.BoxGeometry(wallW, wallH, wallD);
+const wallMat = new THREE.MeshStandardMaterial({ color: 0xf0e2cf, roughness: 0.9, metalness: 0.0 });
+const wall = new THREE.Mesh(wallGeo, wallMat);
+wall.position.set(0, wallH / 2, 0);
+wall.castShadow = true;
+wall.receiveShadow = true;
+scene.add(wall);
+
+// ---------- 双坡屋顶 ----------
+const roofAngle = THREE.MathUtils.degToRad(30);
+const roofPanelW = 3.6;   // 坡面板宽度
+const roofThick = 0.16;   // 板厚
+const roofLen = 5.6;      // 沿 z 方向长度
+const roofMat = new THREE.MeshStandardMaterial({ color: 0x9c3b2e, roughness: 0.75, metalness: 0.0 });
+
+const panelCenterX = Math.cos(roofAngle) * roofPanelW / 2;
+const panelCenterY = Math.sin(roofAngle) * roofPanelW / 2;
+const eaveY = wallH;
+const roofBaseY = eaveY + panelCenterY + roofThick / 2;
+
+function makeRoofPanel(sign) {
+  const geo = new THREE.BoxGeometry(roofPanelW, roofThick, roofLen);
+  const mesh = new THREE.Mesh(geo, roofMat);
+  mesh.rotation.z = -sign * roofAngle;
+  mesh.position.set(sign * panelCenterX, roofBaseY, 0);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
+// sign = -1：左坡（向 -x 方向下斜）；sign = +1：右坡
+const roofLeft = makeRoofPanel(-1);
+const roofRight = makeRoofPanel(1);
+scene.add(roofLeft, roofRight);
+
+// 屋脊压条
+const ridgeY = eaveY + Math.sin(roofAngle) * roofPanelW + 0.04;
+const ridgeGeo = new THREE.BoxGeometry(0.55, 0.22, roofLen + 0.1);
+const ridgeMat = new THREE.MeshStandardMaterial({ color: 0x7c2d22, roughness: 0.7 });
+const ridge = new THREE.Mesh(ridgeGeo, ridgeMat);
+ridge.position.set(0, ridgeY, 0);
+ridge.castShadow = true;
+ridge.receiveShadow = true;
+scene.add(ridge);
+
+// ---------- 门（薄 BoxGeometry 1×2，贴在正面墙外侧）----------
+const doorW = 1, doorH = 2, doorT = 0.06;
+const frontZ = wallD / 2;                 // 正面墙外表面 z = 2.5
+const doorZ = frontZ + doorT / 2 + 0.01;  // 微小偏移，避免陷入墙体内部
+
+const doorGeo = new THREE.BoxGeometry(doorW, doorH, doorT);
+const doorMat = new THREE.MeshStandardMaterial({ color: 0x6b4a2f, roughness: 0.8, metalness: 0.0 });
+const door = new THREE.Mesh(doorGeo, doorMat);
+door.position.set(-1.6, doorH / 2, doorZ);
+door.castShadow = true;
+door.receiveShadow = true;
+scene.add(door);
+
+// 门把手
+const knobGeo = new THREE.SphereGeometry(0.06, 16, 12);
+const knobMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.35, metalness: 0.85 });
+const knob = new THREE.Mesh(knobGeo, knobMat);
+knob.position.set(-1.6 + 0.34, 1.05, doorZ + doorT / 2 + 0.04);
+knob.castShadow = true;
+scene.add(knob);
+
+// ---------- 窗户（1×1，薄 BoxGeometry，略微凸出墙面）----------
+const winW = 1, winH = 1, winT = 0.06;
+const winMat = new THREE.MeshStandardMaterial({
+  color: 0x9fd8e8, roughness: 0.15, metalness: 0.1,
+  emissive: 0x0a1a22, emissiveIntensity: 0.4
+});
+const frameMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7, metalness: 0.0 });
+
+function makeWindow(x, y) {
+  const group = new THREE.Group();
+  const winZ = frontZ + winT / 2 + 0.02; // 略微凸出墙面
+
+  const glassGeo = new THREE.BoxGeometry(winW, winH, winT);
+  const glass = new THREE.Mesh(glassGeo, winMat);
+  glass.castShadow = true;
+  group.add(glass);
+
+  const barT = 0.08;
+  const mkBar = (w, h, px, py) => {
+    const g = new THREE.BoxGeometry(w, h, winT + 0.03);
+    const m = new THREE.Mesh(g, frameMat);
+    m.position.set(px, py, winT / 2 + 0.015);
+    m.castShadow = true;
+    group.add(m);
+  };
+  mkBar(winW + 0.08, barT, 0, winH / 2);
+  mkBar(winW + 0.08, barT, 0, -winH / 2);
+  mkBar(barT, winH, -winW / 2, 0);
+  mkBar(barT, winH, winW / 2, 0);
+  mkBar(barT * 0.8, winH, 0, 0);
+  mkBar(winW, barT * 0.8, 0, 0);
+
+  group.position.set(x, y, winZ);
+  return group;
+}
+
+scene.add(makeWindow(-2.0, 2.4));
+scene.add(makeWindow(1.5, 2.4));
+
+// ---------- 门前台阶 ----------
+const stepGeo = new THREE.BoxGeometry(1.6, 0.18, 0.6);
+const stepMat = new THREE.MeshStandardMaterial({ color: 0xc8c1b4, roughness: 0.9, metalness: 0.0 });
+const step = new THREE.Mesh(stepGeo, stepMat);
+step.position.set(-1.6, 0.09, frontZ + 0.32);
+step.castShadow = true;
+step.receiveShadow = true;
+scene.add(step);
+
+// ---------- 烟囱 ----------
+const chimGeo = new THREE.BoxGeometry(0.6, 1.4, 0.6);
+const chimMat = new THREE.MeshStandardMaterial({ color: 0x8a5a4a, roughness: 0.85, metalness: 0.0 });
+const chimney = new THREE.Mesh(chimGeo, chimMat);
+chimney.position.set(1.7, 5.2, -1.2);
+chimney.castShadow = true;
+chimney.receiveShadow = true;
+scene.add(chimney);
+
+// ---------- 自适应窗口 ----------
+function onResize() {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+}
+window.addEventListener('resize', onResize);
+
+// ---------- 渲染循环 ----------
+function animate() {
+  requestAnimationFrame(animate);
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>

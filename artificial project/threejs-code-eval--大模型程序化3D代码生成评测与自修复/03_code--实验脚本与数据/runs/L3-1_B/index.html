@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黄昏街景</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #07101a; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(12, 6, 16);
+camera.lookAt(0, 2, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setClearColor(0x07101a);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+// 地面
+const groundGeo = new THREE.PlaneGeometry(40, 40, 1, 1);
+const groundMat = new THREE.MeshStandardMaterial({
+  color: 0x11181f,
+  metalness: 0.60,
+  roughness: 0.15,
+  side: THREE.DoubleSide
+});
+const ground = new THREE.Mesh(groundGeo, groundMat);
+ground.position.set(0, 0, 0);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// 建筑
+function makeBuilding(w, h, d, x, y, z, color, ry = 0) {
+  const geo = new THREE.BoxGeometry(w, h, d);
+  const mat = new THREE.MeshStandardMaterial({
+    color: color,
+    metalness: 0.25,
+    roughness: 0.65
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.set(x, y, z);
+  mesh.rotation.y = ry;
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  scene.add(mesh);
+  return mesh;
+}
+
+const B01 = makeBuilding(2.8, 5.0, 2.8, -10, 2.50, 5.0, 0x2a3542, 0);
+const B02 = makeBuilding(3.0, 7.0, 3.0, -6, 3.50, -5.0, 0x354252, 0.15);
+const B03 = makeBuilding(2.4, 3.0, 2.4, 0, 1.50, 5.5, 0x27313d, 0);
+const B04 = makeBuilding(3.2, 6.5, 3.0, 5, 3.25, -5.2, 0x303b48, 0.18);
+const B05 = makeBuilding(2.6, 8.0, 2.6, 10, 4.00, 5.3, 0x242e3a, -0.20);
+const B06 = makeBuilding(2.2, 2.5, 2.2, -12, 1.25, -5.5, 0x384350, -0.12);
+
+// 路灯
+const poleMat = new THREE.MeshStandardMaterial({
+  color: 0x4c5560,
+  metalness: 0.75,
+  roughness: 0.30
+});
+const lampMat = new THREE.MeshStandardMaterial({
+  color: 0xffd39a,
+  metalness: 0.10,
+  roughness: 0.35,
+  emissive: 0xff8a3d,
+  emissiveIntensity: 1.20
+});
+
+function makeLamp(x, z) {
+  const poleGeo = new THREE.CylinderGeometry(0.10, 0.15, 4.60, 12);
+  const pole = new THREE.Mesh(poleGeo, poleMat);
+  pole.position.set(x, 2.30, z);
+  pole.castShadow = true;
+  pole.receiveShadow = true;
+  scene.add(pole);
+
+  const headGeo = new THREE.SphereGeometry(0.28, 20, 16);
+  const head = new THREE.Mesh(headGeo, lampMat);
+  head.position.set(x, 4.75, z);
+  head.castShadow = true;
+  head.receiveShadow = true;
+  scene.add(head);
+}
+
+makeLamp(-8, 2.8);
+makeLamp(0, -2.8);
+makeLamp(8, 2.8);
+
+// 灯光
+const ambient = new THREE.AmbientLight(0x223044, 0.30);
+ambient.position.set(0, 10, 0);
+scene.add(ambient);
+
+const dirLight = new THREE.DirectionalLight(0x8fb7ff, 1.60);
+dirLight.position.set(8, 14, 10);
+dirLight.target.position.set(0, 2, 0);
+scene.add(dirLight.target);
+dirLight.castShadow = true;
+dirLight.shadow.mapSize.set(1024, 1024);
+dirLight.shadow.camera.near = 0.5;
+dirLight.shadow.camera.far = 40;
+dirLight.shadow.camera.left = -18;
+dirLight.shadow.camera.right = 18;
+dirLight.shadow.camera.top = 18;
+dirLight.shadow.camera.bottom = -18;
+scene.add(dirLight);
+
+const L01 = new THREE.PointLight(0xffb066, 3.20, 15, 2);
+L01.position.set(-8, 4.75, 2.8);
+scene.add(L01);
+
+const L02 = new THREE.PointLight(0xffa95c, 4.00, 15, 2);
+L02.position.set(0, 4.75, -2.8);
+scene.add(L02);
+
+const L03 = new THREE.PointLight(0xffbf80, 2.60, 15, 2);
+L03.position.set(8, 4.75, 2.8);
+scene.add(L03);
+
+// 动画
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  B02.rotation.y = 0.15 + 0.12 * t;
+  B05.rotation.y = -0.20 - 0.09 * t;
+
+  L01.intensity = 3.20 * (1 + 0.2 * Math.sin(1.1 * t + 0));
+  L02.intensity = 4.00 * (1 + 0.2 * Math.sin(1.1 * t + 2.094));
+  L03.intensity = 2.60 * (1 + 0.2 * Math.sin(1.1 * t + 4.188));
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>

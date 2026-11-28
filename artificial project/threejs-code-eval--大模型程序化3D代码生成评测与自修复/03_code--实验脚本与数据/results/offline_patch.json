@@ -1,0 +1,168 @@
+{
+ "n_runs": 27,
+ "cdn_fully_removed": true,
+ "runs": [
+  {
+   "run_id": "L1-1_A",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 4581
+  },
+  {
+   "run_id": "L1-1_B",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 5203
+  },
+  {
+   "run_id": "L1-1_C",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 4988
+  },
+  {
+   "run_id": "L1-2_A",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 3995
+  },
+  {
+   "run_id": "L1-2_B",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 4188
+  },
+  {
+   "run_id": "L1-2_C",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 8214
+  },
+  {
+   "run_id": "L1-3_A",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 5806
+  },
+  {
+   "run_id": "L1-3_B",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 4951
+  },
+  {
+   "run_id": "L1-3_C",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 5101
+  },
+  {
+   "run_id": "L2-1_A",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 6184
+  },
+  {
+   "run_id": "L2-1_B",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 5099
+  },
+  {
+   "run_id": "L2-1_C",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 6216
+  },
+  {
+   "run_id": "L2-2_A",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 7140
+  },
+  {
+   "run_id": "L2-2_B",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 5198
+  },
+  {
+   "run_id": "L2-2_C",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 6974
+  },
+  {
+   "run_id": "L2-3_A",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 9017
+  },
+  {
+   "run_id": "L2-3_B",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 6848
+  },
+  {
+   "run_id": "L2-3_C",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 13911
+  },
+  {
+   "run_id": "L3-1_A",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 5439
+  },
+  {
+   "run_id": "L3-1_B",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 4831
+  },
+  {
+   "run_id": "L3-1_C",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 8620
+  },
+  {
+   "run_id": "L3-2_A",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 4578
+  },
+  {
+   "run_id": "L3-2_B",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 4589
+  },
+  {
+   "run_id": "L3-2_C",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 6319
+  },
+  {
+   "run_id": "L3-3_A",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 6545
+  },
+  {
+   "run_id": "L3-3_B",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 4603
+  },
+  {
+   "run_id": "L3-3_C",
+   "replacements": 2,
+   "still_cdn": false,
+   "bytes": 8041
+  }
+ ]
+}

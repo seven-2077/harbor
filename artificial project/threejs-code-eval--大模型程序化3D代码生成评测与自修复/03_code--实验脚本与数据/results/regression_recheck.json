@@ -1,0 +1,266 @@
+{
+ "n": 27,
+ "n_mismatch": 0,
+ "runs": [
+  {
+   "run_id": "L1-1_A",
+   "score": 88.89,
+   "csv_score": 88.89,
+   "n_pass": 10,
+   "csv_n_pass": 10,
+   "fails": [
+    "C11_ground_support"
+   ],
+   "match": true
+  },
+  {
+   "run_id": "L1-1_B",
+   "score": 88.89,
+   "csv_score": 88.89,
+   "n_pass": 10,
+   "csv_n_pass": 10,
+   "fails": [
+    "C11_ground_support"
+   ],
+   "match": true
+  },
+  {
+   "run_id": "L1-1_C",
+   "score": 100.0,
+   "csv_score": 100.0,
+   "n_pass": 11,
+   "csv_n_pass": 11,
+   "fails": [],
+   "match": true
+  },
+  {
+   "run_id": "L1-2_A",
+   "score": 77.78,
+   "csv_score": 77.78,
+   "n_pass": 9,
+   "csv_n_pass": 9,
+   "fails": [
+    "C7_mesh_count",
+    "C11_ground_support"
+   ],
+   "match": true
+  },
+  {
+   "run_id": "L1-2_B",
+   "score": 100.0,
+   "csv_score": 100.0,
+   "n_pass": 11,
+   "csv_n_pass": 11,
+   "fails": [],
+   "match": true
+  },
+  {
+   "run_id": "L1-2_C",
+   "score": 100.0,
+   "csv_score": 100.0,
+   "n_pass": 11,
+   "csv_n_pass": 11,
+   "fails": [],
+   "match": true
+  },
+  {
+   "run_id": "L1-3_A",
+   "score": 100.0,
+   "csv_score": 100.0,
+   "n_pass": 11,
+   "csv_n_pass": 11,
+   "fails": [],
+   "match": true
+  },
+  {
+   "run_id": "L1-3_B",
+   "score": 100.0,
+   "csv_score": 100.0,
+   "n_pass": 11,
+   "csv_n_pass": 11,
+   "fails": [],
+   "match": true
+  },
+  {
+   "run_id": "L1-3_C",
+   "score": 100.0,
+   "csv_score": 100.0,
+   "n_pass": 11,
+   "csv_n_pass": 11,
+   "fails": [],
+   "match": true
+  },
+  {
+   "run_id": "L2-1_A",
+   "score": 100.0,
+   "csv_score": 100.0,
+   "n_pass": 11,
+   "csv_n_pass": 11,
+   "fails": [],
+   "match": true
+  },
+  {
+   "run_id": "L2-1_B",
+   "score": 88.89,
+   "csv_score": 88.89,
+   "n_pass": 10,
+   "csv_n_pass": 10,
+   "fails": [
+    "C7_mesh_count"
+   ],
+   "match": true
+  },
+  {
+   "run_id": "L2-1_C",
+   "score": 100.0,
+   "csv_score": 100.0,
+   "n_pass": 11,
+   "csv_n_pass": 11,
+   "fails": [],
+   "match": true
+  },
+  {
+   "run_id": "L2-2_A",
+   "score": 100.0,
+   "csv_score": 100.0,
+   "n_pass": 11,
+   "csv_n_pass": 11,
+   "fails": [],
+   "match": true
+  },
+  {
+   "run_id": "L2-2_B",
+   "score": 88.89,
+   "csv_score": 88.89,
+   "n_pass": 10,
+   "csv_n_pass": 10,
+   "fails": [
+    "C7_mesh_count"
+   ],
+   "match": true
+  },
+  {
+   "run_id": "L2-2_C",
+   "score": 100.0,
+   "csv_score": 100.0,
+   "n_pass": 11,
+   "csv_n_pass": 11,
+   "fails": [],
+   "match": true
+  },
+  {
+   "run_id": "L2-3_A",
+   "score": 100.0,
+   "csv_score": 100.0,
+   "n_pass": 11,
+   "csv_n_pass": 11,
+   "fails": [],
+   "match": true
+  },
+  {
+   "run_id": "L2-3_B",
+   "score": 88.89,
+   "csv_score": 88.89,
+   "n_pass": 10,
+   "csv_n_pass": 10,
+   "fails": [
+    "C7_mesh_count"
+   ],
+   "match": true
+  },
+  {
+   "run_id": "L2-3_C",
+   "score": 100.0,
+   "csv_score": 100.0,
+   "n_pass": 11,
+   "csv_n_pass": 11,
+   "fails": [],
+   "match": true
+  },
+  {
+   "run_id": "L3-1_A",
+   "score": 100.0,
+   "csv_score": 100.0,
+   "n_pass": 11,
+   "csv_n_pass": 11,
+   "fails": [],
+   "match": true
+  },
+  {
+   "run_id": "L3-1_B",
+   "score": 88.89,
+   "csv_score": 88.89,
+   "n_pass": 10,
+   "csv_n_pass": 10,
+   "fails": [
+    "C7_mesh_count"
+   ],
+   "match": true
+  },
+  {
+   "run_id": "L3-1_C",
+   "score": 100.0,
+   "csv_score": 100.0,
+   "n_pass": 11,
+   "csv_n_pass": 11,
+   "fails": [],
+   "match": true
+  },
+  {
+   "run_id": "L3-2_A",
+   "score": 88.89,
+   "csv_score": 88.89,
+   "n_pass": 10,
+   "csv_n_pass": 10,
+   "fails": [
+    "C7_mesh_count"
+   ],
+   "match": true
+  },
+  {
+   "run_id": "L3-2_B",
+   "score": 100.0,
+   "csv_score": 100.0,
+   "n_pass": 11,
+   "csv_n_pass": 11,
+   "fails": [],
+   "match": true
+  },
+  {
+   "run_id": "L3-2_C",
+   "score": 100.0,
+   "csv_score": 100.0,
+   "n_pass": 11,
+   "csv_n_pass": 11,
+   "fails": [],
+   "match": true
+  },
+  {
+   "run_id": "L3-3_A",
+   "score": 100.0,
+   "csv_score": 100.0,
+   "n_pass": 11,
+   "csv_n_pass": 11,
+   "fails": [],
+   "match": true
+  },
+  {
+   "run_id": "L3-3_B",
+   "score": 100.0,
+   "csv_score": 100.0,
+   "n_pass": 11,
+   "csv_n_pass": 11,
+   "fails": [],
+   "match": true
+  },
+  {
+   "run_id": "L3-3_C",
+   "score": 100.0,
+   "csv_score": 100.0,
+   "n_pass": 11,
+   "csv_n_pass": 11,
+   "fails": [],
+   "match": true
+  }
+ ]
+}

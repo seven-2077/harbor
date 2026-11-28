@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>抽象构成主义雕塑</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #d9d6cf; }
+  canvas { display: block; }
+</style>
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.js","three/addons/":"../../vendor/addons/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+// ---------- Renderer ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+// ---------- Scene ----------
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xd9d6cf);
+scene.fog = new THREE.Fog(0xd9d6cf, 40, 95);
+
+// ---------- Camera ----------
+const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 200);
+camera.position.set(9, 8, 11);
+camera.lookAt(0, 1.8, 0);
+
+// ---------- Lights ----------
+const ambient = new THREE.AmbientLight(0xffffff, 0.65);
+scene.add(ambient);
+
+const dirLight = new THREE.DirectionalLight(0xfff3e2, 2.6);
+dirLight.position.set(8, 14, 7);
+dirLight.castShadow = true;
+dirLight.shadow.mapSize.set(2048, 2048);
+dirLight.shadow.camera.left = -10;
+dirLight.shadow.camera.right = 10;
+dirLight.shadow.camera.top = 10;
+dirLight.shadow.camera.bottom = -10;
+dirLight.shadow.camera.near = 0.5;
+dirLight.shadow.camera.far = 50;
+dirLight.shadow.bias = -0.0006;
+scene.add(dirLight);
+
+const fillLight = new THREE.DirectionalLight(0xbcd0ff, 1.0);
+fillLight.position.set(-9, 6, -8);
+scene.add(fillLight);
+
+const rimLight = new THREE.DirectionalLight(0xffd9c0, 0.7);
+rimLight.position.set(-3, 5, 12);
+scene.add(rimLight);
+
+// ---------- Materials (Constructivist palette) ----------
+const matRed   = new THREE.MeshStandardMaterial({ color: 0xb23a2a, metalness: 0.35, roughness: 0.45 });
+const matBlack = new THREE.MeshStandardMaterial({ color: 0x1a1a1c, metalness: 0.6,  roughness: 0.32 });
+const matCream = new THREE.MeshStandardMaterial({ color: 0xe6d9bb, metalness: 0.3,  roughness: 0.6  });
+const matWhite = new THREE.MeshStandardMaterial({ color: 0xf1efe9, metalness: 0.45, roughness: 0.28 });
+const matStone = new THREE.MeshStandardMaterial({ color: 0xc9c0af, metalness: 0.3,  roughness: 0.6  });
+const matFloor = new THREE.MeshStandardMaterial({ color: 0xcfcac1, metalness: 0.3,  roughness: 0.6  });
+
+// ---------- Helper ----------
+function addMesh(geometry, material, px, py, pz, rx, ry, rz) {
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.position.set(px, py, pz);
+  mesh.rotation.set(rx || 0, ry || 0, rz || 0);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  scene.add(mesh);
+  return mesh;
+}
+
+// ---------- Ground plane (y = 0) ----------
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), matFloor);
+ground.rotation.x = -Math.PI / 2;
+ground.position.set(0, 0, 0);
+ground.receiveShadow = true;
+scene.add(ground);
+
+// ---------- Pedestal 6 x 6 x 0.3 (top at y = 0.3) ----------
+addMesh(new THREE.BoxGeometry(6, 0.3, 6), matStone, 0, 0.15, 0, 0, 0, 0);
+
+// ---------- Sculpture ----------
+
+// 1) 底层压重薄板 —— 最低点恰好落在台座顶面 y = 0.3
+addMesh(new THREE.BoxGeometry(2.6, 0.24, 2.0), matRed, 0.1, 0.42, 0, 0, 0.12, 0);
+// bottom = 0.42 - 0.12 = 0.30 ✓
+
+// 2) 台座上的矮圆柱
+addMesh(new THREE.CylinderGeometry(0.55, 0.55, 0.8, 32), matWhite, 1.55, 0.94, 1.05, 0, 0.3, 0);
+// bottom = 0.94 - 0.4 = 0.54 (立于薄板顶面 0.54) ✓
+
+// 3) 垂直细长圆柱（主脊柱）
+addMesh(new THREE.CylinderGeometry(0.30, 0.30, 3.0, 24), matBlack, -0.55, 2.04, -0.35, 0, 0, 0);
+// 从 0.54 到 3.54
+
+// 4) 右侧倾斜薄柱（非零旋转）
+addMesh(new THREE.BoxGeometry(0.40, 2.0, 0.40), matWhite, 1.15, 1.55, -0.85, 0.12, 0.2, -0.22);
+// 最低点约 0.53，与薄板相接
+
+// 5) 横向斜挑板（非零旋转）
+addMesh(new THREE.BoxGeometry(1.7, 0.28, 0.34), matCream, 0.2, 1.4, 0.28, 0, 0.28, 0.36);
+
+// 6) 立方体块（非零旋转，悬于柱体上段）
+addMesh(new THREE.BoxGeometry(1.05, 1.05, 1.05), matRed, 0.15, 2.9, 0.2, 0.35, 0.6, 0.18);
+
+// 7) 水平圆柱（rotation.z = PI/2，非零旋转）
+addMesh(new THREE.CylinderGeometry(0.16, 0.16, 2.2, 20), matBlack, 0.5, 3.45, 0.3, 0, 0.3, Math.PI / 2);
+// bottom = 3.45 - 0.16 = 3.29 ✓
+
+// 8) 顶部悬浮横梁（非零旋转）
+addMesh(new THREE.BoxGeometry(1.9, 0.18, 0.24), matCream, -0.3, 3.78, -0.5, 0, -0.6, -0.22);
+
+// 9) 侧向小方柱（非零旋转）
+addMesh(new THREE.BoxGeometry(0.26, 1.5, 0.26), matBlack, -1.35, 1.6, 0.9, 0.18, 0, 0.24);
+
+// ---------- Resize ----------
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// ---------- Animate ----------
+function animate() {
+  requestAnimationFrame(animate);
+  renderer.render(scene, camera);
+}
+
+animate();
+</script>
+</body>
+</html>

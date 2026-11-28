@@ -1,0 +1,142 @@
+{
+  "run_id": "L2-3_C",
+  "task_id": "L2-3",
+  "level": "L2",
+  "group": "C",
+  "title": "室内房间一角",
+  "min_mesh": 12,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "final_result": {
+    "checks": {
+      "C1_extract_js": true,
+      "C2_syntax_node_check": true,
+      "C3_renderer": true,
+      "C4_camera": true,
+      "C5_light": true,
+      "C6_animate_loop": true,
+      "C7_mesh_count": true,
+      "C8_material": true,
+      "C9_no_deprecated_api": true,
+      "C10_camera_lookat": true,
+      "C11_ground_support": true
+    },
+    "n_pass": 11,
+    "pass_ratio": 1.0,
+    "completeness_score": 100.0,
+    "syntax_rc": 0,
+    "syntax_error": "",
+    "extract_diag": "module",
+    "lex": {
+      "renderer_types": [
+        "WebGLRenderer"
+      ],
+      "camera_types": [
+        "PerspectiveCamera"
+      ],
+      "light_types": [
+        "AmbientLight",
+        "PointLight"
+      ],
+      "n_pointlight": 2,
+      "n_directional": 0,
+      "material_types": [
+        "MeshStandardMaterial"
+      ],
+      "n_geometry_ctor": 33,
+      "n_mesh_ctor": 33,
+      "mesh_estimate": 33,
+      "geometry_counts": {
+        "BoxGeometry": {
+          "est": 21,
+          "raw": 18,
+          "in_loops": 4
+        },
+        "SphereGeometry": {
+          "est": 2,
+          "raw": 2,
+          "in_loops": 0
+        },
+        "CylinderGeometry": {
+          "est": 6,
+          "raw": 6,
+          "in_loops": 0
+        },
+        "ConeGeometry": {
+          "est": 1,
+          "raw": 1,
+          "in_loops": 0
+        },
+        "TorusGeometry": {
+          "est": 1,
+          "raw": 1,
+          "in_loops": 0
+        },
+        "PlaneGeometry": {
+          "est": 2,
+          "raw": 2,
+          "in_loops": 0
+        }
+      },
+      "deprecated": [],
+      "n_requestanimationframe": 1,
+      "n_renderer_render": 1,
+      "camera_position": [
+        3.5,
+        2.2,
+        3.5
+      ],
+      "camera_lookat": [
+        0,
+        1.2,
+        0
+      ],
+      "code_lines_nonblank": 361,
+      "code_chars": 13367,
+      "has_ground_geometry": true,
+      "ground_y_hint": null,
+      "uses_srgb_color_space": true,
+      "n_loops": 6,
+      "loops_unknown_iters": 4,
+      "mesh_estimate_raw": 30,
+      "n_lights_total": 3,
+      "light_type_counts": {
+        "AmbientLight": 1,
+        "PointLight": 2
+      }
+    }
+  },
+  "rounds": [
+    {
+      "round": 0,
+      "score": 88.89,
+      "n_pass": 10,
+      "fails": [
+        "C7_mesh_count"
+      ]
+    },
+    {
+      "round": 1,
+      "score": 100.0,
+      "n_pass": 11,
+      "fails": [],
+      "diff": "```diff\n-// 木纹\n-// 板缝\n-/* ==================== 公用工具 ==================== */\n-function box(w, h, d, mat, cast = true, receive = true) {\n-const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);\n-mesh.castShadow = cast;\n-mesh.receiveShadow = receive;\n-return mesh;\n-}\n+/* ==================== 材质 ==================== */\n  ...（另有 210 行差异未列出）\n```"
+    }
+  ],
+  "tokens_total": 24407,
+  "latency_total": 173.81,
+  "wall_s": 174.6,
+  "trace": [
+    {
+      "stage": "C_r0_initial",
+      "tokens": 11387,
+      "latency_s": 99.88
+    },
+    {
+      "stage": "C_r1_repair",
+      "tokens": 13020,
+      "latency_s": 73.93
+    }
+  ],
+  "blueprint_chars": 0
+}

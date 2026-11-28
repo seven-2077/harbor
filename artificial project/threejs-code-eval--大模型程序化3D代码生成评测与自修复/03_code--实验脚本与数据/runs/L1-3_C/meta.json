@@ -1,0 +1,150 @@
+{
+  "run_id": "L1-3_C",
+  "task_id": "L1-3",
+  "level": "L1",
+  "group": "C",
+  "title": "抽象构成主义雕塑",
+  "min_mesh": 6,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "final_result": {
+    "checks": {
+      "C1_extract_js": true,
+      "C2_syntax_node_check": true,
+      "C3_renderer": true,
+      "C4_camera": true,
+      "C5_light": true,
+      "C6_animate_loop": true,
+      "C7_mesh_count": true,
+      "C8_material": true,
+      "C9_no_deprecated_api": true,
+      "C10_camera_lookat": true,
+      "C11_ground_support": true
+    },
+    "n_pass": 11,
+    "pass_ratio": 1.0,
+    "completeness_score": 100.0,
+    "syntax_rc": 0,
+    "syntax_error": "",
+    "extract_diag": "module",
+    "lex": {
+      "renderer_types": [
+        "WebGLRenderer"
+      ],
+      "camera_types": [
+        "PerspectiveCamera"
+      ],
+      "light_types": [
+        "AmbientLight",
+        "DirectionalLight"
+      ],
+      "n_pointlight": 0,
+      "n_directional": 3,
+      "material_types": [
+        "MeshStandardMaterial"
+      ],
+      "n_geometry_ctor": 11,
+      "n_mesh_ctor": 2,
+      "mesh_estimate": 11,
+      "geometry_counts": {
+        "BoxGeometry": {
+          "est": 7,
+          "raw": 7,
+          "in_loops": 0
+        },
+        "CylinderGeometry": {
+          "est": 3,
+          "raw": 3,
+          "in_loops": 0
+        },
+        "PlaneGeometry": {
+          "est": 1,
+          "raw": 1,
+          "in_loops": 0
+        }
+      },
+      "deprecated": [],
+      "n_requestanimationframe": 1,
+      "n_renderer_render": 1,
+      "camera_position": [
+        9,
+        8,
+        11
+      ],
+      "camera_lookat": [
+        0,
+        1.8,
+        0
+      ],
+      "code_lines_nonblank": 101,
+      "code_chars": 4613,
+      "has_ground_geometry": true,
+      "ground_y_hint": null,
+      "uses_srgb_color_space": true,
+      "n_loops": 0,
+      "loops_unknown_iters": 0,
+      "mesh_estimate_raw": 11,
+      "n_lights_total": 4,
+      "light_type_counts": {
+        "AmbientLight": 1,
+        "DirectionalLight": 3
+      }
+    }
+  },
+  "rounds": [
+    {
+      "round": 0,
+      "score": 0.0,
+      "n_pass": 1,
+      "fails": [
+        "C1_extract_js",
+        "C2_syntax_node_check",
+        "C3_renderer",
+        "C4_camera",
+        "C5_light",
+        "C6_animate_loop",
+        "C7_mesh_count",
+        "C8_material",
+        "C10_camera_lookat",
+        "C11_ground_support"
+      ]
+    },
+    {
+      "round": 1,
+      "score": 88.89,
+      "n_pass": 10,
+      "fails": [
+        "C10_camera_lookat"
+      ],
+      "diff": "```diff\n+import * as THREE from 'three';\n+// ---------- Renderer ----------\n+const renderer = new THREE.WebGLRenderer({ antialias: true });\n+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));\n+renderer.setSize(window.innerWidth, window.innerHeight);\n+renderer.toneMapping = THREE.ACESFilmicToneMapping;\n+renderer.toneMappingExposure = 1.15;\n+renderer.outputColorSpace = THREE.SRGBColorSpace;\n+renderer.shadowMap.enabled = true;\n+renderer.shadowMap.type = THREE.PCFSoftShadowMap;\n  ...（另有 100 行差异未列出）\n```"
+    },
+    {
+      "round": 2,
+      "score": 100.0,
+      "n_pass": 11,
+      "fails": [],
+      "diff": "```diff\n-const target = new THREE.Vector3(0, 1.9, 0);\n-const camRadius = 13;\n-let camAngle = 0.7;\n-camera.position.set(Math.sin(camAngle) * camRadius, 7, Math.cos(camAngle) * camRadius);\n-camera.lookAt(target);\n+camera.position.set(9, 8, 11);\n+camera.lookAt(0, 1.8, 0);\n-const PEDESTAL_TOP = 0.3;\n-const clock = new THREE.Clock();\n-const t = clock.getElapsedTime();\n  ...（另有 3 行差异未列出）\n```"
+    }
+  ],
+  "tokens_total": 23509,
+  "latency_total": 173.43,
+  "wall_s": 174.1,
+  "trace": [
+    {
+      "stage": "C_r0_initial",
+      "tokens": 8630,
+      "latency_s": 80.22
+    },
+    {
+      "stage": "C_r1_repair",
+      "tokens": 9518,
+      "latency_s": 71.34
+    },
+    {
+      "stage": "C_r2_repair",
+      "tokens": 5361,
+      "latency_s": 21.87
+    }
+  ],
+  "blueprint_chars": 0
+}

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>呼吸灯光秀</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #05060a; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05060a);
+scene.fog = new THREE.FogExp2(0x05060a, 0.035);
+
+const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 200);
+camera.position.set(0, 8, 14);
+camera.lookAt(0, 3, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.body.appendChild(renderer.domElement);
+
+// 环境弱光
+const ambient = new THREE.AmbientLight(0x334466, 0.25);
+scene.add(ambient);
+
+// 整体旋转的 group
+const group = new THREE.Group();
+scene.add(group);
+
+// 螺旋排布的 20 个小球
+const COUNT = 20;
+const RADIUS = 4.0;
+const balls = [];
+const sphereGeo = new THREE.SphereGeometry(0.3, 24, 16);
+
+for (let i = 0; i < COUNT; i++) {
+  const angle = i * 0.5;
+  const y = 0.5 + i * 0.25;
+  const hue = i / COUNT;
+  const color = new THREE.Color().setHSL(hue, 0.85, 0.55);
+
+  const mat = new THREE.MeshStandardMaterial({
+    color: color.clone().multiplyScalar(0.12),
+    emissive: color.clone(),
+    emissiveIntensity: 1.0,
+    roughness: 0.35,
+    metalness: 0.25
+  });
+
+  const mesh = new THREE.Mesh(sphereGeo, mat);
+  mesh.position.set(Math.cos(angle) * RADIUS, y, Math.sin(angle) * RADIUS);
+  mesh.userData.phase = i * 0.32;
+  group.add(mesh);
+  balls.push(mesh);
+}
+
+// 深色地面
+const groundGeo = new THREE.PlaneGeometry(30, 30, 1, 1);
+const groundMat = new THREE.MeshStandardMaterial({
+  color: 0x080a10,
+  roughness: 0.9,
+  metalness: 0.1
+});
+const ground = new THREE.Mesh(groundGeo, groundMat);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = 0;
+scene.add(ground);
+
+// 中央基座
+const baseGeo = new THREE.CylinderGeometry(1.1, 1.5, 0.3, 32);
+const baseMat = new THREE.MeshStandardMaterial({ color: 0x121826, roughness: 0.55, metalness: 0.5 });
+const base = new THREE.Mesh(baseGeo, baseMat);
+base.position.set(0, 0.15, 0);
+scene.add(base);
+
+// 螺旋轨迹环
+const ringGeo = new THREE.TorusGeometry(4.0, 0.06, 12, 96);
+const ringMat = new THREE.MeshStandardMaterial({ color: 0x0e1422, roughness: 0.4, metalness: 0.7 });
+const ring = new THREE.Mesh(ringGeo, ringMat);
+ring.rotation.x = -Math.PI / 2;
+ring.position.set(0, 0.35, 0);
+group.add(ring);
+
+// 四角灯柱（4 根柱体）
+const postGeo = new THREE.CylinderGeometry(0.14, 0.18, 1.6, 12);
+const postMat = new THREE.MeshStandardMaterial({ color: 0x1a2030, roughness: 0.5, metalness: 0.6 });
+
+const postA = new THREE.Mesh(postGeo, postMat);
+postA.position.set(-9, 0.8, -9);
+scene.add(postA);
+
+const postB = new THREE.Mesh(postGeo, postMat);
+postB.position.set(9, 0.8, -9);
+scene.add(postB);
+
+const postC = new THREE.Mesh(postGeo, postMat);
+postC.position.set(-9, 0.8, 9);
+scene.add(postC);
+
+const postD = new THREE.Mesh(postGeo, postMat);
+postD.position.set(9, 0.8, 9);
+scene.add(postD);
+
+// 四角灯球（发光小球）
+const orbGeo = new THREE.SphereGeometry(0.34, 20, 14);
+
+const orbA = new THREE.Mesh(orbGeo, new THREE.MeshStandardMaterial({
+  color: 0x120a0a, emissive: new THREE.Color(0xff3030), emissiveIntensity: 1.4, roughness: 0.3
+}));
+orbA.position.set(-9, 1.85, -9);
+scene.add(orbA);
+
+const orbB = new THREE.Mesh(orbGeo, new THREE.MeshStandardMaterial({
+  color: 0x0a120a, emissive: new THREE.Color(0x30ff60), emissiveIntensity: 1.4, roughness: 0.3
+}));
+orbB.position.set(9, 1.85, -9);
+scene.add(orbB);
+
+const orbC = new THREE.Mesh(orbGeo, new THREE.MeshStandardMaterial({
+  color: 0x0a0a14, emissive: new THREE.Color(0x4060ff), emissiveIntensity: 1.4, roughness: 0.3
+}));
+orbC.position.set(-9, 1.85, 9);
+scene.add(orbC);
+
+const orbD = new THREE.Mesh(orbGeo, new THREE.MeshStandardMaterial({
+  color: 0x140a14, emissive: new THREE.Color(0xd040ff), emissiveIntensity: 1.4, roughness: 0.3
+}));
+orbD.position.set(9, 1.85, 9);
+scene.add(orbD);
+
+const orbs = [orbA, orbB, orbC, orbD];
+
+// 5 盏彩色 PointLight，沿圆周移动 + 呼吸强度
+const lightDefs = [
+  { color: 0xff2020, offset: 0.0 },                 // 红
+  { color: 0x20ff40, offset: Math.PI * 2 / 5 },     // 绿
+  { color: 0x2050ff, offset: Math.PI * 4 / 5 },     // 蓝
+  { color: 0xff20ff, offset: Math.PI * 6 / 5 },     // 品红
+  { color: 0x20ffff, offset: Math.PI * 8 / 5 }      // 青
+];
+
+const lights = [];
+lightDefs.forEach((def, i) => {
+  const pl = new THREE.PointLight(def.color, 30, 0, 2);
+  pl.position.set(Math.cos(def.offset) * 6.0, 3.0, Math.sin(def.offset) * 6.0);
+  scene.add(pl);
+  lights.push({ light: pl, offset: def.offset, index: i });
+});
+
+// 动画
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  // 整体慢速旋转
+  group.rotation.y = t * 0.15;
+
+  // 小球呼吸脉动
+  for (let i = 0; i < balls.length; i++) {
+    const b = balls[i];
+    const ph = b.userData.phase;
+    const breathe = 0.5 + 0.5 * Math.sin(t * 2.0 + ph);
+    b.material.emissiveIntensity = 0.6 + 1.4 * breathe;
+    b.scale.setScalar(1.0 + 0.16 * Math.sin(t * 2.0 + ph));
+  }
+
+  // 四角灯球轻微呼吸
+  for (let i = 0; i < orbs.length; i++) {
+    orbs[i].material.emissiveIntensity = 1.1 + 0.7 * Math.sin(t * 1.4 + i * 1.57);
+  }
+
+  // 灯光沿圆周循环移动 + 强度呼吸
+  for (let i = 0; i < lights.length; i++) {
+    const L = lights[i];
+    const ang = t * 0.6 + L.offset;
+    const rad = 6.0;
+    L.light.position.set(
+      Math.cos(ang) * rad,
+      3.0 + Math.sin(t * 0.8 + L.offset) * 1.2,
+      Math.sin(ang) * rad
+    );
+    L.light.intensity = 26 + 22 * Math.sin(t * 1.6 + L.offset);
+  }
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+// 自适应窗口
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>

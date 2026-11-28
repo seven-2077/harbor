@@ -1,0 +1,64 @@
+{
+  "n": 27,
+  "static_full_pass": {
+    "count": 19,
+    "ratio": 0.704
+  },
+  "human_no_defect": {
+    "count": 13,
+    "ratio": 0.481
+  },
+  "confusion": {
+    "static_full_and_ok": 11,
+    "static_full_but_defect": 8,
+    "static_not_full_and_ok": 2,
+    "both_bad": 6
+  },
+  "agreement": 0.63,
+  "kappa": 0.27,
+  "miss_rate_of_checker": 0.421,
+  "group_defect_rate": {
+    "A": [
+      0.556,
+      9
+    ],
+    "B": [
+      0.556,
+      9
+    ],
+    "C": [
+      0.444,
+      9
+    ]
+  },
+  "level_defect_rate": {
+    "L1": [
+      0.222,
+      9
+    ],
+    "L2": [
+      0.556,
+      9
+    ],
+    "L3": [
+      0.778,
+      9
+    ]
+  },
+  "cell_defect_count_of_3": {
+    "L1_A": 2,
+    "L1_B": 0,
+    "L1_C": 0,
+    "L2_A": 1,
+    "L2_B": 3,
+    "L2_C": 1,
+    "L3_A": 2,
+    "L3_B": 2,
+    "L3_C": 3
+  },
+  "spearman_with_human_defect": {
+    "brightness_mean": -0.382,
+    "nonbg_ratio": 0.012,
+    "static_score": 0.356
+  }
+}

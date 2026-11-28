@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Three.js 室内房间一角</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0e0e12; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script type="importmap">
+{"imports":{"three":"../../vendor/three.module.js","three/addons/":"../../vendor/addons/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ==================== 渲染基础 ==================== */
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0e0e12);
+
+const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(3.5, 2.2, 3.5);
+camera.lookAt(0, 1.2, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+/* ==================== 程序化木纹贴图 ==================== */
+function makeWoodTexture() {
+  const size = 512;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  const planks = 4;
+  const ph = size / planks;
+
+  for (let i = 0; i < planks; i++) {
+    const y0 = i * ph;
+    const r = 128 + Math.floor(Math.random() * 34);
+    const g = 88 + Math.floor(Math.random() * 24);
+    const b = 48 + Math.floor(Math.random() * 16);
+
+    ctx.fillStyle = `rgb(${r},${g},${b})`;
+    ctx.fillRect(0, y0, size, ph);
+
+    for (let k = 0; k < 70; k++) {
+      const y = y0 + Math.random() * ph;
+      ctx.strokeStyle = `rgba(${(r * 0.62) | 0},${(g * 0.62) | 0},${(b * 0.62) | 0},${0.10 + Math.random() * 0.22})`;
+      ctx.lineWidth = 0.8 + Math.random() * 1.6;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.bezierCurveTo(
+        size / 3, y + (Math.random() - 0.5) * 9,
+        (2 * size) / 3, y + (Math.random() - 0.5) * 9,
+        size, y + (Math.random() - 0.5) * 4
+      );
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = 'rgba(28,16,7,0.85)';
+    ctx.fillRect(0, y0, size, 2);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(4, 4);
+  tex.anisotropy = 8;
+  return tex;
+}
+
+/* ==================== 材质 ==================== */
+const woodTex = makeWoodTexture();
+
+const floorMat  = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.78, metalness: 0.04 });
+const wallMat   = new THREE.MeshStandardMaterial({ color: 0xe9e4da, roughness: 0.95, metalness: 0.0 });
+const woodMat   = new THREE.MeshStandardMaterial({ color: 0x9c6a3c, roughness: 0.62, metalness: 0.06 });
+const darkWood  = new THREE.MeshStandardMaterial({ color: 0x7a4f2a, roughness: 0.66, metalness: 0.06 });
+const rugMat    = new THREE.MeshStandardMaterial({ color: 0x8a3a3a, roughness: 0.98, metalness: 0.0 });
+const metalMat  = new THREE.MeshStandardMaterial({ color: 0x3a3a3f, roughness: 0.4, metalness: 0.85 });
+const cushionMat= new THREE.MeshStandardMaterial({ color: 0xb9534e, roughness: 0.95, metalness: 0.0 });
+const leafMat   = new THREE.MeshStandardMaterial({ color: 0x3f7a45, roughness: 0.85, metalness: 0.0 });
+const potMat    = new THREE.MeshStandardMaterial({ color: 0xb4653f, roughness: 0.8, metalness: 0.05 });
+
+/* ==================== 木地板 8×8 ==================== */
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), floorMat);
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = 0;
+floor.receiveShadow = true;
+scene.add(floor);
+
+/* ==================== 两面墙（高 2.8，厚 0.1） ==================== */
+const WALL_H = 2.8;
+const WALL_T = 0.1;
+
+const wallX = new THREE.Mesh(new THREE.BoxGeometry(WALL_T, WALL_H, 8), wallMat);
+wallX.position.set(-4 + WALL_T / 2, WALL_H / 2, 0);
+wallX.castShadow = true;
+wallX.receiveShadow = true;
+scene.add(wallX);
+
+const wallZ = new THREE.Mesh(new THREE.BoxGeometry(8, WALL_H, WALL_T), wallMat);
+wallZ.position.set(0, WALL_H / 2, -4 + WALL_T / 2);
+wallZ.castShadow = true;
+wallZ.receiveShadow = true;
+scene.add(wallZ);
+
+/* 天花板 */
+const ceiling = new THREE.Mesh(
+  new THREE.PlaneGeometry(8, 8),
+  new THREE.MeshStandardMaterial({ color: 0xf2efe9, roughness: 0.95, metalness: 0.0, side: THREE.DoubleSide })
+);
+ceiling.rotation.x = Math.PI / 2;
+ceiling.position.y = WALL_H;
+ceiling.receiveShadow = true;
+scene.add(ceiling);
+
+/* ==================== 地毯 2.5 × 0.02 × 2.5 ==================== */
+const rug = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.02, 2.5), rugMat);
+rug.position.set(0, 0.01, 0);
+rug.receiveShadow = true;
+scene.add(rug);
+
+/* 地毯边缘装饰条（4 条，动态批量生成） */
+const rugFringeMat = new THREE.MeshStandardMaterial({ color: 0xd8c49a, roughness: 0.95, metalness: 0.0 });
+for (let i = 0; i < 4; i++) {
+  const f = new THREE.Mesh(new THREE.BoxGeometry(2.42, 0.024, 0.06), rugFringeMat);
+  const ang = i * Math.PI / 2;
+  f.position.set(Math.sin(ang) * 1.21, 0.012, Math.cos(ang) * 1.21);
+  f.rotation.y = ang;
+  f.receiveShadow = true;
+  scene.add(f);
+}
+
+/* ==================== 桌子 1.4 × 0.75 × 0.7 ==================== */
+const TABLE_W = 1.4;
+const TABLE_H = 0.75;
+const TABLE_D = 0.7;
+const TOP_T = 0.06;
+
+const table = new THREE.Group();
+
+const tableTop = new THREE.Mesh(new THREE.BoxGeometry(TABLE_W, TOP_T, TABLE_D), woodMat);
+tableTop.position.y = TABLE_H - TOP_T / 2;
+tableTop.castShadow = true;
+tableTop.receiveShadow = true;
+table.add(tableTop);
+
+/* 桌面下横撑 */
+const apron = new THREE.Mesh(new THREE.BoxGeometry(TABLE_W - 0.16, 0.05, TABLE_D - 0.16), darkWood);
+apron.position.y = TABLE_H - TOP_T - 0.03;
+apron.castShadow = true;
+apron.receiveShadow = true;
+table.add(apron);
+
+const legH = TABLE_H - TOP_T;   // 0.69，桌腿底面 y = 0
+const legS = 0.07;
+const legX = TABLE_W / 2 - 0.10;
+const legZ = TABLE_D / 2 - 0.10;
+const tableLegPos = [[-legX, -legZ], [legX, -legZ], [-legX, legZ], [legX, legZ]];
+for (const [x, z] of tableLegPos) {
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(legS, legH, legS), darkWood);
+  leg.position.set(x, legH / 2, z);
+  leg.castShadow = true;
+  leg.receiveShadow = true;
+  table.add(leg);
+}
+
+/* 桌面摆件：书 */
+const book = new THREE.Mesh(
+  new THREE.BoxGeometry(0.26, 0.045, 0.19),
+  new THREE.MeshStandardMaterial({ color: 0x2f5d8a, roughness: 0.8 })
+);
+book.position.set(-0.34, TABLE_H + 0.0225, -0.10);
+book.rotation.y = 0.22;
+book.castShadow = true;
+book.receiveShadow = true;
+table.add(book);
+
+const book2 = new THREE.Mesh(
+  new THREE.BoxGeometry(0.24, 0.04, 0.18),
+  new THREE.MeshStandardMaterial({ color: 0x8a4a2f, roughness: 0.82 })
+);
+book2.position.set(-0.34, TABLE_H + 0.0675, -0.10);
+book2.rotation.y = 0.12;
+book2.castShadow = true;
+book2.receiveShadow = true;
+table.add(book2);
+
+const book3 = new THREE.Mesh(
+  new THREE.BoxGeometry(0.22, 0.035, 0.17),
+  new THREE.MeshStandardMaterial({ color: 0xc9d3c5, roughness: 0.85 })
+);
+book3.position.set(-0.34, TABLE_H + 0.1125, -0.10);
+book3.rotation.y = 0.28;
+book3.castShadow = true;
+book3.receiveShadow = true;
+table.add(book3);
+
+/* 桌面摆件：马克杯 */
+const mug = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.06, 0.05, 0.12, 18, 1, true),
+  new THREE.MeshStandardMaterial({ color: 0xf0f0ee, roughness: 0.5, side: THREE.DoubleSide })
+);
+mug.castShadow = true;
+mug.position.set(0.36, TABLE_H + 0.06, 0.08);
+table.add(mug);
+
+/* 桌面摆件：小盆栽 */
+const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.07, 0.13, 16), potMat);
+pot.position.set(0.42, TABLE_H + 0.065, -0.18);
+pot.castShadow = true;
+pot.receiveShadow = true;
+table.add(pot);
+
+const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.18, 8), leafMat);
+stem.position.set(0.42, TABLE_H + 0.13 + 0.09, -0.18);
+stem.castShadow = true;
+table.add(stem);
+
+const foliage = new THREE.Mesh(new THREE.SphereGeometry(0.13, 18, 14), leafMat);
+foliage.position.set(0.42, TABLE_H + 0.36, -0.18);
+foliage.castShadow = true;
+foliage.receiveShadow = true;
+table.add(foliage);
+
+table.position.set(0, 0, 0);
+scene.add(table);
+
+/* ==================== 椅子构建 ==================== */
+function createChair() {
+  const g = new THREE.Group();
+
+  const SEAT_Y = 0.45;
+  const SEAT_T = 0.05;
+  const SEAT_W = 0.46;
+  const SEAT_D = 0.46;
+
+  /* 座面 */
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(SEAT_W, SEAT_T, SEAT_D), woodMat);
+  seat.position.y = SEAT_Y - SEAT_T / 2;
+  seat.castShadow = true;
+  seat.receiveShadow = true;
+  g.add(seat);
+
+  /* 坐垫 */
+  const cushion = new THREE.Mesh(new THREE.BoxGeometry(SEAT_W - 0.06, 0.04, SEAT_D - 0.06), cushionMat);
+  cushion.position.y = SEAT_Y + 0.02;
+  cushion.castShadow = true;
+  cushion.receiveShadow = true;
+  g.add(cushion);
+
+  /* 四条椅腿（底面 y = 0） */
+  const CH_LEG = SEAT_Y - SEAT_T;
+  const lg = 0.045;
+  const lx = SEAT_W / 2 - 0.05;
+  const lz = SEAT_D / 2 - 0.05;
+  for (const [x, z] of [[-lx, -lz], [lx, -lz], [-lx, lz], [lx, lz]]) {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(lg, CH_LEG, lg), darkWood);
+    leg.position.set(x, CH_LEG / 2, z);
+    leg.castShadow = true;
+    leg.receiveShadow = true;
+    g.add(leg);
+  }
+
+  /* 靠背 */
+  const backH = 0.52;
+  const back = new THREE.Mesh(new THREE.BoxGeometry(SEAT_W, backH, 0.05), woodMat);
+  back.position.set(0, SEAT_Y + backH / 2, SEAT_D / 2 - 0.025);
+  back.castShadow = true;
+  back.receiveShadow = true;
+  g.add(back);
+
+  /* 靠背立柱 */
+  for (const [x, z] of [[-lx, lz], [lx, lz]]) {
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.04, backH, 0.04), darkWood);
+    post.position.set(x, SEAT_Y + backH / 2, z);
+    post.castShadow = true;
+    post.receiveShadow = true;
+    g.add(post);
+  }
+
+  return g;
+}
+
+/* 两把椅子：中心与桌心（原点）距离分别为 1.8 / 1.25，均 ≥ 1.0，AABB 不与桌面重叠 */
+const chairA = createChair();
+chairA.position.set(-1.8, 0, 0);
+chairA.rotation.y = -Math.PI / 2;
+scene.add(chairA);
+
+const chairB = createChair();
+chairB.position.set(0, 0, 1.25);
+chairB.rotation.y = 0;
+scene.add(chairB);
+
+/* ==================== 吊灯（灯罩 + 灯泡 + 线） ==================== */
+const pendant = new THREE.Group();
+
+const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.2, 8), metalMat);
+cord.position.y = 2.7;
+cord.castShadow = true;
+pendant.add(cord);
+
+const ceilingPlate = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.03, 16), metalMat);
+ceilingPlate.position.y = 2.79;
+ceilingPlate.castShadow = true;
+pendant.add(ceilingPlate);
+
+const CONE_H = 0.4;
+const shade = new THREE.Mesh(
+  new THREE.ConeGeometry(0.36, CONE_H, 32, 1, true),
+  new THREE.MeshStandardMaterial({
+    color: 0x2a2a30,
+    roughness: 0.55,
+    metalness: 0.6,
+    side: THREE.DoubleSide,
+    emissive: 0x1a1206,
+    emissiveIntensity: 0.4
+  })
+);
+shade.position.y = 2.6 - CONE_H / 2;
+shade.castShadow = true;
+pendant.add(shade);
+
+const bulb = new THREE.Mesh(
+  new THREE.SphereGeometry(0.055, 20, 16),
+  new THREE.MeshStandardMaterial({
+    color: 0xfff2cf,
+    emissive: 0xffcf8a,
+    emissiveIntensity: 2.2,
+    roughness: 0.3
+  })
+);
+bulb.position.y = 2.3;
+pendant.add(bulb);
+
+pendant.position.set(0, 0, 0);
+scene.add(pendant);
+
+/* 灯罩下方的点光源 */
+const bulbLight = new THREE.PointLight(0xffd7a0, 30, 16, 2);
+bulbLight.position.set(0, 2.16, 0);
+bulbLight.castShadow = true;
+bulbLight.shadow.mapSize.set(1024, 1024);
+bulbLight.shadow.camera.near = 0.4;
+bulbLight.shadow.camera.far = 18;
+bulbLight.shadow.bias = -0.0006;
+scene.add(bulbLight);
+
+/* ==================== 其他光源 ==================== */
+const ambient = new THREE.AmbientLight(0xffffff, 0.55);
+scene.add(ambient);
+
+const fillLight = new THREE.PointLight(0xa9c2ff, 14, 20, 2);
+fillLight.position.set(2.8, 2.3, 2.8);
+scene.add(fillLight);
+
+/* ==================== 墙面装饰：相框 ==================== */
+const frame = new THREE.Mesh(
+  new THREE.BoxGeometry(0.9, 0.62, 0.05),
+  new THREE.MeshStandardMaterial({ color: 0x5b4632, roughness: 0.6 })
+);
+frame.position.set(-3.86, 1.7, 0.6);
+frame.rotation.y = Math.PI / 2;
+frame.castShadow = true;
+frame.receiveShadow = true;
+scene.add(frame);
+
+const canvasArt = new THREE.Mesh(
+  new THREE.BoxGeometry(0.76, 0.48, 0.02),
+  new THREE.MeshStandardMaterial({ color: 0xc9d3c5, roughness: 0.9 })
+);
+canvasArt.position.set(-3.83, 1.7, 0.6);
+canvasArt.rotation.y = Math.PI / 2;
+canvasArt.receiveShadow = true;
+scene.add(canvasArt);
+
+/* ==================== 墙面装饰：挂钟 ==================== */
+const clockBody = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.22, 0.22, 0.04, 28),
+  new THREE.MeshStandardMaterial({ color: 0xf3efe6, roughness: 0.7 })
+);
+clockBody.position.set(1.7, 1.95, -3.87);
+clockBody.rotation.x = Math.PI / 2;
+clockBody.castShadow = true;
+clockBody.receiveShadow = true;
+scene.add(clockBody);
+
+const clockRim = new THREE.Mesh(
+  new THREE.TorusGeometry(0.22, 0.022, 12, 40),
+  metalMat
+);
+clockRim.position.set(1.7, 1.95, -3.85);
+clockRim.castShadow = true;
+scene.add(clockRim);
+
+const clockHand = new THREE.Mesh(
+  new THREE.BoxGeometry(0.015, 0.14, 0.012),
+  new THREE.MeshStandardMaterial({ color: 0x222226, roughness: 0.6 })
+);
+clockHand.position.set(1.7, 2.0, -3.84);
+clockHand.castShadow = true;
+scene.add(clockHand);
+
+/* ==================== 自适应窗口 ==================== */
+function onResize() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(w, h);
+}
+window.addEventListener('resize', onResize);
+
+/* ==================== 渲染循环 ==================== */
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  pendant.rotation.z = Math.sin(t * 0.6) * 0.012;
+  bulbLight.intensity = 30 + Math.sin(t * 2.0) * 0.8;
+
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>

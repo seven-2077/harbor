@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>昼夜循环小岛</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; }
+  canvas { display: block; }
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+// ---------- 渲染器 ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+// ---------- 场景 / 雾 / 背景 ----------
+const scene = new THREE.Scene();
+
+const DUSK_COLOR = new THREE.Color(0xff7a38);   // 黄昏橙
+const NIGHT_COLOR = new THREE.Color(0x0a1230);  // 深夜蓝
+
+const skyColor = new THREE.Color().copy(DUSK_COLOR);
+scene.background = skyColor;                    // 复用同一 Color 对象，逐帧修改
+
+const fog = new THREE.Fog(skyColor.clone(), 24, 62);
+scene.fog = fog;
+
+// ---------- 相机 ----------
+const camera = new THREE.PerspectiveCamera(
+  50,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  300
+);
+camera.position.set(14, 9, 14);
+camera.lookAt(0, 1, 0);
+
+// ---------- 小岛 ----------
+const islandMat = new THREE.MeshStandardMaterial({ color: 0x4f9b3a, roughness: 0.92, metalness: 0.0 });
+const island = new THREE.Mesh(new THREE.CylinderGeometry(5, 5, 0.4, 64), islandMat);
+island.position.y = 0.2;   // 底面 y=0，顶面 y=0.4
+island.castShadow = true;
+island.receiveShadow = true;
+scene.add(island);
+
+// 沙滩环（顶面低于岛顶，形成一圈浅色边缘）
+const beachMat = new THREE.MeshStandardMaterial({ color: 0xd8c69b, roughness: 1.0 });
+const beach = new THREE.Mesh(new THREE.CylinderGeometry(5.05, 5.4, 0.16, 64), beachMat);
+beach.position.y = 0.08;
+beach.receiveShadow = true;
+scene.add(beach);
+
+// ---------- 水面 ----------
+const waterMat = new THREE.MeshStandardMaterial({
+  color: 0x1d6fa5,
+  transparent: true,
+  opacity: 0.72,
+  roughness: 0.2,
+  metalness: 0.25
+});
+const water = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), waterMat);
+water.rotation.x = -Math.PI / 2;
+water.position.y = 0;
+water.receiveShadow = true;
+scene.add(water);
+
+// ---------- 树 ----------
+const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6b4a2b, roughness: 0.9 });
+const leafMatA = new THREE.MeshStandardMaterial({ color: 0x2f7d32, roughness: 0.85 });
+const leafMatB = new THREE.MeshStandardMaterial({ color: 0x3f9440, roughness: 0.85 });
+
+const treesRoot = new THREE.Group();
+treesRoot.position.y = 0.4;  // 种在岛顶面上
+scene.add(treesRoot);
+
+const treeData = [
+  { x:  2.40, z:  1.20, s: 1.00 },
+  { x: -2.20, z:  1.90, s: 0.90 },
+  { x: -1.70, z: -2.40, s: 1.05 },
+  { x:  2.50, z: -1.90, s: 0.85 }
+];
+
+for (const d of treeData) {
+  const tree = new THREE.Group();
+
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.20, 1.4, 8), trunkMat);
+  trunk.position.y = 0.7;
+  trunk.castShadow = true;
+  trunk.receiveShadow = true;
+  tree.add(trunk);
+
+  const crown1 = new THREE.Mesh(new THREE.ConeGeometry(0.95, 1.70, 12), leafMatA);
+  crown1.position.y = 1.90;
+  crown1.castShadow = true;
+
+  const crown2 = new THREE.Mesh(new THREE.ConeGeometry(0.72, 1.35, 12), leafMatB);
+  crown2.position.y = 2.75;
+  crown2.castShadow = true;
+
+  const crown3 = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.00, 12), leafMatA);
+  crown3.position.y = 3.50;
+  crown3.castShadow = true;
+
+  tree.add(crown1, crown2, crown3);
+
+  tree.position.set(d.x, 0, d.z);
+  tree.scale.setScalar(d.s);
+  tree.rotation.y = (d.x + d.z) * 0.9;
+
+  treesRoot.add(tree);
+}
+
+// ---------- 小石头点缀 ----------
+const rockMat = new THREE.MeshStandardMaterial({ color: 0x8b8b8b, roughness: 0.95 });
+const rockData = [
+  { x:  0.9, z: -3.4, r: 0.34 },
+  { x: -3.2, z:  0.6, r: 0.26 },
+  { x:  3.3, z:  2.6, r: 0.22 }
+];
+for (const r of rockData) {
+  const rock = new THREE.Mesh(new THREE.SphereGeometry(r.r, 16, 12), rockMat);
+  rock.position.set(r.x, 0.4 + r.r * 0.35, r.z);
+  rock.scale.y = 0.7;
+  rock.castShadow = true;
+  rock.receiveShadow = true;
+  scene.add(rock);
+}
+
+// ---------- 灯光 ----------
+const sun = new THREE.DirectionalLight(0xffe6c0, 1.5);
+sun.position.set(12, 12, 0);
+sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024);
+sun.shadow.camera.near = 1;
+sun.shadow.camera.far = 60;
+sun.shadow.camera.left = -14;
+sun.shadow.camera.right = 14;
+sun.shadow.camera.top = 14;
+sun.shadow.camera.bottom = -14;
+sun.shadow.bias = -0.0005;
+scene.add(sun);
+scene.add(sun.target);   // 指向原点附近
+
+const ambient = new THREE.AmbientLight(0x9fc6ff, 0.25);
+scene.add(ambient);
+
+// ---------- 动画 ----------
+const clock = new THREE.Clock();
+let elapsed = 0;
+
+const SUN_DAY_COLOR  = new THREE.Color(0xfff3d0);
+const SUN_DUSK_COLOR = new THREE.Color(0xff8a3d);
+const AMB_DAY_COLOR  = new THREE.Color(0xa8c8ff);
+const AMB_NIGHT_COLOR = new THREE.Color(0x4666ff);
+
+const tmpColor = new THREE.Color();
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const dt = Math.min(clock.getDelta(), 0.05);
+  elapsed += dt;
+
+  // 太阳沿圆弧运动：x/z 用 cos/sin，y 用 sin 以穿过地平线
+  const a = elapsed * 0.4;
+  const cosA = Math.cos(a);
+  const sinA = Math.sin(a);
+
+  sun.position.set(cosA * 12, sinA * 12, sinA * 12);
+
+  const elevation = sinA;                                        // -1 ~ 1
+  const dayFactor = THREE.MathUtils.clamp((elevation + 0.2) / 0.9, 0, 1);
+  const nightFactor = 1 - dayFactor;
+
+  // 太阳强度在 0.05 ~ 1.5 之间循环
+  sun.intensity = 0.05 + 1.45 * dayFactor;
+
+  // 太阳颜色：低空偏橙，高空偏白
+  sun.color.copy(SUN_DUSK_COLOR).lerp(SUN_DAY_COLOR, THREE.MathUtils.clamp(elevation * 1.6, 0, 1));
+
+  // 背景与雾：黄昏橙 <-> 深夜蓝
+  skyColor.copy(DUSK_COLOR).lerp(NIGHT_COLOR, nightFactor);
+  fog.color.copy(skyColor);
+
+  // 环境光：夜间增强
+  ambient.intensity = 0.15 + 0.75 * nightFactor;
+  tmpColor.copy(AMB_DAY_COLOR).lerp(AMB_NIGHT_COLOR, nightFactor);
+  ambient.color.copy(tmpColor);
+
+  // 水面轻微起伏
+  water.position.y = Math.sin(elapsed * 0.8) * 0.015;
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+// ---------- 自适应窗口 ----------
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>

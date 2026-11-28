@@ -1,0 +1,28 @@
+﻿序号,run_id,task_id,level,group,title,min_mesh,html_file,html_bytes,语法校验node_rc,语法校验通过,JS提取方式,静态通过项数,静态通过率,完整度得分,废弃API数量,废弃API清单,Mesh估计,Mesh原始计数,几何构造次数,代码行数(非空),代码字符数,光源总数,光源类型,有接地支撑面,相机lookAt合规,sRGB写法,渲染_加载秒(离线),渲染_fps(离线),渲染_fps(联网),非背景像素占比,平均亮度,颜色数,运行时错误数,请求失败数,与旧meta得分一致
+1,L1-1_A,L1-1,L1,A,几何体博物馆,6,runs/L1-1_A/index.html,4794,0,是,module,10,0.9091,88.89,0,,6,6,6,131,4093,4,HemisphereLight;DirectionalLight,否,是,否,13.6,30,3,0.6098,37.7,64,0,0,是
+2,L1-1_B,L1-1,L1,B,几何体博物馆,6,runs/L1-1_B/index.html,5419,0,是,module,10,0.9091,88.89,0,,6,6,6,157,4705,3,AmbientLight;HemisphereLight;DirectionalLight,否,是,否,11.64,35,30,0.477,26.3,63,0,0,是
+3,L1-1_C,L1-1,L1,C,几何体博物馆,6,runs/L1-1_C/index.html,5304,0,是,module,11,1.0,100.0,0,,8,8,8,114,4487,3,HemisphereLight;DirectionalLight,是,是,否,19.49,29,29,0.1874,29.9,64,0,0,是
+4,L1-2_A,L1-2,L1,A,太阳系简化模型,5,runs/L1-2_A/index.html,4193,0,是,module,9,0.8182,77.78,0,,3,3,3,104,3510,2,AmbientLight;PointLight,否,是,否,6.66,13,11,0.0506,10.4,64,0,0,是
+5,L1-2_B,L1-2,L1,B,太阳系简化模型,5,runs/L1-2_B/index.html,4298,0,是,module,11,1.0,100.0,0,,8,4,8,108,3689,3,AmbientLight;DirectionalLight;PointLight,是,是,否,8.87,40,35,0.0632,8.6,64,0,0,是
+6,L1-2_C,L1-2,L1,C,太阳系简化模型,5,runs/L1-2_C/index.html,8468,0,是,module,11,1.0,100.0,0,,12,12,12,207,7712,3,AmbientLight;DirectionalLight;PointLight,是,是,否,9.2,32,36,0.1187,10.5,64,0,0,是
+7,L1-3_A,L1-3,L1,A,抽象构成主义雕塑,6,runs/L1-3_A/index.html,6359,0,是,module,11,1.0,100.0,0,,15,15,15,119,5316,3,AmbientLight;DirectionalLight,是,是,否,9.87,30,29,0.3228,22.3,64,0,0,是
+8,L1-3_B,L1-3,L1,B,抽象构成主义雕塑,6,runs/L1-3_B/index.html,5298,0,是,module,11,1.0,100.0,0,,10,10,10,95,4461,3,AmbientLight;DirectionalLight,是,是,否,11.88,30,32,0.5095,184.4,64,0,0,是
+9,L1-3_C,L1-3,L1,C,抽象构成主义雕塑,6,runs/L1-3_C/index.html,5431,0,是,module,11,1.0,100.0,0,,11,11,11,101,4613,4,AmbientLight;DirectionalLight,是,是,是,13.48,32,29,0.5723,201.3,64,0,0,是
+10,L2-1_A,L2-1,L2,A,现代椅（真实比例）,7,runs/L2-1_A/index.html,6469,0,是,module,11,1.0,100.0,0,,8,8,8,165,5680,3,AmbientLight;DirectionalLight,是,是,是,11.34,30,37,0.7563,52.8,64,0,0,是
+11,L2-1_B,L2-1,L2,B,现代椅（真实比例）,7,runs/L2-1_B/index.html,5242,0,是,module,10,0.9091,88.89,0,,6,6,5,145,4570,2,AmbientLight;DirectionalLight,是,是,否,9.31,33,32,0.7615,198.5,64,0,0,是
+12,L2-1_C,L2-1,L2,C,现代椅（真实比例）,7,runs/L2-1_C/index.html,6591,0,是,module,11,1.0,100.0,0,,8,8,8,149,5732,3,AmbientLight;DirectionalLight,是,是,否,9.23,32,40,0.3105,204.4,64,0,0,是
+13,L2-2_A,L2-2,L2,A,小房子（双坡屋顶 + 门窗）,8,runs/L2-2_A/index.html,7208,0,是,module,11,1.0,100.0,0,,16,16,15,184,6653,2,HemisphereLight;DirectionalLight,是,是,是,16.0,30,36,0.7371,134.7,63,0,0,是
+14,L2-2_B,L2-2,L2,B,小房子（双坡屋顶 + 门窗）,8,runs/L2-2_B/index.html,5320,0,是,module,10,0.9091,88.89,0,,7,7,7,144,4713,2,HemisphereLight;DirectionalLight,是,是,否,11.96,30,38,0.566,118.8,64,0,0,是
+15,L2-2_C,L2-2,L2,C,小房子（双坡屋顶 + 门窗）,8,runs/L2-2_C/index.html,7272,0,是,module,11,1.0,100.0,0,,10,10,10,163,6503,2,HemisphereLight;DirectionalLight,是,是,否,11.48,30,29,0.7406,121.8,62,0,0,是
+16,L2-3_A,L2-3,L2,A,室内房间一角,12,runs/L2-3_A/index.html,9446,0,是,module,11,1.0,100.0,0,,16,14,14,236,8529,3,AmbientLight;PointLight,是,是,是,20.48,28,28,0.8062,90.7,63,0,0,是
+17,L2-3_B,L2-3,L2,B,室内房间一角,12,runs/L2-3_B/index.html,6934,0,是,module,10,0.9091,88.89,0,,7,7,7,180,6301,3,AmbientLight;PointLight,是,是,否,19.82,29,28,0.8669,94.2,64,0,0,是
+18,L2-3_C,L2-3,L2,C,室内房间一角,12,runs/L2-3_C/index.html,14328,0,是,module,11,1.0,100.0,0,,33,30,33,361,13367,3,AmbientLight;PointLight,是,是,是,22.16,28,31,0.9842,151.5,64,0,0,是
+19,L3-1_A,L3-1,L3,A,黄昏街景（多光源）,9,runs/L3-1_A/index.html,5665,0,是,module,11,1.0,100.0,0,,10,5,10,137,4955,4,AmbientLight;HemisphereLight;DirectionalLight;PointLight,是,是,否,20.73,39,29,0.8053,3.5,64,0,0,是
+20,L3-1_B,L3-1,L3,B,黄昏街景（多光源）,9,runs/L3-1_B/index.html,4909,0,是,module,10,0.9091,88.89,0,,4,4,4,125,4370,5,AmbientLight;DirectionalLight;PointLight,是,是,是,11.91,30,30,0.6383,6.2,63,0,0,是
+21,L3-1_C,L3-1,L3,C,黄昏街景（多光源）,9,runs/L3-1_C/index.html,8783,0,是,module,11,1.0,100.0,0,,23,23,23,198,8056,5,HemisphereLight;DirectionalLight;PointLight,是,是,否,17.74,35,28,0.6201,6.3,64,0,0,是
+22,L3-2_A,L3-2,L3,A,呼吸灯光秀,12,runs/L3-2_A/index.html,4810,0,是,module,10,0.9091,88.89,0,,2,2,2,121,4087,3,AmbientLight;HemisphereLight;PointLight,是,是,否,11.43,33,31,0.2211,14.6,63,0,0,是
+23,L3-2_B,L3-2,L3,B,呼吸灯光秀,12,runs/L3-2_B/index.html,4749,0,是,module,11,1.0,100.0,0,,21,2,2,115,4082,2,AmbientLight;PointLight,是,是,是,10.02,32,31,0.0305,6.4,64,0,0,是
+24,L3-2_C,L3-2,L3,C,呼吸灯光秀,12,runs/L3-2_C/index.html,6595,0,是,module,11,1.0,100.0,0,,12,12,6,160,5815,2,AmbientLight;PointLight,是,是,否,11.56,32,29,0.1179,10.1,64,0,0,是
+25,L3-3_A,L3-3,L3,A,昼夜循环小岛,8,runs/L3-3_A/index.html,6903,0,是,module,11,1.0,100.0,0,,22,8,22,162,6064,2,AmbientLight;DirectionalLight,是,是,否,10.34,32,35,0.4968,81.4,64,0,0,是
+26,L3-3_B,L3-3,L3,B,昼夜循环小岛,8,runs/L3-3_B/index.html,4683,0,是,module,11,1.0,100.0,0,,10,4,4,113,4118,2,AmbientLight;DirectionalLight,是,是,否,9.02,32,38,0.6658,81.0,64,0,0,是
+27,L3-3_C,L3-3,L3,C,昼夜循环小岛,8,runs/L3-3_C/index.html,8392,0,是,module,11,1.0,100.0,0,,25,10,25,229,7552,2,AmbientLight;DirectionalLight,是,是,否,15.06,31,34,0.2226,22.0,64,0,0,是

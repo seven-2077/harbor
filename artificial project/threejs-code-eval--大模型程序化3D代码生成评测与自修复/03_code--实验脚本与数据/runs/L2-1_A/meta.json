@@ -1,0 +1,106 @@
+{
+  "run_id": "L2-1_A",
+  "task_id": "L2-1",
+  "level": "L2",
+  "group": "A",
+  "title": "现代椅（真实比例）",
+  "min_mesh": 7,
+  "model": "deepseek-v4.1-flash-eco",
+  "temperature": 0.3,
+  "final_result": {
+    "checks": {
+      "C1_extract_js": true,
+      "C2_syntax_node_check": true,
+      "C3_renderer": true,
+      "C4_camera": true,
+      "C5_light": true,
+      "C6_animate_loop": true,
+      "C7_mesh_count": true,
+      "C8_material": true,
+      "C9_no_deprecated_api": true,
+      "C10_camera_lookat": true,
+      "C11_ground_support": true
+    },
+    "n_pass": 11,
+    "pass_ratio": 1.0,
+    "completeness_score": 100.0,
+    "syntax_rc": 0,
+    "syntax_error": "",
+    "extract_diag": "module",
+    "lex": {
+      "renderer_types": [
+        "WebGLRenderer"
+      ],
+      "camera_types": [
+        "PerspectiveCamera"
+      ],
+      "light_types": [
+        "AmbientLight",
+        "DirectionalLight"
+      ],
+      "n_pointlight": 0,
+      "n_directional": 2,
+      "material_types": [
+        "MeshStandardMaterial"
+      ],
+      "n_geometry_ctor": 8,
+      "n_mesh_ctor": 8,
+      "mesh_estimate": 8,
+      "geometry_counts": {
+        "BoxGeometry": {
+          "est": 5,
+          "raw": 5,
+          "in_loops": 0
+        },
+        "CylinderGeometry": {
+          "est": 2,
+          "raw": 2,
+          "in_loops": 0
+        },
+        "PlaneGeometry": {
+          "est": 1,
+          "raw": 1,
+          "in_loops": 0
+        }
+      },
+      "deprecated": [],
+      "n_requestanimationframe": 1,
+      "n_renderer_render": 1,
+      "camera_position": [
+        1.9,
+        1.3,
+        2.2
+      ],
+      "camera_lookat": [
+        0,
+        0.45,
+        0
+      ],
+      "code_lines_nonblank": 165,
+      "code_chars": 5680,
+      "has_ground_geometry": true,
+      "ground_y_hint": null,
+      "uses_srgb_color_space": true,
+      "n_loops": 0,
+      "loops_unknown_iters": 0,
+      "mesh_estimate_raw": 8,
+      "n_lights_total": 3,
+      "light_type_counts": {
+        "AmbientLight": 1,
+        "DirectionalLight": 2
+      }
+    }
+  },
+  "rounds": [],
+  "tokens_total": 7459,
+  "latency_total": 64.69,
+  "wall_s": 65.5,
+  "trace": [
+    {
+      "stage": "A_direct",
+      "tokens": 7459,
+      "latency_s": 64.69
+    }
+  ],
+  "blueprint_chars": 0
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>几何体博物馆</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #14161a; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script type="importmap">
+{"imports":{"three":"../../vendor/three.module.js","three/addons/":"../../vendor/addons/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ---------- 基础环境 ---------- */
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x14161a);
+scene.fog = new THREE.Fog(0x14161a, 28, 65);
+
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 200);
+camera.position.set(0, 8, 16);
+camera.lookAt(0, 1, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+document.body.appendChild(renderer.domElement);
+
+/* ---------- 光源 ---------- */
+const hemiLight = new THREE.HemisphereLight(0xffffff, 0x2a2e36, 1.1);
+scene.add(hemiLight);
+
+const dirLight = new THREE.DirectionalLight(0xffffff, 2.4);
+dirLight.position.set(10, 16, 10);
+dirLight.castShadow = true;
+dirLight.shadow.mapSize.set(2048, 2048);
+dirLight.shadow.camera.left = -16;
+dirLight.shadow.camera.right = 16;
+dirLight.shadow.camera.top = 16;
+dirLight.shadow.camera.bottom = -16;
+dirLight.shadow.camera.near = 1;
+dirLight.shadow.camera.far = 60;
+dirLight.shadow.bias = -0.0005;
+scene.add(dirLight);
+
+const rimLight = new THREE.DirectionalLight(0x88aaff, 0.6);
+rimLight.position.set(-12, 8, -10);
+scene.add(rimLight);
+
+/* ---------- 地面平台 24×24 (y = 0) ---------- */
+const groundGeo = new THREE.PlaneGeometry(24, 24);
+const groundMat = new THREE.MeshStandardMaterial({
+  color: 0x33373d,
+  roughness: 0.92,
+  metalness: 0.05
+});
+const ground = new THREE.Mesh(groundGeo, groundMat);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+/* 地面边缘装饰框（薄盒子，不参与坐标极值） */
+const frameGeo = new THREE.BoxGeometry(24.4, 0.12, 24.4);
+const frameMat = new THREE.MeshStandardMaterial({ color: 0x24272c, roughness: 0.7, metalness: 0.3 });
+const frame = new THREE.Mesh(frameGeo, frameMat);
+frame.position.set(0, 0.02, 0);
+frame.receiveShadow = true;
+scene.add(frame);
+
+/* ---------- 5 个基本几何体，沿直线等距排列 ---------- */
+const SPACING = 4;
+const START_X = -8;
+
+const definitions = [
+  { geometry: new THREE.BoxGeometry(1.5, 1.5, 1.5),            color: 0xe0533f, baseY: 0.75 },
+  { geometry: new THREE.SphereGeometry(1.2, 48, 32),           color: 0x2f8fd8, baseY: 1.20 },
+  { geometry: new THREE.CylinderGeometry(1.1, 1.1, 2.0, 48),   color: 0x35b98a, baseY: 1.00 },
+  { geometry: new THREE.ConeGeometry(1.2, 2.2, 48),             color: 0xe8b23a, baseY: 1.10 },
+  { geometry: new THREE.TorusGeometry(1.0, 0.35, 24, 72),      color: 0x9b6bd8, baseY: 1.35 }
+];
+
+const objects = [];
+
+for (let i = 0; i < definitions.length; i++) {
+  const def = definitions[i];
+  const material = new THREE.MeshStandardMaterial({
+    color: def.color,
+    roughness: 0.34,
+    metalness: 0.28
+  });
+  const mesh = new THREE.Mesh(def.geometry, material);
+
+  // 沿 x 轴等距排列，底部刚好落在地面 y = 0
+  mesh.position.set(START_X + i * SPACING, def.baseY, 0);
+
+  // 圆环竖立摆放（绕 x 轴旋转 90°）
+  if (i === 4) mesh.rotation.x = Math.PI / 2;
+
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+
+  scene.add(mesh);
+  objects.push(mesh);
+}
+
+/* 每个物体下方的小底座 */
+const pedestalGeo = new THREE.CylinderGeometry(1.75, 1.85, 0.12, 48);
+const pedestalMat = new THREE.MeshStandardMaterial({ color: 0x4a4f57, roughness: 0.6, metalness: 0.35 });
+
+for (let i = 0; i < objects.length; i++) {
+  const pedestal = new THREE.Mesh(pedestalGeo, pedestalMat);
+  pedestal.position.set(START_X + i * SPACING, 0.06, 0);
+  pedestal.castShadow = true;
+  pedestal.receiveShadow = true;
+  scene.add(pedestal);
+}
+
+/* ---------- 动画循环 ---------- */
+const clock = new THREE.Clock();
+
+function animate() {
+  const delta = clock.getDelta();
+  const elapsed = clock.getElapsedTime();
+
+  // 第 1 个方块绕 y 轴缓慢旋转
+  objects[0].rotation.y += delta * 0.45;
+
+  // 其他几何体轻微的呼吸式自转
+  for (let i = 1; i < objects.length; i++) {
+    objects[i].rotation.y += delta * 0.18 * (i % 2 === 0 ? 1 : -1);
+  }
+
+  // 圆环保持竖立姿态的轻微摆动
+  objects[4].rotation.z = Math.sin(elapsed * 0.6) * 0.12;
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+}
+
+requestAnimationFrame(animate);
+
+/* ---------- 自适应窗口 ---------- */
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>

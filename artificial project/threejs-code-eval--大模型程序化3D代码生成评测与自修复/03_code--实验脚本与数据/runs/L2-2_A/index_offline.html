@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一栋小房子</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #87ceeb; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{"imports":{"three":"../../vendor/three.module.js","three/addons/":"../../vendor/addons/"}}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x87ceeb);
+scene.fog = new THREE.Fog(0x87ceeb, 28, 65);
+
+const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 200);
+camera.position.set(8, 6, 8);
+camera.lookAt(0, 2, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+/* ---------------- Lights ---------------- */
+const hemi = new THREE.HemisphereLight(0xbfe3ff, 0x4a5d3a, 1.15);
+scene.add(hemi);
+
+const dir = new THREE.DirectionalLight(0xfff2d5, 2.3);
+dir.position.set(10, 15, 7);
+dir.castShadow = true;
+dir.shadow.mapSize.set(2048, 2048);
+dir.shadow.camera.left = -18;
+dir.shadow.camera.right = 18;
+dir.shadow.camera.top = 18;
+dir.shadow.camera.bottom = -18;
+dir.shadow.camera.near = 1;
+dir.shadow.camera.far = 55;
+dir.shadow.bias = -0.0005;
+scene.add(dir);
+
+/* ---------------- Ground ---------------- */
+const grassMat = new THREE.MeshStandardMaterial({
+  color: 0x5a9e4b,
+  roughness: 0.95,
+  metalness: 0.0
+});
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), grassMat);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+/* ---------------- House Body ---------------- */
+const wallMat = new THREE.MeshStandardMaterial({
+  color: 0xf0e2c8,
+  roughness: 0.85,
+  metalness: 0.0
+});
+const body = new THREE.Mesh(new THREE.BoxGeometry(6, 4, 5), wallMat);
+body.position.set(0, 2, 0);
+body.castShadow = true;
+body.receiveShadow = true;
+scene.add(body);
+
+/* ---------------- Roof ---------------- */
+const roofMat = new THREE.MeshStandardMaterial({
+  color: 0x8c3b2e,
+  roughness: 0.7,
+  metalness: 0.05
+});
+const roofLen = 4.0;
+const roofThick = 0.16;
+const roofDepth = 5.6;
+const roofGeo = new THREE.BoxGeometry(roofLen, roofThick, roofDepth);
+
+const leftRoof = new THREE.Mesh(roofGeo, roofMat);
+leftRoof.position.set(-1.7, 4.75, 0);
+leftRoof.rotation.z = Math.PI / 6;
+leftRoof.castShadow = true;
+leftRoof.receiveShadow = true;
+scene.add(leftRoof);
+
+const rightRoof = new THREE.Mesh(roofGeo, roofMat);
+rightRoof.position.set(1.7, 4.75, 0);
+rightRoof.rotation.z = -Math.PI / 6;
+rightRoof.castShadow = true;
+rightRoof.receiveShadow = true;
+scene.add(rightRoof);
+
+const ridgeCap = new THREE.Mesh(
+  new THREE.BoxGeometry(0.42, 0.16, roofDepth + 0.12),
+  new THREE.MeshStandardMaterial({ color: 0x6f2b21, roughness: 0.75 })
+);
+ridgeCap.position.set(0, 5.77, 0);
+ridgeCap.castShadow = true;
+scene.add(ridgeCap);
+
+/* ---------------- Door ---------------- */
+const doorMat = new THREE.MeshStandardMaterial({
+  color: 0x6b4226,
+  roughness: 0.65,
+  metalness: 0.0
+});
+const door = new THREE.Mesh(new THREE.BoxGeometry(1, 2, 0.08), doorMat);
+door.position.set(0, 1, 2.5 + 0.05);
+door.castShadow = true;
+door.receiveShadow = true;
+scene.add(door);
+
+const knobMat = new THREE.MeshStandardMaterial({
+  color: 0xd8b56a,
+  roughness: 0.3,
+  metalness: 0.8
+});
+const doorKnob = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), knobMat);
+doorKnob.position.set(0.34, 1.0, 2.61);
+doorKnob.castShadow = true;
+scene.add(doorKnob);
+
+const stepMat = new THREE.MeshStandardMaterial({ color: 0xb9b2a6, roughness: 0.9 });
+const step = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.14, 0.65), stepMat);
+step.position.set(0, 0.07, 2.85);
+step.castShadow = true;
+step.receiveShadow = true;
+scene.add(step);
+
+/* ---------------- Windows ---------------- */
+const frameMat = new THREE.MeshStandardMaterial({ color: 0x5a463a, roughness: 0.7 });
+const glassMat = new THREE.MeshStandardMaterial({
+  color: 0x9fd8ff,
+  emissive: 0x274a63,
+  emissiveIntensity: 0.35,
+  roughness: 0.15,
+  metalness: 0.25
+});
+
+function addWindow(x, y) {
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(1.14, 1.14, 0.06), frameMat);
+  frame.position.set(x, y, 2.5 + 0.035);
+  frame.castShadow = true;
+  frame.receiveShadow = true;
+  scene.add(frame);
+
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.96, 0.05), glassMat);
+  glass.position.set(x, y, 2.5 + 0.085);
+  glass.castShadow = true;
+  scene.add(glass);
+
+  // 十字窗棂
+  const barH = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.05, 0.035), frameMat);
+  barH.position.set(x, y, 2.5 + 0.12);
+  scene.add(barH);
+
+  const barV = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.96, 0.035), frameMat);
+  barV.position.set(x, y, 2.5 + 0.12);
+  scene.add(barV);
+}
+
+addWindow(-1.8, 2.7);
+addWindow(1.8, 2.7);
+
+/* ---------------- Decorations ---------------- */
+const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6a4b32, roughness: 0.95 });
+const leafMat = new THREE.MeshStandardMaterial({ color: 0x3f7d3a, roughness: 0.9 });
+
+function addTree(x, z, scale) {
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16 * scale, 0.23 * scale, 1.5 * scale, 8), trunkMat);
+  trunk.position.set(x, 0.75 * scale, z);
+  trunk.castShadow = true;
+  trunk.receiveShadow = true;
+  scene.add(trunk);
+
+  const leaves1 = new THREE.Mesh(new THREE.ConeGeometry(1.15 * scale, 2.0 * scale, 9), leafMat);
+  leaves1.position.set(x, 2.0 * scale, z);
+  leaves1.castShadow = true;
+  leaves1.receiveShadow = true;
+  scene.add(leaves1);
+
+  const leaves2 = new THREE.Mesh(new THREE.ConeGeometry(0.88 * scale, 1.6 * scale, 9), leafMat);
+  leaves2.position.set(x, 3.0 * scale, z);
+  leaves2.castShadow = true;
+  leaves2.receiveShadow = true;
+  scene.add(leaves2);
+}
+
+addTree(-6.5, 3.2, 1.1);
+addTree(7.2, 4.2, 1.35);
+addTree(-6.8, -5.6, 0.95);
+
+const bushMat = new THREE.MeshStandardMaterial({ color: 0x4f9247, roughness: 0.95 });
+function addBush(x, z, r) {
+  const bush = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), bushMat);
+  bush.position.set(x, r * 0.62, z);
+  bush.scale.y = 0.72;
+  bush.castShadow = true;
+  bush.receiveShadow = true;
+  scene.add(bush);
+}
+addBush(-2.6, 3.35, 0.45);
+addBush(2.75, 3.3, 0.4);
+addBush(4.3, -2.6, 0.5);
+
+/* ---------------- Resize ---------------- */
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+});
+
+/* ---------------- Animation ---------------- */
+function animate() {
+  requestAnimationFrame(animate);
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>

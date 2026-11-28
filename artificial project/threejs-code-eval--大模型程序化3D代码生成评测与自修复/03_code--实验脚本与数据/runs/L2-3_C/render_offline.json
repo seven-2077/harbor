@@ -1,0 +1,35 @@
+{
+  "run_id": "L2-3_C",
+  "load_s": 22.16,
+  "fps": 28,
+  "canvas": {
+    "has_canvas": true,
+    "w": 900,
+    "h": 620,
+    "has_ctx": true,
+    "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "error_count": 0,
+  "errors": [],
+  "n_request_failed": 0,
+  "request_failed": [],
+  "n_network_blocked": 0,
+  "network_blocked": [],
+  "n_warn": 0,
+  "warnings": [],
+  "served_via": "http://127.0.0.1 (local static, 外部请求全部 abort)",
+  "screenshot": "screenshots_offline/L2-3_C.png",
+  "nonbg_ratio": 0.9842,
+  "bg_color": [
+    196,
+    189,
+    187
+  ],
+  "brightness_mean": 151.5,
+  "brightness_std": 62.0,
+  "n_colors": 64,
+  "distinct_hue_bins": 6,
+  "bbox_w": 1.0,
+  "bbox_h": 1.0,
+  "bbox_cx": 0.498
+}
