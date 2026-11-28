@@ -120,7 +120,22 @@
 
 即：**能跑通（validity，规则）→ 合法（legality，规则）→ 可读（readability，GPT-4V 判定）**。可读性因为"要综合考虑布局、尺度、颜色"，他们放弃了规则化。
 
+### 4.5 WebUIProof 的交互测试组织方式
+> "structured specifications and dense, executable interaction tests … a UI-agent harness that runs executable interaction tests in a headless browser using an iterative plan–act–observe loop: it locates DOM elements, performs actions, observes resulting UI/DOM changes, and checks the specified assertions."
+
+即：**结构化需求 → 可执行交互断言 → headless 里 loop（找元素、执行动作、观察 DOM/画面变化、核对断言）**。仓库 `github.com/yunyuntsai/webuiproof-benchmark`。他们特别指出即使页面能渲染，交互类要求也经常失败，3D 交互模拟界面尤甚。
+
+### 4.6 人工评估协议（可直接照抄的三种）
+| 论文 | 规模 | 协议 |
+|---|---|---|
+| Design2Code `2403.03163` | 100 例 × 每题 **5 位评注者**，多数票 | Prolific 招募，$16/h，限美国、历史问卷 2500+ 且通过率 98%；共 60 人；判定优先级 **content > layout > style** |
+| SceneCraft `2403.01248` | 10 组两两对比，共 **22 份回答** | 三个维度：文本忠实度、构图与约束一致性、整体美感；左右顺序随机 |
+| VoxelCodeBench `2604.02580` | 五维逐项 + 观感 0–10 | 自建标注界面；`Has Object / Position Correctness / Material Correctness / Shape Correctness / Visual Quality` |
+
+**最关键的一条**：Design2Code 验证了自动指标与人评的一致性——"simulated win rates vs human annotated 'win + tie' rates … **Pearson r = 0.975, Kendall τ = 0.931**"。也就是说"自动分能否替代人评"这件事**必须自证**，不能默认。
+
 ### 4.4 WorldBench 的"变异测试"（判断分数是否真的敏感）
+
 做法：在一份世界文件里人为删掉/停用某特性，再让判官重评，正确结果应全部归零。
 
 | 判官类型 | 5 个被删特性中仍被给分的 | 仍给的点数（满分 7.11） |
@@ -132,16 +147,17 @@
 同时记录了判官自身的噪声：**32 个未改动的条目里有 7 个前后判定翻转**（"7 of 32 items we did not touch changed verdict between the original run and this one"）。
 
 
-## 5. 仍然待补（第二轮后更新）
+## 5. 收集状态（第二轮后更新）
 
-| 待补 | 状态 | 具体要什么 |
+| 项目 | 状态 | 备注 |
 |---|---|---|
-| SceneEval 指标公式 | **部分补到**：五项隐式指标已确认（collision/support/accessibility/out-of-bounds/navigability），仍缺每项阈值 | 各指标的判定阈值与聚合方式（原文第 4 节表格） |
-| GT23D 10 指标定义 | **部分补到**：指标名与 DR / Mv-consis 机制已抽到 | 其余 8 项的计算式与权重 |
-| VisEval readability | **已补到**：确认用 GPT-4V 判，未规则化 | 其 prompt 与评分量表细则 |
-| WorldBench removal test | **已补到**：变异测试表与判官噪声数据 | 自动化脚本（GitHub 仓库 `KrishBakshi/worldbench` 可拉） |
-| WebUIProof 交互断言格式 | 未补 | 结构化 spec + 交互测试用例写法 |
-| 人工评估协议 | 未补 | 评分者数量、一致性指标（κ/IAA）、量表 |
+| SceneEval 指标公式 | 部分 | 五项隐式指标已确认（collision/support/accessibility/out-of-bounds/navigability）；仍缺逐项阈值与聚合 |
+| GT23D 10 指标定义 | 部分 | 指标名 + DR / Mv-consis / Text Consistency / GA 机制已抽到；其余计算式未取 |
+| VisEval readability | 已补 | 确认用 GPT-4V 判、未规则化 |
+| WorldBench 变异测试 | 已补 | 表 5 数据 + 判官噪声（7/32 翻转）；脚本在 `KrishBakshi/worldbench` |
+| WebUIProof 交互断言 | 已补 | spec → 可执行断言 → plan-act-observe；仓库 `yunyuntsai/webuiproof-benchmark` |
+| 人工评估协议 | 已补 | 见 4.6：5 人/题多数票（Design2Code）、10 组对偶 22 份回答（SceneCraft）、五维量表（VoxelCodeBench） |
+| 自动指标与人评一致性 | 已补 | Design2Code 自证 r=0.975 / τ=0.931 |
 
 ## 6. 目前**没有**找到的东西（如实记录）
 
