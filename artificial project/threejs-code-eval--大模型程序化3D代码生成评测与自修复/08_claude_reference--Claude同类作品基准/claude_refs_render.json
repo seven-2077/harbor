@@ -1,0 +1,180 @@
+[
+  {
+    "id": "fable_terrain_island",
+    "model": "Claude Fable 5",
+    "task": "L3-3 昼夜循环小岛",
+    "src": "local",
+    "rel": "terrain_world_fable/index.html",
+    "claim": "单提示词生成的整座岛：分形地形 + 半透明海水 + 四季配色 + 昼夜循环",
+    "url_used": "http://127.0.0.1:8742/terrain_world_fable/index.html",
+    "load_s": 53.8,
+    "fps": 27,
+    "canvas": {
+      "has_canvas": true,
+      "w": 900,
+      "h": 620,
+      "has_ctx": true,
+      "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "error_count": 0,
+    "errors": [],
+    "n_request_failed": 0,
+    "request_failed": [],
+    "screenshot": "shots/fable_terrain_island.png",
+    "nonbg_ratio": 0.9873,
+    "bg_color": [
+      66,
+      127,
+      161
+    ],
+    "brightness_mean": 149.7,
+    "brightness_std": 35.0,
+    "n_colors": 64,
+    "distinct_hue_bins": 7,
+    "bbox_w": 1.0,
+    "bbox_h": 1.0,
+    "bbox_cx": 0.498
+  },
+  {
+    "id": "opus55_halo_bluehour",
+    "model": "Claude Code (Opus 5.5)",
+    "task": "L3-1 黄昏/蓝调时刻街景",
+    "src": "local",
+    "rel": "halo-above-the-clouds/index.html",
+    "claim": "蓝调时刻的山间环形餐厅 + 云海 + 雪山，实时光照",
+    "url_used": "http://127.0.0.1:8742/halo-above-the-clouds/index.html",
+    "load_s": 6.2,
+    "fps": 62,
+    "canvas": {
+      "has_canvas": false
+    },
+    "error_count": 1,
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "n_request_failed": 1,
+    "request_failed": [
+      "main.js"
+    ],
+    "screenshot": "shots/opus55_halo_bluehour.png",
+    "nonbg_ratio": 0.0069,
+    "bg_color": [
+      5,
+      7,
+      13
+    ],
+    "brightness_mean": 7.4,
+    "brightness_std": 3.9,
+    "n_colors": 64,
+    "distinct_hue_bins": 2,
+    "bbox_w": 0.438,
+    "bbox_h": 0.03,
+    "bbox_cx": 0.762
+  },
+  {
+    "id": "sonnet45_house_interior",
+    "model": "Claude 3.5 Sonnet",
+    "task": "L2-3 室内房间 / L2-2 小房子",
+    "src": "local",
+    "rel": "modern-house-3d/index.html",
+    "claim": "现代别墅室内漫游，单文件程序化几何与光照",
+    "url_used": "http://127.0.0.1:8742/modern-house-3d/index.html",
+    "load_s": 31.9,
+    "fps": 15,
+    "canvas": {
+      "has_canvas": true,
+      "w": 900,
+      "h": 620,
+      "has_ctx": true,
+      "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "error_count": 0,
+    "errors": [],
+    "n_request_failed": 0,
+    "request_failed": [],
+    "screenshot": "shots/sonnet45_house_interior.png",
+    "nonbg_ratio": 0.4441,
+    "bg_color": [
+      25,
+      28,
+      33
+    ],
+    "brightness_mean": 30.0,
+    "brightness_std": 20.3,
+    "n_colors": 64,
+    "distinct_hue_bins": 3,
+    "bbox_w": 0.854,
+    "bbox_h": 1.0,
+    "bbox_cx": 0.571
+  },
+  {
+    "id": "sonnet45_galaxy",
+    "model": "Claude Sonnet 4.5",
+    "task": "L3-2 呼吸灯光秀",
+    "src": "local",
+    "rel": "galaxy-particle-simulator/index.html",
+    "claim": "单提示词「一个 HTML 文件里用 Three.js 生成数千粒子星系」",
+    "url_used": "http://127.0.0.1:8742/galaxy-particle-simulator/index.html",
+    "load_s": 8.2,
+    "fps": 17,
+    "canvas": {
+      "has_canvas": true,
+      "w": 900,
+      "h": 620,
+      "has_ctx": true,
+      "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "error_count": 0,
+    "errors": [],
+    "n_request_failed": 0,
+    "request_failed": [],
+    "screenshot": "shots/sonnet45_galaxy.png",
+    "nonbg_ratio": 0.1144,
+    "bg_color": [
+      0,
+      0,
+      0
+    ],
+    "brightness_mean": 5.2,
+    "brightness_std": 21.5,
+    "n_colors": 64,
+    "distinct_hue_bins": 8,
+    "bbox_w": 0.833,
+    "bbox_h": 0.927,
+    "bbox_cx": 0.456
+  },
+  {
+    "id": "claude_sidi_village",
+    "model": "Claude（claude-directory 收录）",
+    "task": "L3-1 街景 / L2-2 建筑",
+    "src": "local",
+    "rel": "claude-directory/3d-games/sidi-bou-said-3d-walk/index.html",
+    "claim": "单文件重建突尼斯蓝白小镇，第一人称漫游",
+    "url_used": "http://127.0.0.1:8742/claude-directory/3d-games/sidi-bou-said-3d-walk/index.html",
+    "load_s": 6.5,
+    "fps": 61,
+    "canvas": {
+      "has_canvas": false
+    },
+    "error_count": 1,
+    "errors": [
+      "pageerror: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    ],
+    "n_request_failed": 0,
+    "request_failed": [],
+    "screenshot": "shots/claude_sidi_village.png",
+    "nonbg_ratio": 0.6586,
+    "bg_color": [
+      231,
+      224,
+      207
+    ],
+    "brightness_mean": 234.8,
+    "brightness_std": 9.8,
+    "n_colors": 64,
+    "distinct_hue_bins": 1,
+    "bbox_w": 1.0,
+    "bbox_h": 0.818,
+    "bbox_cx": 0.498
+  }
+]
